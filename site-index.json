@@ -1,12 +1,12 @@
 {
- "generated": "2026-11-14",
+ "generated": "2026-11-27",
  "pages": [
   {
    "href": "MathsPracticeLibrary.html",
    "title": "Maths Practice Library",
    "desc": "Class 6, 7 & 8 Mathematics — interactive SA I practice papers and quizzes by Majid Murshadpuri.",
    "kind": "section",
-   "updated": "2025-03-20"
+   "updated": "2026-11-27"
   },
   {
    "href": "apps.html",
@@ -66,6 +66,13 @@
    "desc": "The Renaissance — UPPSC GIC English Lecturer Mains study guide by Majid Murshadpuri: likely questions, origin, features, writers, model answers and revision.",
    "kind": "english",
    "added": "2026-11-14"
+  },
+  {
+   "href": "6thFAIIIPractice.html",
+   "title": "Class 6 Maths · FA III Number Sense Practice",
+   "desc": "Class 6 Mathematics FA III practice by Majid Murshadpuri: prime factorisation, LCM, HCF, mixed and improper fractions, adding fractions, with worked answers and a 14-question test.",
+   "kind": "maths",
+   "added": "2026-11-27"
   }
  ]
 }
