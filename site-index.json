@@ -32,7 +32,8 @@
    "href": "6th Math SA I Practice.html",
    "title": "Class 6 Maths · SA I Practice",
    "desc": "Interactive Class 6 Mathematics practice paper (SA I pattern) — regenerate questions, reveal answers, print with key.",
-   "kind": "maths"
+   "kind": "maths",
+   "updated": "2026-11-27"
   },
   {
    "href": "7th Math SA I Practice.html",
@@ -51,7 +52,8 @@
    "title": "Class 6 Math Quiz",
    "desc": "Class 6 Math Quiz — test your skills and track your progress, level by level.",
    "kind": "maths",
-   "added": "2026-11-12"
+   "added": "2026-11-12",
+   "updated": "2026-11-27"
   },
   {
    "href": "PoetrySection.html",
@@ -72,6 +74,14 @@
    "title": "Class 6 Maths · FA III Number Sense Practice",
    "desc": "Class 6 Mathematics FA III practice by Majid Murshadpuri: prime factorisation, LCM, HCF, mixed and improper fractions, adding fractions, with worked answers and a 14-question test.",
    "kind": "maths",
+   "added": "2026-11-27",
+   "updated": "2026-11-27"
+  },
+  {
+   "href": "Class6Maths.html",
+   "title": "Class 6 · Mathematics",
+   "desc": "Class 6 Mathematics by Majid Murshadpuri: Math Quiz, FA III Number Sense practice and SA I practice paper.",
+   "kind": "section",
    "added": "2026-11-27"
   }
  ]
