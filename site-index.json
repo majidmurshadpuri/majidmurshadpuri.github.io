@@ -2,13 +2,6 @@
  "generated": "2026-11-27",
  "pages": [
   {
-   "href": "MathsPracticeLibrary.html",
-   "title": "Maths Practice Library",
-   "desc": "Class 6, 7 & 8 Mathematics — interactive SA I practice papers and quizzes by Majid Murshadpuri.",
-   "kind": "section",
-   "updated": "2026-11-27"
-  },
-  {
    "href": "apps.html",
    "title": "Tools & Apps Studio",
    "desc": "A warm workspace of converters, composers and creative utilities by Majid Murshadpuri.",
@@ -29,13 +22,6 @@
    "kind": "english"
   },
   {
-   "href": "6th Math SA I Practice.html",
-   "title": "Class 6 Maths · SA I Practice",
-   "desc": "Interactive Class 6 Mathematics practice paper (SA I pattern) — regenerate questions, reveal answers, print with key.",
-   "kind": "maths",
-   "updated": "2026-11-27"
-  },
-  {
    "href": "7th Math SA I Practice.html",
    "title": "Class 7 Maths · SA I Practice",
    "desc": "Interactive Class 7 Mathematics practice paper (SA I pattern) — regenerate questions, reveal answers, print with key.",
@@ -46,14 +32,6 @@
    "title": "Class 8 Maths · SA I Practice",
    "desc": "Interactive Class 8 Mathematics practice paper (SA I pattern) — regenerate questions, reveal answers, print with key.",
    "kind": "maths"
-  },
-  {
-   "href": "6thQuizHome.html",
-   "title": "Class 6 Math Quiz",
-   "desc": "Class 6 Math Quiz — test your skills and track your progress, level by level.",
-   "kind": "maths",
-   "added": "2026-11-12",
-   "updated": "2026-11-27"
   },
   {
    "href": "PoetrySection.html",
