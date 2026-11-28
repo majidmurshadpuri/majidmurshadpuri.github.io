@@ -97,6 +97,38 @@
 .fa .fa-foot{text-align:center;font-family:var(--hand);font-style:italic;font-size:1.1rem;color:var(--ink-soft);margin-top:16px}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--paper);color:var(--ink);padding:10px 18px;border-radius:999px;border:1px solid var(--saffron);z-index:60;opacity:0;pointer-events:none;transition:all .25s;max-width:90%;text-align:center;font-family:var(--sans);font-size:.9rem}
 #toast.on{opacity:1;transform:translateX(-50%)}
+/* ---- printable paper (A4 landscape, same paper twice, always one sheet) ---- */
+#fpPrint{display:none}
+@media print{
+  @page{size:A4 landscape;margin:6mm}
+  html,body{background:#fff!important;color:#000!important;margin:0!important;padding:0!important}
+  body>*:not(#fpPrint){display:none!important}
+  #fpPrint{display:grid!important;grid-template-columns:1fr 1fr;gap:0;width:100%;font-family:var(--serif),"Times New Roman",Times,serif;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;color:#000;font-size:10.5pt;line-height:1.3;break-inside:avoid}
+  #fpPrint *{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+  #fpPrint .pp{padding:0 5mm;break-inside:avoid}
+  #fpPrint .pp+.pp{border-left:1.5px dashed #555}
+  #fpPrint .pp-school{text-align:center;font-weight:700;font-size:14pt}
+  #fpPrint .pp-line{text-align:center;font-size:11pt;margin-top:2px}
+  #fpPrint .pp-meta{display:flex;justify-content:space-between;margin-top:5px;font-weight:700;font-size:10.5pt}
+  #fpPrint .pp-bar{border:0;border-top:2px solid #000;margin:4px 0 5px}
+  #fpPrint .pp-note{font-style:italic;font-size:10pt;margin-bottom:6px}
+  #fpPrint .pp-q{display:flex;gap:6px;margin-bottom:3mm;break-inside:avoid}
+  #fpPrint .pp-no{font-weight:700;min-width:28px}
+  #fpPrint .pp-body{flex:1}
+  #fpPrint .pp-ins{margin-bottom:1px}
+  #fpPrint .pp-m{font-weight:700;white-space:nowrap}
+  #fpPrint .pp-sub{display:flex;gap:6px;align-items:center;justify-content:space-between;margin:0 0 0 4px;min-height:8.5mm}
+  #fpPrint .pp-sub .pp-ex{flex:1;font-size:12.5pt}
+  #fpPrint .pp-main{display:flex;justify-content:space-between;align-items:center}
+  #fpPrint .pp-main .pp-ex{font-size:12.5pt}
+  #fpPrint .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .1em;line-height:1.1}
+  #fpPrint .fr .n{padding:0 .25em;border-bottom:.07em solid #000}
+  #fpPrint .fr .d{padding:0 .25em}
+  #fpPrint .mx{display:inline-flex;align-items:center}
+  #fpPrint .mx .w{margin-right:.12em}
+  #fpPrint .op{margin:0 .35em;font-size:1.2em}
+  #fpPrint sup{font-size:.68em;line-height:0;vertical-align:baseline;position:relative;top:-.7em}
+}
 </style>
 <noscript><style>.note{opacity:1;transform:none}</style></noscript>
 </head>
@@ -125,7 +157,7 @@
 
 <main>
   <section class="hero">
-    <nav class="crumbs" aria-label="You are here"><a href="index.html">Home</a><span class="sep">›</span><a href="MathsPracticeLibrary.html">Maths Practice Library</a><span class="sep">›</span><span aria-current="page">Class 6 · Number Sense</span></nav>
+    <nav class="crumbs" aria-label="You are here"><a href="index.html">Home</a><span class="sep">›</span><a href="MathsPracticeLibrary.html">Maths Practice Library</a><span class="sep">›</span><a href="Class6Maths.html">Class 6</a><span class="sep">›</span><span aria-current="page">Number Sense</span></nav>
     <p class="hi">Number Sense <span class="wave">🔢</span></p>
     <span class="pill">Class 6 · FA III Practice</span>
     <p class="lede">Seven kinds of questions, two of each: prime factorisation, LCM, HCF, mixed and improper fractions, and adding fractions. Show the worked answer, regenerate a fresh question, and unlock a 14-question test when you are ready.</p>
@@ -456,7 +488,7 @@ function drawerHTML(){
   h+='<button class="mi'+(S.v===t?' here':'')+'" data-act="go" data-v="'+t+'"><span>'+t.toUpperCase()+' · '+NAMES[t]+'</span><span class="ck">'+(typeDone(t)?'✓':'')+'</span></button>';
  });
  h+='<button class="mi test'+((S.v==='gate'||S.v==='test'||S.v==='result')?' here':'')+'" data-act="go" data-v="gate"><span>Test Mode</span><span class="ck">'+(allDone()?'🔓':'🔒')+'</span></button>'
-  +'<button class="mi rst" data-act="reset">'+(confirmReset?'Tap again to erase everything':'Reset all progress')+'</button>';
+  +'<button class="mi" data-act="print"><span>🖨 Print paper · A4 landscape, 2 copies</span></button>'+'<button class="mi rst" data-act="reset">'+(confirmReset?'Tap again to erase everything':'Reset all progress')+'</button>';
  return h;
 }
 function render(top){
@@ -475,6 +507,44 @@ function render(top){
 }
 function toast(m){var e=document.getElementById('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){e.classList.remove('on');},2400);}
 function setView(v){S.v=v;menuOpen=false;confirmReset=false;var fm=document.getElementById('faMap');if(fm)fm.open=false;save();render(true);}
+
+/* ---------- printable paper: 20 marks, A4 landscape, printed twice ---------- */
+function simpGen(){for(;;){var a=pick(S2),b=pick(S2);if(a>=b||gcd(a,b)===1)continue;return {a:a,b:b};}}
+/* denominators: two-digit 7-smooth numbers whose LCM is also two-digit (and bigger than both) */
+var DENP=[];
+(function(){for(var i=0;i<S2.length;i++)for(var j=0;j<S2.length;j++){var x=S2[i],y=S2[j];if(x===y)continue;var l=lcm(x,y);if(l<=99&&l>Math.max(x,y))DENP.push([x,y]);}})();
+function denGen(){var p=pick(DENP);return {b:p[0],d:p[1],a:ri(1,9),c:ri(1,9)};}
+function addGen(){return denGen();}
+function subGen(){for(;;){var d=denGen(),L=lcm(d.b,d.d);if(d.a*(L/d.b)>d.c*(L/d.d))return d;}}
+function newPaper(){
+ var p2=pairGen(),p3=pairGen();
+ while(p3.a===p2.a&&p3.b===p2.b)p3=pairGen();
+ var m1=uniqueGen('q5',[]),m2=uniqueGen('q5',[m1]),i1=uniqueGen('q4',[]),i2=uniqueGen('q4',[i1]);
+ return {n:pick(S3),lcm:p2,hcf:p3,simp:simpGen(),m:[m1,m2],im:[i1,i2],add:addGen(),sub:subGen()};
+}
+function paperHTML(P){
+ function q(no,ins,ex){return '<div class="pp-q"><span class="pp-no">Q.'+no+'</span><div class="pp-body"><div class="pp-main"><div><div class="pp-ins">'+ins+'</div>'+(ex?'<div class="pp-ex">'+ex+'</div>':'')+'</div><span class="pp-m">[2]</span></div></div></div>';}
+ function q2(no,ins,exs){return '<div class="pp-q"><span class="pp-no">Q.'+no+'</span><div class="pp-body">'+(ins?'<div class="pp-ins">'+ins+'</div>':'')+exs.map(function(e,i){return '<div class="pp-sub"><span class="pp-ex">('+'ab'.charAt(i)+') &nbsp;'+e+'</span><span class="pp-m">[2]</span></div>';}).join('')+'</div></div>';}
+ return '<div class="pp-school">Delight Public School</div>'
+  +'<div class="pp-line">Class 6 &ndash; FA III &ndash; Subject: Math</div>'
+  +'<div class="pp-meta"><span>Max Marks: 20</span><span>Duration: 1 Hour</span></div><hr class="pp-bar">'
+  +'<div class="pp-note">Note: All the questions are compulsory.</div>'
+  +q(1,'Write <b>'+P.n+'</b> in the form of prime factorisation.')
+  +q(2,'Find the LCM of <b>'+P.lcm.a+'</b> and <b>'+P.lcm.b+'</b>.')
+  +q(3,'Find the HCF of <b>'+P.hcf.a+'</b> and <b>'+P.hcf.b+'</b>.')
+  +q(4,'Write the fraction in its simplest form:',fr(P.simp.a,P.simp.b))
+  +q2(5,'Convert into improper fractions:',P.m.map(function(x){return mixed(x.w,x.n,x.d);}))
+  +q2(6,'Convert into mixed fractions:',P.im.map(function(x){return fr(x.n,x.d);}))
+  +q2(7,'',[fr(P.add.a,P.add.b)+'<span class="op">+</span>'+fr(P.add.c,P.add.d)+'<span class="op">=</span>',fr(P.sub.a,P.sub.b)+'<span class="op">&minus;</span>'+fr(P.sub.c,P.sub.d)+'<span class="op">=</span>']);
+}
+function printPaper(){
+ var host=document.getElementById('fpPrint');
+ if(!host){host=document.createElement('div');host.id='fpPrint';document.body.appendChild(host);}
+ var one=paperHTML(newPaper());
+ host.innerHTML='<div class="pp">'+one+'</div><div class="pp">'+one+'</div>';
+ menuOpen=false;var fm=document.getElementById('faMap');if(fm)fm.open=false;
+ setTimeout(function(){window.print();},80);
+}
 
 /* ---------- events ---------- */
 document.addEventListener('click',function(e){
@@ -508,6 +578,7 @@ document.addEventListener('click',function(e){
    if(left){toast('Answer all questions first — '+left+' left.');
     S.test.idx=S.test.ans.indexOf(null);save();render(true);break;}
    S.test.submitted=true;setView('result');break;
+  case 'print':printPaper();break;
   case 'reset':
    if(!confirmReset){confirmReset=true;render(false);setTimeout(function(){if(confirmReset){confirmReset=false;render(false);}},4000);}
    else{S=fresh();confirmReset=false;menuOpen=false;save();render(true);toast('Progress erased.');}
