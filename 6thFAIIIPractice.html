@@ -186,7 +186,7 @@
 var KEY='mp_numbersense_v1';
 var P=[2,3,5,7];
 var TYPES=['q1','q2','q3','q4','q5','q6','q7'];
-var NAMES={q1:'Prime Factorisation',q2:'LCM',q3:'HCF',q4:'Improper → Mixed',q5:'Mixed → Improper',q6:'Adding Fractions (I)',q7:'Adding Fractions (II)'};
+var NAMES={q1:'Prime Factorisation',q2:'LCM',q3:'HCF',q4:'Improper → Mixed',q5:'Mixed → Improper',q6:'Adding Fractions',q7:'Subtracting Fractions'};
 var INSTR={
  q1:'Find the prime factorisation of the following numbers.',
  q2:'Find the LCM of the following pairs of numbers.',
@@ -194,7 +194,7 @@ var INSTR={
  q4:'Convert the following improper fractions into mixed fractions.',
  q5:'Convert the following mixed fractions into improper fractions.',
  q6:'Add the following fractions.',
- q7:'Add the following fractions.'
+ q7:'Subtract the following fractions.'
 };
 
 /* ---------- helpers ---------- */
@@ -226,6 +226,21 @@ function ladder(n){
  }).join('')+'</div>';
 }
 
+/* ---------- denominators for fraction +/- : two-digit 7-smooth numbers whose LCM is also two-digit (and bigger than both) ---------- */
+var DENP=[];
+(function(){for(var i=0;i<S2.length;i++)for(var j=0;j<S2.length;j++){var x=S2[i],y=S2[j];if(x===y)continue;var l=lcm(x,y);if(l<=99&&l>Math.max(x,y))DENP.push([x,y]);}})();
+function denGen(){var p=pick(DENP);return {b:p[0],d:p[1],a:ri(1,9),c:ri(1,9)};}
+function addGen(){return denGen();}
+function subGen(){for(;;){var d=denGen(),L=lcm(d.b,d.d);if(d.a*(L/d.b)>d.c*(L/d.d))return d;}}
+function okDen(d){return !!d&&DENP.some(function(p){return p[0]===d.b&&p[1]===d.d;});}
+function okQ7(d){if(!okDen(d))return false;var L=lcm(d.b,d.d);return d.a*(L/d.b)>d.c*(L/d.d);}
+function migrate(){
+ ['q6','q7'].forEach(function(t){['a','b'].forEach(function(p){
+  var it=S.items[t+p],ok=(t==='q6')?okDen(it.d):okQ7(it.d);
+  if(!ok){var sib=S.items[t+(p==='a'?'b':'a')].d;it.d=uniqueGen(t,[sib]);it.show=false;it.done=false;}
+ });});
+ if(S.test&&S.test.qs.some(function(q){return (q.t==='q6'&&!okDen(q.d))||(q.t==='q7'&&!okQ7(q.d));})){S.test=null;if(S.v==='test'||S.v==='result')S.v='gate';}
+}
 /* ---------- generators ---------- */
 var gen={};
 gen.q1=function(){return {n:pick(S3)};};
@@ -241,8 +256,8 @@ gen.q2=pairGen;
 gen.q3=pairGen;
 gen.q4=function(){for(;;){var d=ri(2,9),n=ri(10,99);if(n%d===0||n<=d)continue;return {n:n,d:d};}};
 gen.q5=function(){for(;;){var d=ri(2,9),w=ri(1,9),r=ri(1,d-1),N=w*d+r;if(N<10||N>99)continue;return {w:w,n:r,d:d};}};
-gen.q6=function(){for(;;){var b=pick(S2),d=pick(S2);if(b===d||lcm(b,d)>420)continue;return {a:ri(1,9),b:b,c:ri(1,9),d:d};}};
-gen.q7=gen.q6;
+gen.q6=addGen;
+gen.q7=subGen;
 function uniqueGen(t,avoid){
  var tries=0,x;
  do{x=gen[t]();tries++;}
@@ -256,7 +271,7 @@ function qHTML(t,d){
  if(t==='q2'||t==='q3')return d.a+' and '+d.b;
  if(t==='q4')return fr(d.n,d.d);
  if(t==='q5')return mixed(d.w,d.n,d.d);
- return fr(d.a,d.b)+'<span class="op">+</span>'+fr(d.c,d.d)+'<span class="op">=</span>?';
+ return fr(d.a,d.b)+'<span class="op">'+(t==='q7'?'−':'+')+'</span>'+fr(d.c,d.d)+'<span class="op">=</span>?';
 }
 function testQ(t,d){
  if(t==='q1')return 'Find the prime factorisation of <b>'+d.n+'</b>.';
@@ -264,7 +279,7 @@ function testQ(t,d){
  if(t==='q3')return 'Find the HCF of <b>'+d.a+'</b> and <b>'+d.b+'</b>.';
  if(t==='q4')return 'Convert '+fr(d.n,d.d)+' into a mixed fraction.';
  if(t==='q5')return 'Convert '+mixed(d.w,d.n,d.d)+' into an improper fraction.';
- return 'Add: '+fr(d.a,d.b)+'<span class="op">+</span>'+fr(d.c,d.d);
+ return (t==='q7'?'Subtract: ':'Add: ')+fr(d.a,d.b)+'<span class="op">'+(t==='q7'?'−':'+')+'</span>'+fr(d.c,d.d);
 }
 function aHTML(t,d){
  var s='';
@@ -292,12 +307,12 @@ function aHTML(t,d){
    +ln('= '+fr((d.w*d.d)+' + '+d.n,d.d))
    +ln('<b>= '+fr(N,d.d)+'</b>');
  }else{
-  var L=lcm(d.b,d.d),x=L/d.b,y=L/d.d,S1=d.a*x+d.c*y,r2=red(S1,L);
+  var L=lcm(d.b,d.d),x=L/d.b,y=L/d.d,sb=(t==='q7'),S1=sb?d.a*x-d.c*y:d.a*x+d.c*y,r2=red(S1,L);
   s=ln(d.b+' = '+fmtF(factor(d.b))+', &nbsp;'+d.d+' = '+fmtF(factor(d.d)))
    +ln('LCM of '+d.b+' and '+d.d+' = <b>'+L+'</b>')
    +ln(fr(d.a,d.b)+' = '+fr(d.a+' × '+x,d.b+' × '+x)+' = '+fr(d.a*x,L))
    +ln(fr(d.c,d.d)+' = '+fr(d.c+' × '+y,d.d+' × '+y)+' = '+fr(d.c*y,L))
-   +ln(fr(d.a*x,L)+'<span class="op">+</span>'+fr(d.c*y,L)+' = '+fr(d.a*x+' + '+d.c*y,L)+' = '+fr(S1,L));
+   +ln(fr(d.a*x,L)+'<span class="op">'+(sb?'−':'+')+'</span>'+fr(d.c*y,L)+' = '+fr(d.a*x+(sb?' − ':' + ')+d.c*y,L)+' = '+fr(S1,L));
   if(r2[0]!==S1)s+=ln('Reduce (divide by '+gcd(S1,L)+'): '+fr(S1,L)+' = '+fr(r2[0],r2[1]));
   var fin='<b>Answer: '+fr(r2[0],r2[1])+'</b>';
   if(r2[1]>1&&r2[0]>r2[1])fin+=' = '+mixed(Math.floor(r2[0]/r2[1]),r2[0]%r2[1],r2[1]);
@@ -357,9 +372,9 @@ function build(t,d){
    if(v>=1&&v!==N)cands.push([String(v),fr(v,d.d)]);});
   filler=function(){var v=N+ri(-12,12);return v>=1?[String(v),fr(v,d.d)]:null;};
  }else{
-  var L=lcm(d.b,d.d),x=L/d.b,y=L/d.d,S1=d.a*x+d.c*y,r2=red(S1,L);
+  var L=lcm(d.b,d.d),x=L/d.b,y=L/d.d,sb=(t==='q7'),S1=sb?d.a*x-d.c*y:d.a*x+d.c*y,r2=red(S1,L);
   corr=[r2[0]+'/'+r2[1],fr(r2[0],r2[1])];
-  [red(d.a+d.c,d.b+d.d),red(S1+1,L),red(S1-1,L),red(S1+2,L),red(S1-2,L),red(d.a+d.c,L),red(d.a+d.c,Math.max(d.b,d.d)),red(d.a*d.c,L)].forEach(function(z){
+  [red(d.a+d.c,d.b+d.d),red(S1+1,L),red(S1-1,L),red(S1+2,L),red(S1-2,L),red(d.a+d.c,L),red(d.a+d.c,Math.max(d.b,d.d)),red(d.a*d.c,L)].concat(sb?[red(d.a*x+d.c*y,L),red(Math.abs(d.a-d.c),L)]:[]).forEach(function(z){
    if(z[0]>0)cands.push([z[0]+'/'+z[1],fr(z[0],z[1])]);});
   filler=function(){var z=red(Math.max(1,S1+ri(-8,8)),L);return [z[0]+'/'+z[1],fr(z[0],z[1])];};
  }
@@ -384,7 +399,7 @@ function validState(s){
  return TYPES.every(function(t){return s.items[t+'a']&&s.items[t+'b']&&s.items[t+'a'].d&&s.items[t+'b'].d;});
 }
 var S;
-(function(){var raw=loadRaw(),p=null;try{p=raw?JSON.parse(raw):null;}catch(e){p=null;}S=validState(p)?p:fresh();save();})();
+(function(){var raw=loadRaw(),p=null;try{p=raw?JSON.parse(raw):null;}catch(e){p=null;}S=validState(p)?p:fresh();migrate();save();})();
 var menuOpen=false,confirmReset=false;
 
 function doneCount(){var c=0;TYPES.forEach(function(t){['a','b'].forEach(function(p){if(S.items[t+p].done)c++;});});return c;}
@@ -510,12 +525,6 @@ function setView(v){S.v=v;menuOpen=false;confirmReset=false;var fm=document.getE
 
 /* ---------- printable paper: 20 marks, A4 landscape, printed twice ---------- */
 function simpGen(){for(;;){var a=pick(S2),b=pick(S2);if(a>=b||gcd(a,b)===1)continue;return {a:a,b:b};}}
-/* denominators: two-digit 7-smooth numbers whose LCM is also two-digit (and bigger than both) */
-var DENP=[];
-(function(){for(var i=0;i<S2.length;i++)for(var j=0;j<S2.length;j++){var x=S2[i],y=S2[j];if(x===y)continue;var l=lcm(x,y);if(l<=99&&l>Math.max(x,y))DENP.push([x,y]);}})();
-function denGen(){var p=pick(DENP);return {b:p[0],d:p[1],a:ri(1,9),c:ri(1,9)};}
-function addGen(){return denGen();}
-function subGen(){for(;;){var d=denGen(),L=lcm(d.b,d.d);if(d.a*(L/d.b)>d.c*(L/d.d))return d;}}
 function newPaper(){
  var p2=pairGen(),p3=pairGen();
  while(p3.a===p2.a&&p3.b===p2.b)p3=pairGen();
