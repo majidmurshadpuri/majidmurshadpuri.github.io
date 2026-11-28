@@ -62,7 +62,7 @@
   function getJSON(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
   function getText(u){return fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).catch(function(){return ''})}
 
-  var HUBS=[{href:'apps.html',kind:'app'},{href:'MathsPracticeLibrary.html',kind:'maths'},{href:'Class6Maths.html',kind:'maths'},{href:'Class6Maths.html',kind:'maths'},{href:'English Study Material.html',kind:'english'}];
+  var HUBS=[{href:'apps.html',kind:'app'},{href:'MathsPracticeLibrary.html',kind:'maths'},{href:'Class6Maths.html',kind:'maths'},{href:'Class6Maths.html',kind:'maths'},{href:'Class6Maths.html',kind:'maths'},{href:'Class6Maths.html',kind:'maths'},{href:'English Study Material.html',kind:'english'}];
   function crawl(h){
     return getText(h.href).then(function(t){
       if(!t)return [];
