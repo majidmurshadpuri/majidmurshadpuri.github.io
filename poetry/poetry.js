@@ -28,7 +28,7 @@ var MM=(function(){
   var cfgP=null;
   function config(){
     if(cfgP)return cfgP;
-    cfgP=fetch('PoetryConfig.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(c){
+    cfgP=fetch('/poetry/PoetryConfig.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(c){
       var forms=FORMS.slice(),poets=[];
       (c.moreForms||[]).forEach(function(k){if(/^[A-Z][A-Za-z]*$/.test(k)&&!forms.some(function(f){return f.k===k}))forms.push(formOf([],k))});
       (c.poets||[]).forEach(function(p){if(/^[A-Z][A-Za-z]*$/.test(p)&&poets.indexOf(p)<0)poets.push(p)});
@@ -43,7 +43,7 @@ var MM=(function(){
     return 0;
   }
   function fetchOne(url){
-    return fetch(url,{cache:'no-cache'}).then(function(r){
+    return fetch('/poetry/'+url,{cache:'no-cache'}).then(function(r){
       if(r.status===404)return {missing:true};
       if(!r.ok)return {neterr:true};
       var lm=r.headers.get('Last-Modified');
@@ -105,7 +105,7 @@ var MM=(function(){
 
   /* the videos page keeps its list inside the page — read the dated entries from it */
   function videos(){
-    return fetch('MyPoetryVideos.html',{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).catch(function(){return ''}).then(function(t){
+    return fetch('/poetry/MyPoetryVideos.html',{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).catch(function(){return ''}).then(function(t){
       var m=/<script id="my-videos">([\s\S]*?)<\/script>/.exec(t);
       var s=(m?m[1]:'').replace(/\/\*[\s\S]*?\*\//g,'').replace(/(^|\s)\/\/[^\n]*/g,'$1');
       var rx=/\{[^{}]*?url\s*:\s*['"]([^'"]+)['"][^{}]*?\}/g,e,items=[];
@@ -142,7 +142,7 @@ var MM=(function(){
   }
   function poetFile(poet,forms){
     var url=(poet||'MyPoetry')+'.json';
-    return fetch(url,{cache:'no-cache'}).then(function(r){
+    return fetch('/poetry/'+url,{cache:'no-cache'}).then(function(r){
       if(!r.ok)return [];
       return r.text().then(function(t){
         if(/^\s*</.test(t))return [];

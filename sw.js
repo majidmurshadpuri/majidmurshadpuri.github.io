@@ -1,11 +1,11 @@
 /* Keeps what a visitor opens inside their own browser, so the site loads fast and still opens offline.
    Pages & data (html/json): fresh from the network first, saved copy if the network is slow or gone.
    Styles, scripts, fonts, images: saved copy instantly, refreshed quietly in the background. */
-var V='mm-site-v1';
-var CORE=['./','index.html','site.css','site.js','poetry.css','poetry.js','site-index.json','updates.json','PoetryConfig.json',
-  'fonts/cormorant-garamond-latin-600-normal.woff2','fonts/cormorant-garamond-latin-700-normal.woff2','fonts/cormorant-garamond-latin-600-italic.woff2',
-  'fonts/newsreader-latin-400-normal.woff2','fonts/newsreader-latin-400-italic.woff2','fonts/newsreader-latin-700-normal.woff2',
-  'fonts/inter-latin-600-normal.woff2','fonts/inter-latin-700-normal.woff2'];
+var V='mm-site-v2';
+var CORE=['/','/','/site.css','/site.js','/poetry/poetry.css','/poetry/poetry.js','/site-index.json','/updates.json','/poetry/PoetryConfig.json',
+  '/fonts/cormorant-garamond-latin-600-normal.woff2','/fonts/cormorant-garamond-latin-700-normal.woff2','/fonts/cormorant-garamond-latin-600-italic.woff2',
+  '/fonts/newsreader-latin-400-normal.woff2','/fonts/newsreader-latin-400-italic.woff2','/fonts/newsreader-latin-700-normal.woff2',
+  '/fonts/inter-latin-600-normal.woff2','/fonts/inter-latin-700-normal.woff2'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(V).then(function(c){return Promise.all(CORE.map(function(u){return c.add(u).catch(function(){})}))}).then(function(){return self.skipWaiting()}));
 });

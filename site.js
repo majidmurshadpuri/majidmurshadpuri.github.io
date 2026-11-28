@@ -36,6 +36,6 @@
 (function(){
   /* keep visited pages, styles, fonts & data in the visitor's browser: fast loads, works offline */
   if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+    window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
   }
 })();

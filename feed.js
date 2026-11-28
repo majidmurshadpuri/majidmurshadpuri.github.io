@@ -62,7 +62,7 @@
   function getJSON(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
   function getText(u){return fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).catch(function(){return ''})}
 
-  var HUBS=[{href:'apps.html',kind:'app'},{href:'MathsPracticeLibrary.html',kind:'maths'},{href:'Class6Maths.html',kind:'maths'},{href:'Class6Maths.html',kind:'maths'},{href:'Class6Maths.html',kind:'maths'},{href:'Class6Maths.html',kind:'maths'},{href:'English Study Material.html',kind:'english'}];
+  var HUBS=[{href:'/apps/apps.html',kind:'app'},{href:'/math/MathsPracticeLibrary.html',kind:'maths'},{href:'/math/class6/Class6Maths.html',kind:'maths'},{href:'/english/English%20Study%20Material.html',kind:'english'}];
   function crawl(h){
     return getText(h.href).then(function(t){
       if(!t)return [];
@@ -81,15 +81,15 @@
     if(!window.MM)return Promise.resolve([]);
     return MM.scan().then(function(r){
       var out=[];
-      r.mine.forEach(function(x){if(x.broken)return;out.push({kind:'own',href:'MyPoetry.html#'+x.key,title:MM.titleOf(x.j),first:MM.titleOf(x.j),form:MM.formName?MM.formName(x.form,'r'):x.form.k,ts:dts(x.j&&x.j.date)})});
+      r.mine.forEach(function(x){if(x.broken)return;out.push({kind:'own',href:'/poetry/MyPoetry.html#'+x.key,title:MM.titleOf(x.j),first:MM.titleOf(x.j),form:MM.formName?MM.formName(x.form,'r'):x.form.k,ts:dts(x.j&&x.j.date)})});
       r.loved.forEach(function(x){if(x.broken)return;var p=(x.j&&x.j.poet&&(x.j.poet.r||x.j.poet.h||x.j.poet.u))||MM.camel(x.poet);
-        out.push({kind:'loved',href:'LovedPoetry.html#'+x.key,title:MM.titleOf(x.j),first:MM.titleOf(x.j),form:MM.formName?MM.formName(x.form,'r'):x.form.k,poet:p,ts:dts(x.j&&x.j.date)})});
-      r.vids.forEach(function(v,i){out.push({kind:'video',href:'MyPoetryVideos.html',title:'Poetry video '+(i+1),short:v.short,ts:v.ts})});
+        out.push({kind:'loved',href:'/poetry/LovedPoetry.html#'+x.key,title:MM.titleOf(x.j),first:MM.titleOf(x.j),form:MM.formName?MM.formName(x.form,'r'):x.form.k,poet:p,ts:dts(x.j&&x.j.date)})});
+      r.vids.forEach(function(v,i){out.push({kind:'video',href:'/poetry/MyPoetryVideos.html',title:'Poetry video '+(i+1),short:v.short,ts:v.ts})});
       return out;
     }).catch(function(){return []});
   }
   function collect(){
-    return Promise.all([getJSON('site-index.json'),getJSON('updates.json'),poems(),Promise.all(HUBS.map(crawl))]).then(function(r){
+    return Promise.all([getJSON('/site-index.json'),getJSON('/updates.json'),poems(),Promise.all(HUBS.map(crawl))]).then(function(r){
       var idx=(r[0]&&r[0].pages)||[],ups=Array.isArray(r[1])?r[1]:[],map={},list=[];
       function add(it){var k=norm(it.href)+'|'+it.kind;
         if(it.kind==='own'||it.kind==='loved'||it.kind==='video'||it.kind==='note'){list.push(it);return}
@@ -98,7 +98,7 @@
         map[norm(it.href)]=it;list.push(it)}
       r[3].forEach(function(c){c.forEach(add)});                                   /* cards on the hub pages */
       idx.forEach(function(p){                                                      /* site-index.json (every page of the site) */
-        if(!p.href||/^(index|MyResume)\.html$/i.test(p.href))return;
+        if(!p.href||/^\/?(index|MyResume)?(\.html)?$|^\/(index|MyResume)\.html$/i.test(p.href))return;
         var k={maths:'maths',english:'english',apps:'app',poetry:'page',section:'section'}[p.kind||p.section]||'page';
         var ts=dts(p.updated)||dts(p.added),fresh=!!p.added&&(!p.updated||dts(p.updated)-dts(p.added)<2*DAY);
         add({kind:k,href:p.href,title:p.title,desc:p.desc,ts:ts,fresh:fresh});
