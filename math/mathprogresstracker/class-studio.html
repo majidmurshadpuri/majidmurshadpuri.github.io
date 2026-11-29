@@ -73,7 +73,7 @@
     <h2>1 · Owner Mode on this device</h2>
     <p>Status: <span id="st" class="badge off">checking…</span></p>
     <p>
-      When <b>ON</b>, all teacher tools (add/edit/delete classes, sections, students, problem types, assign problems, and export <code>class-data.json</code>) appear on this device.<br>
+      When <b>ON</b>, all teacher tools (see all registered students and their progress, add/edit problem types, assign problems to a student or a whole section) appear on this device.<br>
       When <b>OFF</b>, you see the exact read-only portal your students see.
     </p>
     <button id="onBtn" class="btn" type="button">Turn ON here</button>
@@ -84,14 +84,15 @@
   </div>
 
   <div class="box">
-    <h2>2 · How to publish updates to students</h2>
+    <h2>2 · Publishing changes to students</h2>
     <ol>
-      <li>Turn <b>ON</b> Owner Mode above on your phone or computer.</li>
-      <li>Open <b>Class Manager</b> and add/edit classes, students, or assign problem types.</li>
-      <li>Tap the <b>⬇️ Export</b> button in the top bar to download <code>class-data.json</code>.</li>
-      <li>Upload and replace <code>class-data.json</code> in the same folder of your GitHub repository.</li>
-      <li>Students opening <code>class_manager_problem_tracker.html</code> will automatically see only their newly assigned problems.</li>
+      <li>Turn <b>ON</b> Owner Mode above, open Class Manager and make your changes (students, problem types, assignments).</li>
+      <li>Tap <b>⬇</b> to download <code>class-data.json</code>.</li>
+      <li>Upload it to your site (same folder as the tracker), replacing the old one.</li>
+      <li>Students see the update the next time they open the page.</li>
+      <li><b>⬆</b> imports a file back; <b>⟳</b> reloads the published file as your working copy (useful on a new device).</li>
     </ol>
+    <p>Keep your working copy on one device, or import the latest <code>class-data.json</code> before editing elsewhere.</p>
   </div>
 
   <script>
