@@ -1,14 +1,32 @@
 {
   "version": 5,
-  "savedAt": "2026-11-29T00:00:00.000Z",
+  "savedAt": "2026-11-29T11:07:00.039Z",
   "types": {
-    "tlcm": { "title": "LCM", "url": "./6th5-smoothLCM.html", "group": "Class 6" },
-    "tpf": { "title": "Prime Factorisation", "url": "./6th5-smoothPrimeFactorisation.html", "group": "Class 6" }
+    "tlcm": {
+      "title": "LCM",
+      "url": "https://majidmurshadpuri.github.io/EnglishStudyMaterial/6th5-smoothPrimeFactorisation.html",
+      "group": "Class 6"
+    },
+    "tpf": {
+      "title": "Prime Factorisation",
+      "url": "https://majidmurshadpuri.github.io/EnglishStudyMaterial/6th5-smoothLCM.html",
+      "group": "Class 6"
+    }
   },
   "students": {
-    "6_a_1": { "name": "Alice Johnson", "cls": "6", "sec": "A", "roll": "1" }
+    "6_a_1": {
+      "name": "Namra",
+      "cls": "6",
+      "sec": "A",
+      "roll": "1"
+    }
   },
   "assign": {
-    "6_a_1": { "tlcm": { "seed": 583920, "assignedAt": 1 } }
+    "6_a_1": {
+      "tpf": {
+        "seed": 318952,
+        "assignedAt": 1795950306972
+      }
+    }
   }
 }
