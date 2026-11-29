@@ -1,0 +1,41 @@
+{
+  "version": 4,
+  "savedAt": "2026-11-29T10:00:00.000Z",
+  "classes": [
+    {
+      "id": 1,
+      "name": "Mathematics 101",
+      "sections": [
+        {
+          "id": 1,
+          "name": "Section A",
+          "students": [
+            {
+              "id": 1,
+              "token": "st1_x9k2m7p4",
+              "name": "Alice Johnson",
+              "problems": [
+                {
+                  "id": 1,
+                  "title": "Linear Equations",
+                  "url": "./math/linear-equations.html",
+                  "done": false,
+                  "seed": 583920
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "students": []
+    }
+  ],
+  "universalProblemTypes": [
+    {
+      "id": 1,
+      "title": "Linear Equations",
+      "url": "./math/linear-equations.html",
+      "group": "Class 1"
+    }
+  ]
+}
