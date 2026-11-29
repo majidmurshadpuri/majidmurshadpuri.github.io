@@ -1,56 +1,67 @@
 {
-"version": 3,
-"savedAt": "2026-11-29T00:00:00.000Z",
-"savedAtMs": 1795910400000,
-"classes": [
-{
-"id": 1,
-"name": "Mathematics 101",
-"sections": [
-{
-"id": 1,
-"name": "Section A",
-"students": [
-{
-"id": 1,
-"name": "Alice Johnson",
-"problems": [
-{
-"id": 1,
-"title": "Two Sum",
-"url": "https://leetcode.com/problems/two-sum/",
-"done": false
-}
-]
-},
-{
-"id": 2,
-"name": "Bob Smith",
-"problems": []
-}
-]
-}
-],
-"students": []
-}
-],
-"universalProblemTypes": [
-{
-"id": 1,
-"title": "Two Sum",
-"url": "https://leetcode.com/problems/two-sum/",
-"group": "Class 1"
-},
-{
-"id": 2,
-"title": "Valid Parentheses",
-"url": "https://leetcode.com/problems/valid-parentheses/",
-"group": "Class 2"
-}
-],
-"nextClassId": 2,
-"nextSectionId": 2,
-"nextStudentId": 3,
-"nextProblemId": 1,
-"nextUniversalProblemId": 3
+  "version": 3,
+  "savedAt": "2026-11-29T09:38:59.748Z",
+  "savedAtMs": 1795945139748,
+  "classes": [
+    {
+      "id": 1,
+      "name": "Mathematics 101",
+      "sections": [
+        {
+          "id": 1,
+          "name": "Section A",
+          "students": [
+            {
+              "id": 1,
+              "name": "Alice Johnson",
+              "problems": [
+                {
+                  "id": 1,
+                  "title": "Prime Factorisation",
+                  "url": "https://majidmurshadpuri.github.io/EnglishStudyMaterial/6th5-smoothPrimeFactorisation.html",
+                  "done": false
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "name": "Bob Smith",
+              "problems": []
+            }
+          ]
+        }
+      ],
+      "students": []
+    }
+  ],
+  "selectedClassId": 1,
+  "selectedSectionId": 1,
+  "selectedStudentId": 1,
+  "selectedUnivProblemId": 2,
+  "selectedUnivGroupFilter": "ALL",
+  "universalProblemTypes": [
+    {
+      "id": 2,
+      "title": "LCM",
+      "url": "https://majidmurshadpuri.github.io/EnglishStudyMaterial/6th5-smoothLCM.html",
+      "group": "Class 6"
+    },
+    {
+      "id": 1,
+      "title": "Prime Factorisation",
+      "url": "https://majidmurshadpuri.github.io/EnglishStudyMaterial/6th5-smoothPrimeFactorisation.html",
+      "group": "Class 6"
+    }
+  ],
+  "nextClassId": 2,
+  "nextSectionId": 2,
+  "nextStudentId": 3,
+  "nextProblemId": 2,
+  "nextUniversalProblemId": 3,
+  "showingDetail": false,
+  "currentProblemsCollapsed": false,
+  "activeIframeProblemId": null,
+  "isDesktopView": false,
+  "fontScale": 100,
+  "savedScrollY": 348
 }
