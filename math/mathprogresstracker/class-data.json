@@ -1,0 +1,56 @@
+{
+"version": 3,
+"savedAt": "2026-11-29T00:00:00.000Z",
+"savedAtMs": 1795910400000,
+"classes": [
+{
+"id": 1,
+"name": "Mathematics 101",
+"sections": [
+{
+"id": 1,
+"name": "Section A",
+"students": [
+{
+"id": 1,
+"name": "Alice Johnson",
+"problems": [
+{
+"id": 1,
+"title": "Two Sum",
+"url": "https://leetcode.com/problems/two-sum/",
+"done": false
+}
+]
+},
+{
+"id": 2,
+"name": "Bob Smith",
+"problems": []
+}
+]
+}
+],
+"students": []
+}
+],
+"universalProblemTypes": [
+{
+"id": 1,
+"title": "Two Sum",
+"url": "https://leetcode.com/problems/two-sum/",
+"group": "Class 1"
+},
+{
+"id": 2,
+"title": "Valid Parentheses",
+"url": "https://leetcode.com/problems/valid-parentheses/",
+"group": "Class 2"
+}
+],
+"nextClassId": 2,
+"nextSectionId": 2,
+"nextStudentId": 3,
+"nextProblemId": 1,
+"nextUniversalProblemId": 3
+}

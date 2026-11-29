@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#0f172a">
+  <title>Class Manager Studio (Back Room)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 1.5rem 1rem 3rem;
+      max-width: 38rem;
+      margin: 0 auto;
+      line-height: 1.55;
+    }
+    h1 { font-size: 1.4rem; margin-bottom: 0.35rem; }
+    .sub { color: #94a3b8; font-size: 0.92rem; margin-bottom: 1.25rem; }
+    .box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .box h2 { font-size: 1.1rem; margin-bottom: 0.5rem; color: #f1f5f9; }
+    .box p { font-size: 0.92rem; color: #cbd5e1; margin-bottom: 0.65rem; }
+    .badge {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .badge.on { background: #22c55e; color: #ffffff; }
+    .badge.off { background: rgba(255, 255, 255, 0.15); color: #cbd5e1; }
+    .btn {
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+      background: #3b82f6;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      margin: 6px 8px 0 0;
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn.red { background: #ef4444; }
+    .btn.green { background: #10b981; }
+    code {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      color: #fbbf24;
+    }
+    ol { padding-left: 1.25rem; color: #cbd5e1; font-size: 0.9rem; }
+    ol li { margin-bottom: 0.45rem; }
+  </style>
+</head>
+<body>
+  <h1>🗝️ Class Manager Studio</h1>
+  <p class="sub">Unlinked back room. Only you know this address.</p>
+
+  <div class="box">
+    <h2>1 · Owner Mode on this device</h2>
+    <p>Status: <span id="st" class="badge off">checking…</span></p>
+    <p>
+      When <b>ON</b>, all teacher tools (add/edit/delete classes, sections, students, problem types, assign problems, and export <code>class-data.json</code>) appear on this device.<br>
+      When <b>OFF</b>, you see the exact read-only portal your students see.
+    </p>
+    <button id="onBtn" class="btn" type="button">Turn ON here</button>
+    <button id="offBtn" class="btn red" type="button">Turn OFF here</button>
+    <div style="margin-top: 0.85rem;">
+      <a class="btn green" href="./class_manager_problem_tracker.html">Open Class Manager →</a>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>2 · How to publish updates to students</h2>
+    <ol>
+      <li>Turn <b>ON</b> Owner Mode above on your phone or computer.</li>
+      <li>Open <b>Class Manager</b> and add/edit classes, students, or assign problem types.</li>
+      <li>Tap the <b>⬇️ Export</b> button in the top bar to download <code>class-data.json</code>.</li>
+      <li>Upload and replace <code>class-data.json</code> in the same folder of your GitHub repository.</li>
+      <li>Students opening <code>class_manager_problem_tracker.html</code> will automatically see only their newly assigned problems.</li>
+    </ol>
+  </div>
+
+  <script>
+    (function(){
+      var KEY = 'cm_owner';
+      function isOn() {
+        try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+      }
+      function paint() {
+        var on = isOn();
+        var el = document.getElementById('st');
+        el.textContent = on ? 'ON — Teacher tools visible here' : 'OFF — Student view only';
+        el.className = 'badge ' + (on ? 'on' : 'off');
+      }
+      document.getElementById('onBtn').onclick = function() {
+        try { localStorage.setItem(KEY, '1'); } catch (e) { alert('This browser blocks saving. Use a normal (non-private) tab.'); }
+        paint();
+      };
+      document.getElementById('offBtn').onclick = function() {
+        try { localStorage.removeItem(KEY); } catch (e) {}
+        paint();
+      };
+      paint();
+    })();
+  </script>
+</body>
+</html>

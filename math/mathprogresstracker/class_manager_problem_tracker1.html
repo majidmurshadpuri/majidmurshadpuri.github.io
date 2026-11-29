@@ -1,0 +1,2987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f172a">
+    <title>Class Manager · Problem Tracker</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background: #f0f4f8;
+            color: #1e293b;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+            width: 100%;
+        }
+
+        /* =====================================================================
+           STUDIO-STYLE OWNER MODE GATE
+           When cm_owner !== '1', all teacher/admin editing controls are hidden
+           and students only see Class -> Section -> Student -> Assigned Problems.
+           ===================================================================== */
+        body:not(.owner-mode) #exportBtn,
+        body:not(.owner-mode) #importBtn,
+        body:not(.owner-mode) #universalProblemCard,
+        body:not(.owner-mode) #progressCard,
+        body:not(.owner-mode) #addProblemTypeBtn,
+        body:not(.owner-mode) .problem-delete-btn,
+        body:not(.owner-mode) #btnAddFirstClass,
+        body:not(.owner-mode) #btnAddFirstSection,
+        body:not(.owner-mode) #btnAddFirstStudent,
+        body:not(.owner-mode) #renameClassBtn,
+        body:not(.owner-mode) #deleteClassBtn,
+        body:not(.owner-mode) #addClassHeaderBtn,
+        body:not(.owner-mode) #renameSectionBtn,
+        body:not(.owner-mode) #deleteSectionBtn,
+        body:not(.owner-mode) #addSectionBtn,
+        body:not(.owner-mode) #renameStudentBtn,
+        body:not(.owner-mode) #deleteStudentBtn,
+        body:not(.owner-mode) #addStudentBtn {
+            display: none !important;
+        }
+
+        .owner-badge {
+            display: none;
+            background: #22c55e;
+            color: #ffffff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-left: 4px;
+        }
+        body.owner-mode .owner-badge {
+            display: inline-block;
+        }
+
+        /* Top App Bar */
+        .app-header {
+            background: #0f172a;
+            color: white;
+            padding: 0.85rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            z-index: 10;
+            flex-shrink: 0;
+            padding-top: max(0.85rem, env(safe-area-inset-top));
+            gap: 0.5rem;
+            width: 100%;
+            position: sticky;
+            top: 0;
+        }
+        .app-header h1 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex-shrink: 1;
+            min-width: 0;
+        }
+        .header-right {
+            display: flex;
+            gap: 0.4rem;
+            align-items: center;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+        .header-btn {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .header-btn:active {
+            background: rgba(255,255,255,0.3);
+            transform: scale(0.95);
+        }
+
+        /* Font Size Control Pill in Header */
+        .font-scale-control {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 2px 6px;
+            gap: 2px;
+            margin-right: 2px;
+        }
+        .font-scale-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 4px 6px;
+            border-radius: 12px;
+            cursor: pointer;
+            line-height: 1;
+            transition: 0.15s;
+        }
+        .font-scale-btn:active {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        .font-scale-label {
+            color: #cbd5e1;
+            font-size: 0.7rem;
+            font-weight: 600;
+            min-width: 32px;
+            text-align: center;
+            user-select: none;
+        }
+
+        /* Main Scrollable Content */
+        .app-content {
+            flex: 1;
+            padding: 0.85rem;
+            padding-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            -webkit-overflow-scrolling: touch;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        body.desktop-mode .app-content {
+            max-width: 100%;
+            padding: 1rem 1.5rem 2rem 1.5rem;
+        }
+
+        /* Edge-to-Edge Student Detail View Layout */
+        .app-content.student-view-active {
+            padding-left: 0;
+            padding-right: 0;
+            padding-top: 0.25rem;
+        }
+
+        /* Active Iframe Mode: Seamless Page Flow */
+        .app-content.iframe-active {
+            padding-bottom: 2rem;
+            height: auto;
+            overflow: visible;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        #studentDetailView {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            width: 100%;
+        }
+
+        .app-content.iframe-active #studentDetailView {
+            flex: 1;
+            height: auto;
+            min-height: 0;
+            gap: 0.5rem;
+        }
+
+        .app-content.iframe-active #detailCard {
+            flex-shrink: 0;
+            padding: 0.85rem;
+            gap: 0.5rem;
+            border-radius: 0;
+            border-left: none;
+            border-right: none;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            animation: slideUp 0.25s ease-out;
+            width: 100%;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #edf2f7;
+            padding-bottom: 0.65rem;
+            gap: 0.5rem;
+        }
+        .card-title {
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .card-actions {
+            display: flex;
+            gap: 0.35rem;
+            align-items: center;
+        }
+
+        /* Select Controls */
+        .select-wrapper {
+            position: relative;
+            width: 100%;
+        }
+        .select-wrapper select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            padding-right: 2.5rem;
+            border-radius: 12px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #1e293b;
+            appearance: none;
+            outline: none;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .select-wrapper select:focus {
+            border-color: #3b82f6;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+        .select-wrapper select:disabled {
+            background: #e2e8f0;
+            color: #94a3b8;
+        }
+        .select-wrapper::after {
+            content: '▼';
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            font-size: 0.75rem;
+            pointer-events: none;
+        }
+
+        /* Icon buttons */
+        .icon-btn {
+            background: #f1f5f9;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #475569;
+            cursor: pointer;
+            transition: 0.15s;
+            flex-shrink: 0;
+        }
+        .icon-btn:active {
+            background: #e2e8f0;
+            transform: scale(0.92);
+        }
+        .icon-btn.danger { color: #ef4444; }
+        .icon-btn.danger:active { background: #fee2e2; }
+        .icon-btn:disabled { opacity: 0.4; pointer-events: none; }
+
+        /* Empty states */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 1rem;
+            background: #f8fafc;
+            border-radius: 14px;
+            border: 1.5px dashed #cbd5e1;
+            color: #64748b;
+            font-size: 0.925rem;
+            text-align: center;
+            gap: 0.85rem;
+            width: 100%;
+        }
+        .btn-outline {
+            background: white;
+            border: 1.5px solid #cbd5e1;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            color: #3b82f6;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+        }
+        .btn-outline:active { background: #f0f9ff; transform: scale(0.98); }
+
+        /* Bottom sheet modal */
+        .bottom-sheet-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .bottom-sheet-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .bottom-sheet {
+            background: white;
+            width: 100%;
+            max-width: 540px;
+            border-radius: 20px 20px 0 0;
+            padding: 1.25rem;
+            padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+            transform: translateY(100%);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .bottom-sheet-overlay.active .bottom-sheet {
+            transform: translateY(0);
+        }
+        .sheet-handle {
+            width: 36px;
+            height: 4px;
+            background: #cbd5e1;
+            border-radius: 2px;
+            align-self: center;
+            margin-bottom: 0.25rem;
+        }
+        .sheet-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #0f172a;
+            text-align: center;
+        }
+        .sheet-message {
+            font-size: 0.92rem;
+            color: #475569;
+            text-align: center;
+            line-height: 1.45;
+            padding: 0.25rem 0.5rem;
+        }
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+        .field-group label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #475569;
+            margin-left: 0.2rem;
+        }
+        .field-group input, .field-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            font-size: 0.95rem;
+            outline: none;
+            transition: 0.2s;
+        }
+        .field-group input:focus, .field-group select:focus {
+            border-color: #3b82f6;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+        .sheet-actions {
+            display: flex;
+            gap: 0.65rem;
+            margin-top: 0.25rem;
+        }
+        .sheet-actions button {
+            flex: 1;
+            padding: 0.85rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: 0.15s;
+        }
+        .btn-cancel {
+            background: #f1f5f9;
+            color: #475569;
+        }
+        .btn-cancel:active { background: #e2e8f0; }
+        .btn-confirm {
+            background: #2563eb;
+            color: white;
+            box-shadow: 0 3px 8px rgba(37, 99, 235, 0.3);
+        }
+        .btn-confirm:active {
+            background: #1d4ed8;
+            transform: translateY(1px);
+        }
+        .btn-danger-confirm {
+            background: #ef4444;
+            color: white;
+            box-shadow: 0 3px 8px rgba(239, 68, 68, 0.3);
+        }
+        .btn-danger-confirm:active {
+            background: #dc2626;
+            transform: translateY(1px);
+        }
+
+        .hidden { display: none !important; }
+
+        /* Toast notification */
+        .toast-banner {
+            position: fixed;
+            bottom: 1.25rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #0f172a;
+            color: white;
+            padding: 0.65rem 1.2rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+            white-space: nowrap;
+            max-width: 90vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .toast-banner.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Student detail view */
+        .student-detail-view {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+        .detail-student-select-wrap {
+            flex: 1;
+            min-width: 0;
+            max-width: 260px;
+        }
+        .detail-student-select-wrap select {
+            padding: 0.45rem 2.1rem 0.45rem 0.75rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0f172a;
+            border-radius: 10px;
+            background: #f1f5f9;
+            border: 1.5px solid #cbd5e1;
+        }
+        .detail-student-select-wrap::after {
+            right: 0.75rem;
+            font-size: 0.7rem;
+        }
+        .detail-back-btn {
+            background: none;
+            border: none;
+            font-size: 0.95rem;
+            cursor: pointer;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.3rem 0;
+            font-weight: 600;
+        }
+        .problem-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+        .problem-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 0.65rem 0.85rem;
+            cursor: pointer;
+            transition: 0.15s;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .problem-item:active {
+            background: #f1f5f9;
+        }
+        .problem-item.active-problem {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+        .problem-link {
+            flex: 1 1 180px;
+            min-width: 0;
+            font-weight: 500;
+            color: #0f172a;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: normal;
+            word-break: break-word;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            font-size: 0.9rem;
+        }
+        .problem-done-btn {
+            background: #e2e8f0;
+            border: none;
+            padding: 0.35rem 0.7rem;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+            transition: 0.15s;
+            white-space: nowrap;
+        }
+        .problem-done-btn.done {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .problem-done-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Seamless Iframe Integration */
+        .iframe-card {
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: auto;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            background: transparent;
+        }
+        
+        .app-content.iframe-active .iframe-card {
+            display: flex;
+            flex-direction: column;
+            height: auto;
+        }
+
+        .iframe-container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: auto;
+        }
+        
+        .iframe-container iframe {
+            width: 100%;
+            height: auto;
+            border: none;
+            display: block;
+            background: white;
+            transition: height 0.15s ease;
+            overflow: hidden !important;
+        }
+        
+        .iframe-header {
+            padding: 0.75rem 1rem;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            gap: 0.5rem;
+        }
+        .iframe-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #0f172a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .iframe-close-inline {
+            background: #e2e8f0;
+            border: none;
+            padding: 0.35rem 0.7rem;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            transition: 0.15s;
+            flex-shrink: 0;
+        }
+        .iframe-close-inline:active {
+            background: #cbd5e1;
+        }
+
+        .toggle-problems-btn {
+            background: none;
+            border: 1px solid #cbd5e1;
+            border-radius: 20px;
+            padding: 0.35rem 0.85rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #475569;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            align-self: flex-start;
+        }
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+        }
+
+        /* Universal Problem Type List on Home Page */
+        .univ-problem-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .univ-problem-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 0.6rem 0.75rem;
+            gap: 0.5rem;
+            transition: 0.15s;
+        }
+        .univ-problem-title-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.1rem;
+            overflow: hidden;
+        }
+        .univ-problem-title {
+            font-weight: 500;
+            font-size: 0.875rem;
+            color: #0f172a;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .univ-problem-group {
+            font-size: 0.7rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+        .univ-problem-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+            flex-shrink: 0;
+        }
+        .move-btn {
+            background: none;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: #475569;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .move-btn:active {
+            background: #e2e8f0;
+            transform: scale(0.9);
+        }
+        .move-btn:disabled {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        .univ-empty {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            text-align: center;
+            padding: 0.6rem;
+            font-style: italic;
+        }
+
+        /* Selection list for adding problem types to student */
+        .select-problem-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+        .select-problem-item {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.65rem 0.85rem;
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .select-problem-item.selected {
+            background: #eff6ff;
+            border-color: #3b82f6;
+        }
+        .select-problem-item .check-icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            color: white;
+            flex-shrink: 0;
+            transition: 0.15s;
+        }
+        .select-problem-item.selected .check-icon {
+            background: #3b82f6;
+            border-color: #3b82f6;
+        }
+        .select-problem-item .title-text-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.1rem;
+        }
+        .select-problem-item .title-text {
+            font-weight: 500;
+            font-size: 0.875rem;
+            color: #1e293b;
+        }
+        .select-problem-item .group-text {
+            font-size: 0.7rem;
+            color: #64748b;
+        }
+
+        /* Group badge styling */
+        .group-badge {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #475569;
+            padding: 0.1rem 0.35rem;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Progress tracker */
+        .progress-group-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+        .progress-group-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 0.65rem 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .progress-group-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+        .progress-group-name {
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .progress-group-count {
+            font-size: 0.7rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+        .progress-bar-bg {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: #3b82f6;
+            border-radius: 3px;
+            transition: width 0.4s ease;
+            min-width: 0;
+        }
+        .progress-empty {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-align: center;
+            padding: 0.5rem;
+            font-style: italic;
+        }
+        .student-progress-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .student-progress-row {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 0.5rem 0.7rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        .student-progress-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .student-progress-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #0f172a;
+        }
+        .student-progress-pct {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top App Bar -->
+<header class="app-header" id="appHeader">
+    <h1>🎓 Class Manager <span class="owner-badge">Owner</span></h1>
+    <div class="header-right">
+        <div class="font-scale-control" title="Font Scale Adjustment">
+            <button class="font-scale-btn" id="fontDecBtn">A-</button>
+            <span class="font-scale-label" id="fontScaleLabel">100%</span>
+            <button class="font-scale-btn" id="fontIncBtn">A+</button>
+        </div>
+        <button class="header-btn" id="viewModeBtn" title="Toggle Desktop / Mobile View">💻</button>
+        <button class="header-btn" id="exportBtn" title="Export class-data.json for GitHub">⬇️</button>
+        <button class="header-btn" id="importBtn" title="Import class-data.json">⬆️</button>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="app-content" id="appContent">
+    <!-- ================= CLASS CARD ================= -->
+    <div class="card" id="classCard">
+        <div class="card-header">
+            <span class="card-title">Class</span>
+            <div class="card-actions">
+                <button class="icon-btn" id="renameClassBtn" title="Rename class">✏️</button>
+                <button class="icon-btn danger" id="deleteClassBtn" title="Delete class">🗑️</button>
+            </div>
+        </div>
+        <div class="select-wrapper" id="classSelectWrapper">
+            <select id="classSelect"></select>
+        </div>
+        <div class="empty-state hidden" id="classEmptyState">
+            <span>No classes yet.</span>
+            <button class="btn-outline" id="btnAddFirstClass">➕ Create Class</button>
+        </div>
+    </div>
+
+    <!-- ================= SECTION CARD ================= -->
+    <div class="card hidden" id="sectionCard">
+        <div class="card-header">
+            <span class="card-title">Section</span>
+            <div class="card-actions">
+                <button class="icon-btn" id="renameSectionBtn" title="Rename section">✏️</button>
+                <button class="icon-btn danger" id="deleteSectionBtn" title="Delete section">🗑️</button>
+                <button class="icon-btn" id="addSectionBtn" title="Add section" style="color:#2563eb;">➕</button>
+            </div>
+        </div>
+        <div class="select-wrapper" id="sectionSelectWrapper">
+            <select id="sectionSelect"></select>
+        </div>
+        <div class="empty-state hidden" id="sectionEmptyState">
+            <span>This class has no sections.</span>
+            <button class="btn-outline" id="btnAddFirstSection">➕ Add Section</button>
+        </div>
+    </div>
+
+    <!-- ================= STUDENT CARD ================= -->
+    <div class="card hidden" id="studentCard">
+        <div class="card-header">
+            <span class="card-title">Student</span>
+            <div class="card-actions">
+                <button class="icon-btn" id="renameStudentBtn" title="Rename student">✏️</button>
+                <button class="icon-btn danger" id="deleteStudentBtn" title="Delete student">🗑️</button>
+                <button class="icon-btn" id="addStudentBtn" title="Add student" style="color:#2563eb;">➕</button>
+            </div>
+        </div>
+        <div class="select-wrapper" id="studentSelectWrapper">
+            <select id="studentSelect"></select>
+        </div>
+        <div class="empty-state hidden" id="studentEmptyState">
+            <span>No students here yet.</span>
+            <button class="btn-outline" id="btnAddFirstStudent">➕ Add Student</button>
+        </div>
+    </div>
+
+    <!-- ================= PROGRESS TRACKER CARD ================= -->
+    <div class="card hidden" id="progressCard">
+        <div class="card-header">
+            <span class="card-title">📊 Progress Tracker</span>
+        </div>
+        <div id="progressContent">
+            <!-- Progress tracker injected here -->
+        </div>
+    </div>
+
+    <!-- ================= UNIVERSAL PROBLEM TYPES CARD ================= -->
+    <div class="card hidden" id="universalProblemCard">
+        <div class="card-header">
+            <span class="card-title">📚 Problem Types</span>
+            <div class="card-actions">
+                <button class="icon-btn" id="renameUnivProblemBtn" title="Rename/Edit problem type">✏️</button>
+                <button class="icon-btn danger" id="deleteUnivProblemBtn" title="Delete problem type">🗑️</button>
+                <button class="icon-btn" id="addUniversalProblemBtn" title="Add problem type" style="color:#2563eb;">➕</button>
+            </div>
+        </div>
+        
+        <!-- Filter for Problem Types -->
+        <div style="display:flex; flex-direction:column; gap:0.65rem;">
+            <div style="display:flex; gap:0.5rem; align-items:center;">
+                <label style="font-size:0.8rem; font-weight:600; color:#64748b; min-width:80px;">Filter Group:</label>
+                <div class="select-wrapper" style="flex:1;">
+                    <select id="univGroupFilterSelect">
+                        <option value="ALL">All Groups</option>
+                        <option value="Class 1">Class 1</option>
+                        <option value="Class 2">Class 2</option>
+                        <option value="Class 3">Class 3</option>
+                        <option value="Class 4">Class 4</option>
+                        <option value="Class 5">Class 5</option>
+                        <option value="Class 6">Class 6</option>
+                        <option value="Class 7">Class 7</option>
+                        <option value="Class 8">Class 8</option>
+                        <option value="Class 9">Class 9</option>
+                        <option value="Class 10">Class 10</option>
+                        <option value="Class 11">Class 11</option>
+                        <option value="Class 12">Class 12</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div id="universalProblemListContainer" class="univ-problem-list" style="margin-top:0.25rem;">
+            <!-- Universal problem items injected here -->
+        </div>
+    </div>
+
+    <!-- ================= STUDENT DETAIL VIEW ================= -->
+    <div id="studentDetailView" class="hidden student-detail-view">
+        
+        <!-- FIRST CARD: Student Info & Problems -->
+        <div class="card" id="detailCard" style="border-radius:0; border-left:none; border-right:none;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+                <div class="select-wrapper detail-student-select-wrap">
+                    <select id="detailStudentSelect" aria-label="Switch student"></select>
+                </div>
+                <button class="detail-back-btn" id="backToMainBtn">← Back</button>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-top:0.25rem;">
+                <span class="section-label">Assigned Problem Types</span>
+                <button class="btn-outline" id="addProblemTypeBtn">➕ Assign Problem Type</button>
+            </div>
+            <div id="problemListContainer" class="problem-list">
+                <!-- Problem items injected here -->
+            </div>
+            <button class="toggle-problems-btn" id="toggleProblemsBtn">▼ Show problems</button>
+        </div>
+
+        <!-- SECOND CARD: Expanding Iframe -->
+        <div class="card iframe-card hidden" id="iframeCard">
+            <div class="iframe-container" id="iframeContainer">
+                <div class="iframe-header">
+                    <span class="iframe-title" id="iframeTitle">Loading...</span>
+                    <button class="iframe-close-inline" id="closeIframeBtn">✕ Close</button>
+                </div>
+                <iframe id="problemIframe" src="about:blank" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" scrolling="no"></iframe>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<!-- Bottom Sheet Modal -->
+<div class="bottom-sheet-overlay" id="modalOverlay">
+    <div class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-title" id="modalTitle">Enter name</div>
+        <div id="modalFields"></div>
+        <div class="sheet-actions" id="modalActions">
+            <button class="btn-cancel" id="modalCancelBtn">Cancel</button>
+            <button class="btn-confirm" id="modalConfirmBtn">Save</button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Feedback Banner -->
+<div class="toast-banner" id="toastBanner"></div>
+
+<!-- Hidden file input for import -->
+<input type="file" id="importFileInput" accept=".json,application/json" style="display:none;">
+
+<script>
+    (function(){
+        const OWNER_KEY = 'cm_owner';
+        const STORAGE_KEY = 'classManagerMobileData';
+        const STUDENT_DONE_KEY = 'classManagerStudentDoneMap';
+        const REPO_JSON_URL = './class-data.json';
+        const IDB_NAME = 'ClassManagerPersistentDB';
+        const IDB_STORE = 'appStateStore';
+        const IDB_RECORD_KEY = 'singletonState';
+
+        // Check Owner Mode (set via class-studio.html)
+        let OWNER = false;
+        try { OWNER = localStorage.getItem(OWNER_KEY) === '1'; } catch (e) {}
+        if (OWNER) {
+            document.body.classList.add('owner-mode');
+        }
+
+        // ---------- DATA ----------
+        let classes = [];
+        let selectedClassId = null;
+        let selectedSectionId = null;
+        let selectedStudentId = null;
+        let selectedUnivProblemId = null;
+        let selectedUnivGroupFilter = 'ALL';
+        let nextClassId = 1;
+        let nextSectionId = 1;
+        let nextStudentId = 1;
+        let nextProblemId = 1;
+        let nextUniversalProblemId = 1;
+
+        let universalProblemTypes = [];
+        let showingDetail = false;
+        let currentProblemsCollapsed = false;
+        let activeIframeProblemId = null; 
+        let isDesktopView = false;
+        let fontScale = 100;
+        let savedScrollY = 0;
+        let isRestoringInitialScroll = false;
+        let lastSavedTimestamp = 0;
+
+        const GROUP_OPTIONS = ['Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5', 'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10', 'Class 11', 'Class 12'];
+
+        // ---------- DOM ----------
+        const appContent = document.getElementById('appContent');
+        const viewModeBtn = document.getElementById('viewModeBtn');
+        const fontDecBtn = document.getElementById('fontDecBtn');
+        const fontIncBtn = document.getElementById('fontIncBtn');
+        const fontScaleLabel = document.getElementById('fontScaleLabel');
+        const toastBanner = document.getElementById('toastBanner');
+
+        const classSelect = document.getElementById('classSelect');
+        const sectionSelect = document.getElementById('sectionSelect');
+        const studentSelect = document.getElementById('studentSelect');
+
+        const classSelectWrapper = document.getElementById('classSelectWrapper');
+        const classEmptyState = document.getElementById('classEmptyState');
+        const sectionCard = document.getElementById('sectionCard');
+        const sectionSelectWrapper = document.getElementById('sectionSelectWrapper');
+        const sectionEmptyState = document.getElementById('sectionEmptyState');
+        const studentCard = document.getElementById('studentCard');
+        const studentSelectWrapper = document.getElementById('studentSelectWrapper');
+        const studentEmptyState = document.getElementById('studentEmptyState');
+
+        const progressCard = document.getElementById('progressCard');
+        const progressContent = document.getElementById('progressContent');
+
+        const universalProblemCard = document.getElementById('universalProblemCard');
+        const universalProblemListContainer = document.getElementById('universalProblemListContainer');
+        const univGroupFilterSelect = document.getElementById('univGroupFilterSelect');
+        const addUniversalProblemBtn = document.getElementById('addUniversalProblemBtn');
+        const renameUnivProblemBtn = document.getElementById('renameUnivProblemBtn');
+        const deleteUnivProblemBtn = document.getElementById('deleteUnivProblemBtn');
+
+        const studentDetailView = document.getElementById('studentDetailView');
+        const backToMainBtn = document.getElementById('backToMainBtn');
+        const detailStudentSelect = document.getElementById('detailStudentSelect');
+        const addProblemTypeBtn = document.getElementById('addProblemTypeBtn');
+        const problemListContainer = document.getElementById('problemListContainer');
+        const toggleProblemsBtn = document.getElementById('toggleProblemsBtn');
+        
+        const iframeCard = document.getElementById('iframeCard');
+        const problemIframe = document.getElementById('problemIframe');
+        const closeIframeBtn = document.getElementById('closeIframeBtn');
+        const iframeTitle = document.getElementById('iframeTitle');
+
+        const exportBtn = document.getElementById('exportBtn');
+        const importBtn = document.getElementById('importBtn');
+        const importFileInput = document.getElementById('importFileInput');
+
+        const renameClassBtn = document.getElementById('renameClassBtn');
+        const deleteClassBtn = document.getElementById('deleteClassBtn');
+        const renameSectionBtn = document.getElementById('renameSectionBtn');
+        const deleteSectionBtn = document.getElementById('deleteSectionBtn');
+        const addSectionBtn = document.getElementById('addSectionBtn');
+        const renameStudentBtn = document.getElementById('renameStudentBtn');
+        const deleteStudentBtn = document.getElementById('deleteStudentBtn');
+        const addStudentBtn = document.getElementById('addStudentBtn');
+
+        const btnAddFirstClass = document.getElementById('btnAddFirstClass');
+        const btnAddFirstSection = document.getElementById('btnAddFirstSection');
+        const btnAddFirstStudent = document.getElementById('btnAddFirstStudent');
+
+        // Modal
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalFields = document.getElementById('modalFields');
+        const modalActions = document.getElementById('modalActions');
+        const modalCancelBtn = document.getElementById('modalCancelBtn');
+        const modalConfirmBtn = document.getElementById('modalConfirmBtn');
+
+        // ---------- TOAST & CUSTOM CONFIRM SHEET ----------
+        let toastTimer = null;
+        function showToast(msg) {
+            if (!toastBanner) return;
+            toastBanner.textContent = msg;
+            toastBanner.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastBanner.classList.remove('show');
+            }, 2400);
+        }
+
+        function openConfirmSheet(title, message, confirmLabel, onConfirm, isDanger = true) {
+            modalTitle.textContent = title;
+            modalFields.innerHTML = `<div class="sheet-message">${escapeHtml(message)}</div>`;
+            modalActions.style.display = 'flex';
+            modalCancelBtn.style.display = 'block';
+            modalConfirmBtn.textContent = confirmLabel || 'Confirm';
+            modalConfirmBtn.className = isDanger ? 'btn-danger-confirm' : 'btn-confirm';
+            modalConfirmBtn.onclick = () => {
+                closeModal();
+                if (onConfirm) onConfirm();
+            };
+            modalOverlay.classList.add('active');
+        }
+
+        // ---------- VIEW MODE PERSISTENCE & APPLY ----------
+        function applyViewMode() {
+            let metaViewport = document.querySelector('meta[name="viewport"]');
+            if (!metaViewport) {
+                metaViewport = document.createElement('meta');
+                metaViewport.name = 'viewport';
+                document.head.appendChild(metaViewport);
+            }
+            if (isDesktopView) {
+                metaViewport.content = 'width=1024, initial-scale=0.3, minimum-scale=0.1, maximum-scale=3.0, user-scalable=yes';
+                document.body.style.minWidth = '1024px';
+                document.body.classList.add('desktop-mode');
+                if (viewModeBtn) viewModeBtn.textContent = '📱';
+            } else {
+                metaViewport.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
+                document.body.style.minWidth = '';
+                document.body.classList.remove('desktop-mode');
+                if (viewModeBtn) viewModeBtn.textContent = '💻';
+            }
+        }
+
+        function applyFontScale() {
+            document.documentElement.style.fontSize = (fontScale / 100 * 16) + 'px';
+            if (fontScaleLabel) fontScaleLabel.textContent = fontScale + '%';
+        }
+
+        if (viewModeBtn) {
+            viewModeBtn.addEventListener('click', () => {
+                isDesktopView = !isDesktopView;
+                applyViewMode();
+                saveToStorage();
+            });
+        }
+
+        if (fontDecBtn && fontIncBtn) {
+            fontDecBtn.addEventListener('click', () => {
+                if (fontScale > 70) {
+                    fontScale -= 10;
+                    applyFontScale();
+                    saveToStorage();
+                }
+            });
+            fontIncBtn.addEventListener('click', () => {
+                if (fontScale < 250) {
+                    fontScale += 10;
+                    applyFontScale();
+                    saveToStorage();
+                }
+            });
+        }
+
+        // ---------- STUDENT LOCAL DONE PROGRESS (for Student Mode) ----------
+        function getStudentDoneMap() {
+            try {
+                const raw = localStorage.getItem(STUDENT_DONE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) { return {}; }
+        }
+
+        function saveStudentDoneStatus(studentId, problemId, isDone) {
+            try {
+                const map = getStudentDoneMap();
+                map[`${studentId}_${problemId}`] = !!isDone;
+                localStorage.setItem(STUDENT_DONE_KEY, JSON.stringify(map));
+            } catch (e) {}
+        }
+
+        function applyStudentDoneMap(data) {
+            const map = getStudentDoneMap();
+            (data.classes || []).forEach(c => {
+                (c.sections || []).forEach(s => {
+                    (s.students || []).forEach(st => {
+                        (st.problems || []).forEach(p => {
+                            const key = `${st.id}_${p.id}`;
+                            if (key in map) p.done = map[key];
+                        });
+                    });
+                });
+                (c.students || []).forEach(st => {
+                    (st.problems || []).forEach(p => {
+                        const key = `${st.id}_${p.id}`;
+                        if (key in map) p.done = map[key];
+                    });
+                });
+            });
+        }
+
+        // ---------- FETCH REPO JSON (./class-data.json) ----------
+        async function fetchRepoJson() {
+            try {
+                const res = await fetch(REPO_JSON_URL + '?t=' + Date.now(), { cache: 'no-store' });
+                if (res.ok) {
+                    const parsed = await res.json();
+                    if (parsed && Array.isArray(parsed.classes)) return parsed;
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        // ---------- PERSISTENCE ----------
+        function openStateDB() {
+            return new Promise((resolve, reject) => {
+                if (!window.indexedDB) {
+                    reject(new Error('IndexedDB unavailable'));
+                    return;
+                }
+                const req = indexedDB.open(IDB_NAME, 1);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(IDB_STORE)) {
+                        db.createObjectStore(IDB_STORE);
+                    }
+                };
+                req.onsuccess = (e) => resolve(e.target.result);
+                req.onerror = (e) => reject(e.target.error);
+            });
+        }
+
+        function saveToIndexedDB(payload) {
+            openStateDB().then((db) => {
+                const tx = db.transaction(IDB_STORE, 'readwrite');
+                tx.objectStore(IDB_STORE).put(payload, IDB_RECORD_KEY);
+            }).catch(() => {});
+        }
+
+        function loadFromIndexedDB() {
+            return openStateDB().then((db) => {
+                return new Promise((resolve) => {
+                    const tx = db.transaction(IDB_STORE, 'readonly');
+                    const req = tx.objectStore(IDB_STORE).get(IDB_RECORD_KEY);
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => resolve(null);
+                });
+            }).catch(() => null);
+        }
+
+        function readWindowNameState() {
+            try {
+                if (window.name && window.name.startsWith('CM_STATE:')) {
+                    const parsed = JSON.parse(window.name.slice(9));
+                    if (parsed && Array.isArray(parsed.classes)) return parsed;
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function readLocalStorageState() {
+            try {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                if (stored) {
+                    const parsed = JSON.parse(stored);
+                    if (parsed && Array.isArray(parsed.classes)) return parsed;
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function applyParsedState(parsed, isStudentView = false) {
+            lastSavedTimestamp = parsed.savedAtMs || Date.parse(parsed.savedAt || '') || 0;
+            classes = Array.isArray(parsed.classes) ? parsed.classes : [];
+            universalProblemTypes = Array.isArray(parsed.universalProblemTypes) ? parsed.universalProblemTypes : [];
+
+            if (!isStudentView) {
+                selectedClassId = parsed.selectedClassId ?? null;
+                selectedSectionId = parsed.selectedSectionId ?? null;
+                selectedStudentId = parsed.selectedStudentId ?? null;
+                selectedUnivProblemId = parsed.selectedUnivProblemId ?? null;
+                selectedUnivGroupFilter = parsed.selectedUnivGroupFilter || 'ALL';
+                showingDetail = !!parsed.showingDetail;
+                currentProblemsCollapsed = !!parsed.currentProblemsCollapsed;
+                activeIframeProblemId = parsed.activeIframeProblemId ?? null;
+                isDesktopView = !!parsed.isDesktopView;
+                fontScale = typeof parsed.fontScale === 'number' ? parsed.fontScale : 100;
+                savedScrollY = typeof parsed.savedScrollY === 'number' ? parsed.savedScrollY : 0;
+            } else {
+                // In Student Mode, start cleanly on Class/Section/Student selector
+                selectedClassId = classes.length ? classes[0].id : null;
+                selectedSectionId = null;
+                selectedStudentId = null;
+                showingDetail = false;
+                activeIframeProblemId = null;
+            }
+
+            const maxClassId = classes.reduce((max, c) => Math.max(max, c.id || 0), 0);
+            nextClassId = Math.max(parsed.nextClassId || 1, maxClassId + 1);
+            let maxSectionId = 0;
+            let maxStudentId = 0;
+            let maxProblemId = 0;
+            let maxUnivProblemId = 0;
+
+            classes.forEach(c => {
+                (c.sections || []).forEach(s => {
+                    maxSectionId = Math.max(maxSectionId, s.id || 0);
+                    (s.students || []).forEach(st => {
+                        if (st && typeof st === 'object' && st.id) maxStudentId = Math.max(maxStudentId, st.id);
+                        if (st.problems) st.problems.forEach(p => { if (p.id) maxProblemId = Math.max(maxProblemId, p.id); });
+                    });
+                });
+                (c.students || []).forEach(st => {
+                    if (st && typeof st === 'object' && st.id) maxStudentId = Math.max(maxStudentId, st.id);
+                    if (st.problems) st.problems.forEach(p => { if (p.id) maxProblemId = Math.max(maxProblemId, p.id); });
+                });
+            });
+            universalProblemTypes.forEach(up => {
+                if (up.id) maxUnivProblemId = Math.max(maxUnivProblemId, up.id);
+            });
+
+            nextSectionId = Math.max(parsed.nextSectionId || 1, maxSectionId + 1);
+            nextStudentId = Math.max(parsed.nextStudentId || 1, maxStudentId + 1);
+            nextProblemId = Math.max(parsed.nextProblemId || 1, maxProblemId + 1);
+            nextUniversalProblemId = Math.max(parsed.nextUniversalProblemId || 1, maxUnivProblemId + 1);
+
+            classes.forEach(c => {
+                c.sections = c.sections || [];
+                c.students = c.students || [];
+                c.sections.forEach(s => {
+                    if (s.students && s.students.length && typeof s.students[0] === 'string') {
+                        s.students = s.students.map(name => ({ id: nextStudentId++, name, problems: [] }));
+                    } else {
+                        s.students = (s.students || []).map(st => {
+                            if (!st.problems) st.problems = [];
+                            return st;
+                        });
+                    }
+                });
+                c.students = c.students.map(st => {
+                    if (typeof st === 'string') return { id: nextStudentId++, name: st, problems: [] };
+                    if (!st.problems) st.problems = [];
+                    return st;
+                });
+            });
+
+            universalProblemTypes = universalProblemTypes.map(up => ({
+                ...up,
+                group: up.group || 'Class 1'
+            }));
+
+            // Validate selected IDs
+            if (selectedClassId && !classes.some(c => c.id === selectedClassId)) {
+                selectedClassId = classes.length ? classes[0].id : null;
+                selectedSectionId = null;
+                selectedStudentId = null;
+            }
+            if (selectedClassId) {
+                const cls = classes.find(c => c.id === selectedClassId);
+                if (cls) {
+                    if (!cls.sections.some(s => s.id === selectedSectionId)) {
+                        selectedSectionId = cls.sections.length ? cls.sections[0].id : null;
+                        selectedStudentId = null;
+                    }
+                    if (selectedSectionId) {
+                        const sec = cls.sections.find(s => s.id === selectedSectionId);
+                        if (sec && (!sec.students || !sec.students.some(st => st.id === selectedStudentId))) {
+                            selectedStudentId = (sec.students && sec.students.length) ? sec.students[0].id : null;
+                        }
+                    } else if (cls.students && cls.students.length) {
+                        if (!cls.students.some(st => st.id === selectedStudentId)) {
+                            selectedStudentId = cls.students[0].id;
+                        }
+                    } else {
+                        selectedStudentId = null;
+                    }
+                }
+            }
+
+            if (univGroupFilterSelect) {
+                univGroupFilterSelect.value = selectedUnivGroupFilter;
+            }
+        }
+
+        function readBackupState() {
+            try {
+                const stored = localStorage.getItem(STORAGE_KEY + '_backup');
+                if (stored) {
+                    const parsed = JSON.parse(stored);
+                    if (parsed && Array.isArray(parsed.classes)) return parsed;
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function stateTime(s) {
+            return (s && (s.savedAtMs || Date.parse(s.savedAt || ''))) || 0;
+        }
+
+        async function loadFromStorage() {
+            const repoState = await fetchRepoJson();
+
+            // STUDENT MODE: Always load live data from ./class-data.json in your GitHub repo
+            if (!OWNER) {
+                if (repoState) {
+                    applyStudentDoneMap(repoState);
+                    applyParsedState(repoState, true);
+                    applyViewMode();
+                    applyFontScale();
+                    return;
+                }
+                // Fallback if opened locally before uploading class-data.json
+                const localFallback = readLocalStorageState();
+                if (localFallback) {
+                    applyParsedState(localFallback, true);
+                    applyViewMode();
+                    applyFontScale();
+                    return;
+                }
+                classes = [];
+                applyViewMode();
+                applyFontScale();
+                return;
+            }
+
+            // OWNER MODE: Load from local device storage or fall back to ./class-data.json
+            const idbState = await loadFromIndexedDB();
+            const candidates = [readLocalStorageState(), readWindowNameState(), idbState, readBackupState(), repoState]
+                .filter(s => s && Array.isArray(s.classes));
+            candidates.sort((a, b) => stateTime(b) - stateTime(a));
+            const bestState = candidates[0] || null;
+
+            if (bestState) {
+                applyParsedState(bestState, false);
+                applyViewMode();
+                applyFontScale();
+                return;
+            }
+            seedDefaults();
+        }
+
+        function seedDefaults() {
+            classes = [
+                {
+                    id: nextClassId++,
+                    name: 'Mathematics 101',
+                    sections: [
+                        { id: nextSectionId++, name: 'Section A', students: [
+                            { id: nextStudentId++, name: 'Alice Johnson', problems: [] },
+                            { id: nextStudentId++, name: 'Bob Smith', problems: [] }
+                        ]},
+                        { id: nextSectionId++, name: 'Section B', students: [
+                            { id: nextStudentId++, name: 'Diana Prince', problems: [] }
+                        ]}
+                    ],
+                    students: []
+                }
+            ];
+            universalProblemTypes = [
+                { id: nextUniversalProblemId++, title: 'Two Sum', url: 'https://leetcode.com/problems/two-sum/', group: 'Class 1' },
+                { id: nextUniversalProblemId++, title: 'Valid Parentheses', url: 'https://leetcode.com/problems/valid-parentheses/', group: 'Class 2' }
+            ];
+            selectedClassId = classes[0]?.id || null;
+            selectedSectionId = classes[0]?.sections[0]?.id || null;
+            selectedStudentId = classes[0]?.sections[0]?.students[0]?.id || null;
+            selectedUnivProblemId = universalProblemTypes[0]?.id || null;
+            selectedUnivGroupFilter = 'ALL';
+            showingDetail = false;
+            currentProblemsCollapsed = false;
+            activeIframeProblemId = null;
+            isDesktopView = false;
+            fontScale = 100;
+            savedScrollY = 0;
+            applyViewMode();
+            applyFontScale();
+            saveToStorage();
+        }
+
+        function buildStateSnapshot() {
+            const nowMs = Date.now();
+            lastSavedTimestamp = nowMs;
+            return {
+                version: 3,
+                savedAt: new Date(nowMs).toISOString(),
+                savedAtMs: nowMs,
+                classes,
+                selectedClassId,
+                selectedSectionId,
+                selectedStudentId,
+                selectedUnivProblemId,
+                selectedUnivGroupFilter,
+                universalProblemTypes,
+                nextClassId,
+                nextSectionId,
+                nextStudentId,
+                nextProblemId,
+                nextUniversalProblemId,
+                showingDetail,
+                currentProblemsCollapsed,
+                activeIframeProblemId,
+                isDesktopView,
+                fontScale,
+                savedScrollY: savedScrollY || 0
+            };
+        }
+
+        let storageReady = false;
+        let lastBackupAt = 0;
+
+        function saveToStorage() {
+            if (!storageReady) return;
+            // Only Owner Mode saves full state to localStorage/IndexedDB
+            if (!OWNER) return;
+
+            const payload = buildStateSnapshot();
+            const serialized = JSON.stringify(payload);
+
+            try {
+                const prev = localStorage.getItem(STORAGE_KEY);
+                if (prev && Date.now() - lastBackupAt > 60000) {
+                    localStorage.setItem(STORAGE_KEY + '_backup', prev);
+                    lastBackupAt = Date.now();
+                }
+            } catch (e) {}
+
+            try {
+                localStorage.setItem(STORAGE_KEY, serialized);
+            } catch (e) {}
+
+            try {
+                window.name = 'CM_STATE:' + serialized;
+            } catch (e) {}
+
+            saveToIndexedDB(payload);
+        }
+
+        let scrollSaveTimer = null;
+        window.addEventListener('scroll', () => {
+            if (isRestoringInitialScroll || !storageReady || !OWNER) return;
+            savedScrollY = window.scrollY || window.pageYOffset || 0;
+            clearTimeout(scrollSaveTimer);
+            scrollSaveTimer = setTimeout(() => {
+                saveToStorage();
+            }, 200);
+        }, { passive: true });
+
+        window.addEventListener('pagehide', saveToStorage);
+        window.addEventListener('beforeunload', saveToStorage);
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') saveToStorage();
+        });
+
+        // ---------- HELPERS ----------
+        function getSelectedClass() { return classes.find(c => c.id === selectedClassId) || null; }
+        function getSelectedSection() {
+            const cls = getSelectedClass();
+            if (!cls || !cls.sections) return null;
+            return cls.sections.find(s => s.id === selectedSectionId) || null;
+        }
+        function getStudentsContainer() {
+            const sec = getSelectedSection();
+            if (sec) return sec.students || (sec.students = []);
+            const cls = getSelectedClass();
+            if (cls) return cls.students || (cls.students = []);
+            return null;
+        }
+        function getSelectedStudent() {
+            const list = getStudentsContainer();
+            if (!list) return null;
+            return list.find(st => st.id === selectedStudentId) || null;
+        }
+        function genClassId() { return nextClassId++; }
+        function genSectionId() { return nextSectionId++; }
+        function genStudentId() { return nextStudentId++; }
+        function genProblemId() { return nextProblemId++; }
+        function genUniversalProblemId() { return nextUniversalProblemId++; }
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function sortAlphabetically(arr, key) {
+            return arr.sort((a, b) => {
+                const valA = (key ? a[key] : a) || '';
+                const valB = (key ? b[key] : b) || '';
+                return valA.toString().localeCompare(valB.toString(), undefined, { sensitivity: 'base' });
+            });
+        }
+
+        function sortUniversalProblems() {
+            universalProblemTypes.sort((a, b) => {
+                const getNum = (g) => parseInt((g || 'Class 1').replace('Class ', '')) || 0;
+                return getNum(a.group) - getNum(b.group);
+            });
+        }
+
+        function deleteUniversalProblem(id) {
+            if (!OWNER) return;
+            const up = universalProblemTypes.find(u => u.id === id);
+            if (!up) return;
+            openConfirmSheet(
+                'Delete Problem Type',
+                `Delete "${up.title}" from universal problem types? Students who already have it assigned will keep it.`,
+                'Delete',
+                () => {
+                    universalProblemTypes = universalProblemTypes.filter(u => u.id !== id);
+                    if (selectedUnivProblemId === id) {
+                        selectedUnivProblemId = null;
+                    }
+                    renderUniversalProblemCard();
+                    renderProgressCard();
+                    saveToStorage();
+                    showToast('Problem type deleted');
+                },
+                true
+            );
+        }
+
+        function updateActionButtons() {
+            const hasClass = !!getSelectedClass();
+            const hasSection = !!getSelectedSection();
+            const hasStudent = !!getSelectedStudent();
+
+            renameClassBtn.disabled = !hasClass;
+            deleteClassBtn.disabled = !hasClass;
+            renameSectionBtn.disabled = !hasSection;
+            deleteSectionBtn.disabled = !hasSection;
+            renameStudentBtn.disabled = !hasStudent;
+            deleteStudentBtn.disabled = !hasStudent;
+        }
+
+        // ---------- RENDER MAIN ----------
+        function renderAll() {
+            if (showingDetail && getSelectedStudent()) {
+                showStudentDetail();
+                return;
+            }
+
+            showingDetail = false;
+            studentDetailView.classList.add('hidden');
+            appContent.classList.remove('iframe-active');
+            appContent.classList.remove('student-view-active');
+            
+            const cards = ['classCard', 'sectionCard', 'studentCard', 'progressCard', 'universalProblemCard'];
+            cards.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = '';
+            });
+            
+            if (classes.length === 0) {
+                document.getElementById('classCard').style.display = '';
+            }
+            
+            renderClassCard();
+            renderSectionCard();
+            renderStudentCard();
+            if (OWNER) {
+                renderProgressCard();
+                renderUniversalProblemCard();
+            }
+            updateActionButtons();
+            saveToStorage();
+        }
+
+        function renderClassCard() {
+            if (!classes.length) {
+                classSelectWrapper.classList.add('hidden');
+                classEmptyState.classList.remove('hidden');
+                return;
+            }
+            classSelectWrapper.classList.remove('hidden');
+            classEmptyState.classList.add('hidden');
+
+            const sortedClasses = sortAlphabetically([...classes], 'name');
+            
+            let html = '';
+            sortedClasses.forEach(cls => {
+                const selected = (cls.id === selectedClassId) ? 'selected' : '';
+                html += `<option value="${cls.id}" ${selected}>${escapeHtml(cls.name)}</option>`;
+            });
+            classSelect.innerHTML = html;
+            if (selectedClassId) classSelect.value = selectedClassId;
+        }
+
+        function renderSectionCard() {
+            const cls = getSelectedClass();
+            if (!cls) {
+                sectionCard.classList.add('hidden');
+                return;
+            }
+            sectionCard.classList.remove('hidden');
+
+            if (!cls.sections || !cls.sections.length) {
+                sectionSelectWrapper.classList.add('hidden');
+                sectionEmptyState.classList.remove('hidden');
+                selectedSectionId = null;
+                return;
+            }
+            sectionSelectWrapper.classList.remove('hidden');
+            sectionEmptyState.classList.add('hidden');
+
+            const sortedSections = sortAlphabetically([...cls.sections], 'name');
+
+            let html = '';
+            sortedSections.forEach(sec => {
+                const selected = (sec.id === selectedSectionId) ? 'selected' : '';
+                html += `<option value="${sec.id}" ${selected}>${escapeHtml(sec.name)}</option>`;
+            });
+            sectionSelect.innerHTML = html;
+            if (!cls.sections.some(s => s.id === selectedSectionId)) {
+                selectedSectionId = cls.sections[0].id;
+            }
+            sectionSelect.value = selectedSectionId;
+        }
+
+        function renderStudentCard() {
+            const cls = getSelectedClass();
+            if (!cls) {
+                studentCard.classList.add('hidden');
+                return;
+            }
+            studentCard.classList.remove('hidden');
+
+            const list = getStudentsContainer();
+            if (!list || !list.length) {
+                studentSelectWrapper.classList.add('hidden');
+                studentEmptyState.classList.remove('hidden');
+                selectedStudentId = null;
+                return;
+            }
+            studentSelectWrapper.classList.remove('hidden');
+            studentEmptyState.classList.add('hidden');
+
+            const sortedStudents = sortAlphabetically([...list], 'name');
+
+            let html = '';
+            if (!OWNER) {
+                html += `<option value="">-- Select your name --</option>`;
+            }
+            sortedStudents.forEach((st, index) => {
+                const selected = (OWNER && st.id === selectedStudentId) ? 'selected' : '';
+                html += `<option value="${st.id}" ${selected}>${index + 1}. ${escapeHtml(st.name)}</option>`;
+            });
+            studentSelect.innerHTML = html;
+            if (OWNER) {
+                if (!list.some(st => st.id === selectedStudentId)) {
+                    selectedStudentId = list[0].id;
+                }
+                studentSelect.value = selectedStudentId;
+            } else {
+                selectedStudentId = null;
+                studentSelect.value = '';
+            }
+        }
+
+        function renderProgressCard() {
+            if (!OWNER) return;
+            const cls = getSelectedClass();
+            if (!cls) {
+                progressCard.classList.add('hidden');
+                return;
+            }
+            const list = getStudentsContainer();
+            if (!list || !list.length) {
+                progressCard.classList.add('hidden');
+                return;
+            }
+            progressCard.classList.remove('hidden');
+            progressContent.innerHTML = '';
+
+            const studentsByGroup = {};
+
+            list.forEach(st => {
+                let currentGroup = 'Unassigned';
+                const problems = st.problems || [];
+                for (let i = problems.length - 1; i >= 0; i--) {
+                    const univ = universalProblemTypes.find(u => u.id === problems[i].id);
+                    if (univ && univ.group) {
+                        currentGroup = univ.group;
+                        break; 
+                    }
+                }
+                if (!studentsByGroup[currentGroup]) {
+                    studentsByGroup[currentGroup] = [];
+                }
+                studentsByGroup[currentGroup].push(st);
+            });
+
+            const groupNames = Object.keys(studentsByGroup).sort((a,b) => {
+                if (a === 'Unassigned') return -1;
+                if (b === 'Unassigned') return 1;
+                const na = parseInt(a.replace('Class ', '')) || 0;
+                const nb = parseInt(b.replace('Class ', '')) || 0;
+                return na - nb;
+            });
+
+            if (!groupNames.length) {
+                progressContent.innerHTML = `<div class="progress-empty">No students found.</div>`;
+                return;
+            }
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'progress-group-list';
+
+            groupNames.forEach(groupName => {
+                const groupBox = document.createElement('div');
+                groupBox.className = 'progress-group-item';
+                const isUnassigned = groupName === 'Unassigned';
+                const groupVal = isUnassigned ? -1 : parseInt(groupName.replace('Class ', '')) || 0;
+                const totalInGroup = isUnassigned ? 0 : universalProblemTypes.filter(up => (up.group || 'Class 1') === groupName).length;
+                const studentsInGroup = studentsByGroup[groupName];
+                sortAlphabetically(studentsInGroup, 'name');
+
+                const studentRowsHtml = studentsInGroup.map(st => {
+                    if (isUnassigned) {
+                        return `
+                            <div class="student-progress-row">
+                                <div class="student-progress-top">
+                                    <span class="student-progress-name">${escapeHtml(st.name)}</span>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    let total = 0;
+                    let done = 0;
+                    (st.problems || []).forEach(p => {
+                        const univ = universalProblemTypes.find(u => u.id === p.id);
+                        if (univ) {
+                            const probVal = parseInt((univ.group || 'Class 1').replace('Class ', '')) || 0;
+                            if (probVal === groupVal) {
+                                total += 1;
+                                if (p.done) done += 1;
+                            }
+                        }
+                    });
+                    
+                    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+                    return `
+                        <div class="student-progress-row">
+                            <div class="student-progress-top">
+                                <span class="student-progress-name">${escapeHtml(st.name)}</span>
+                                <span class="student-progress-pct">${pct}%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width:${pct}%;"></div>
+                            </div>
+                            <span class="progress-group-count" style="font-size:0.7rem; color:#64748b;">${done} / ${total} completed</span>
+                        </div>
+                    `;
+                }).join('');
+
+                groupBox.innerHTML = `
+                    <div class="progress-group-header">
+                        <span class="progress-group-name">${escapeHtml(groupName)}</span>
+                        ${!isUnassigned ? `<span class="progress-group-count">${totalInGroup} type${totalInGroup !== 1 ? 's' : ''} available</span>` : ''}
+                    </div>
+                    <div class="student-progress-list">
+                        ${studentRowsHtml}
+                    </div>
+                `;
+                wrapper.appendChild(groupBox);
+            });
+
+            progressContent.appendChild(wrapper);
+        }
+
+        function renderUniversalProblemCard() {
+            if (!OWNER) return;
+            universalProblemCard.classList.remove('hidden');
+            universalProblemListContainer.innerHTML = '';
+
+            if (univGroupFilterSelect) {
+                univGroupFilterSelect.value = selectedUnivGroupFilter;
+            }
+
+            sortUniversalProblems();
+
+            const filteredProblems = selectedUnivGroupFilter === 'ALL'
+                ? universalProblemTypes
+                : universalProblemTypes.filter(u => (u.group || 'Class 1') === selectedUnivGroupFilter);
+
+            if (!filteredProblems.length) {
+                universalProblemListContainer.innerHTML = `<div class="univ-empty">No problem types in this group. Tap ➕ to add one.</div>`;
+                selectedUnivProblemId = null;
+                if (renameUnivProblemBtn) renameUnivProblemBtn.disabled = true;
+                if (deleteUnivProblemBtn) deleteUnivProblemBtn.disabled = true;
+                return;
+            }
+
+            if (!selectedUnivProblemId || !filteredProblems.some(p => p.id === selectedUnivProblemId)) {
+                selectedUnivProblemId = filteredProblems[0].id;
+            }
+
+            if (renameUnivProblemBtn) renameUnivProblemBtn.disabled = false;
+            if (deleteUnivProblemBtn) deleteUnivProblemBtn.disabled = false;
+
+            filteredProblems.forEach((up, idx) => {
+                const div = document.createElement('div');
+                div.className = 'univ-problem-item';
+                div.style.cursor = 'pointer';
+                if (up.id === selectedUnivProblemId) {
+                    div.style.borderColor = '#3b82f6';
+                    div.style.background = '#eff6ff';
+                }
+                div.dataset.univId = up.id;
+                const groupLabel = up.group ? `<span class="univ-problem-group">${escapeHtml(up.group)}</span>` : '';
+
+                div.innerHTML = `
+                    <div class="univ-problem-title-wrapper">
+                        <span class="univ-problem-title" title="${escapeHtml(up.title)}">${idx + 1}. ${escapeHtml(up.title)}</span>
+                        ${groupLabel}
+                    </div>
+                    <div class="univ-problem-actions">
+                        <button class="move-btn move-up" data-id="${up.id}" data-dir="up" title="Move up" ${(idx === 0 || (filteredProblems[idx - 1].group || 'Class 1') !== (up.group || 'Class 1')) ? 'disabled' : ''}>▲</button>
+                        <button class="move-btn move-down" data-id="${up.id}" data-dir="down" title="Move down" ${(idx === filteredProblems.length - 1 || (filteredProblems[idx + 1].group || 'Class 1') !== (up.group || 'Class 1')) ? 'disabled' : ''}>▼</button>
+                    </div>
+                `;
+                div.addEventListener('click', () => {
+                    selectedUnivProblemId = up.id;
+                    renderUniversalProblemCard();
+                    saveToStorage();
+                });
+                div.querySelector('.move-up').addEventListener('click', (e) => { e.stopPropagation(); moveUniversalProblem(up.id, -1); });
+                div.querySelector('.move-down').addEventListener('click', (e) => { e.stopPropagation(); moveUniversalProblem(up.id, 1); });
+                universalProblemListContainer.appendChild(div);
+            });
+        }
+
+        function moveUniversalProblem(id, direction) {
+            if (!OWNER) return;
+            sortUniversalProblems();
+            const idx = universalProblemTypes.findIndex(p => p.id === id);
+            if (idx === -1) return;
+            const newIdx = idx + direction;
+            if (newIdx < 0 || newIdx >= universalProblemTypes.length) return;
+            if ((universalProblemTypes[newIdx].group || 'Class 1') !== (universalProblemTypes[idx].group || 'Class 1')) return;
+            const temp = universalProblemTypes[idx];
+            universalProblemTypes[idx] = universalProblemTypes[newIdx];
+            universalProblemTypes[newIdx] = temp;
+            renderUniversalProblemCard();
+            saveToStorage();
+        }
+
+        function showAddUniversalProblemModal() {
+            if (!OWNER) return;
+            const defaultGroup = selectedUnivGroupFilter !== 'ALL' ? selectedUnivGroupFilter : 'Class 1';
+            const groupOptionsHtml = GROUP_OPTIONS.map(g => `<option value="${g}" ${g === defaultGroup ? 'selected' : ''}>${g}</option>`).join('');
+            openSheet('New Problem Type', [
+                { label: 'Problem title', value: '', placeholder: 'e.g. Two Sum' },
+                { label: 'URL', value: '', placeholder: 'https://...' },
+                { label: 'Class Group', type: 'select', value: defaultGroup, optionsHtml: groupOptionsHtml }
+            ], (values) => {
+                const title = values[0].trim();
+                const url = values[1].trim();
+                const group = values[2] || 'Class 1';
+                if (!title) return;
+                const newProblem = { id: genUniversalProblemId(), title, url: url || '#', group };
+
+                const selIdx = universalProblemTypes.findIndex(u => u.id === selectedUnivProblemId);
+                if (selIdx !== -1) {
+                    universalProblemTypes.splice(selIdx + 1, 0, newProblem);
+                } else {
+                    universalProblemTypes.push(newProblem);
+                }
+                selectedUnivProblemId = newProblem.id;
+
+                renderUniversalProblemCard();
+                renderProgressCard();
+                saveToStorage();
+                showToast('Problem type added');
+            });
+        }
+
+        function showEditUniversalProblemModal(up) {
+            if (!OWNER) return;
+            const groupOptionsHtml = GROUP_OPTIONS.map(g => `<option value="${g}" ${g === up.group ? 'selected' : ''}>${g}</option>`).join('');
+            openSheet('Edit Problem Type', [
+                { label: 'Problem title', value: up.title, placeholder: 'e.g. Two Sum' },
+                { label: 'URL', value: up.url === '#' ? '' : up.url, placeholder: 'https://...' },
+                { label: 'Class Group', type: 'select', value: up.group || 'Class 1', optionsHtml: groupOptionsHtml }
+            ], (values) => {
+                const title = values[0].trim();
+                const url = values[1].trim();
+                const group = values[2] || 'Class 1';
+                if (!title) return;
+                up.title = title;
+                up.url = url || '#';
+                up.group = group;
+                sortUniversalProblems();
+                renderUniversalProblemCard();
+                classes.forEach(c => {
+                    (c.sections || []).forEach(s => {
+                        (s.students || []).forEach(st => {
+                            (st.problems || []).forEach(p => {
+                                if (p.id === up.id) { p.title = title; p.url = url || '#'; }
+                            });
+                        });
+                    });
+                    (c.students || []).forEach(st => {
+                        (st.problems || []).forEach(p => {
+                            if (p.id === up.id) { p.title = title; p.url = url || '#'; }
+                        });
+                    });
+                });
+                renderProgressCard();
+                saveToStorage();
+                if (showingDetail) renderStudentDetail();
+                showToast('Problem type updated');
+            });
+        }
+
+        // ---------- STUDENT DETAIL VIEW ----------
+        function populateDetailStudentSelect() {
+            if (!detailStudentSelect) return;
+            const list = getStudentsContainer() || [];
+            const sortedStudents = sortAlphabetically([...list], 'name');
+            detailStudentSelect.innerHTML = sortedStudents.map((st, idx) => {
+                const selected = st.id === selectedStudentId ? 'selected' : '';
+                return `<option value="${st.id}" ${selected}>${idx + 1}. ${escapeHtml(st.name)}</option>`;
+            }).join('');
+            if (selectedStudentId) {
+                detailStudentSelect.value = selectedStudentId;
+            }
+        }
+
+        function showStudentDetail() {
+            const st = getSelectedStudent();
+            if (!st) return;
+            
+            showingDetail = true;
+            document.querySelectorAll('.app-content > .card').forEach(c => c.style.display = 'none');
+            studentDetailView.classList.remove('hidden');
+            appContent.classList.add('student-view-active');
+            populateDetailStudentSelect();
+            
+            if (activeIframeProblemId) {
+                const problem = st.problems.find(p => p.id === activeIframeProblemId);
+                if (problem) {
+                    openIframeForProblem(problem, true);
+                } else {
+                    activeIframeProblemId = null;
+                    closeIframe(); 
+                }
+            } else {
+                iframeCard.classList.add('hidden');
+                appContent.classList.remove('iframe-active');
+            }
+            
+            renderStudentDetail();
+            saveToStorage();
+        }
+
+        function renderStudentDetail() {
+            const st = getSelectedStudent();
+            if (!st) { 
+                showingDetail = false; 
+                renderAll(); 
+                return; 
+            }
+            populateDetailStudentSelect();
+
+            const problems = st.problems || [];
+            problemListContainer.innerHTML = '';
+
+            if (!problems.length) {
+                if (OWNER) {
+                    problemListContainer.innerHTML = `<div class="empty-state" style="padding:1rem;">No problem types assigned yet.<br><button class="btn-outline" id="emptyAddProblemBtn" style="margin-top:0.5rem;">➕ Assign Problem Type</button></div>`;
+                    const emptyBtn = document.getElementById('emptyAddProblemBtn');
+                    if (emptyBtn) emptyBtn.onclick = showAssignProblemModal;
+                } else {
+                    problemListContainer.innerHTML = `<div class="empty-state" style="padding:1rem;">No problem types have been assigned to you yet.</div>`;
+                }
+            } else {
+                problems.forEach((p, idx) => {
+                    const div = document.createElement('div');
+                    div.className = 'problem-item';
+                    if (activeIframeProblemId === p.id) {
+                        div.classList.add('active-problem');
+                    }
+                    div.dataset.problemId = p.id;
+                    const univ = universalProblemTypes.find(u => u.id === p.id);
+                    const groupLabel = univ && univ.group ? `<span class="group-badge">${escapeHtml(univ.group)}</span>` : '';
+                    
+                    div.innerHTML = `
+                        <span class="problem-link" title="${escapeHtml(p.title)}">
+                            ${idx + 1}. ${escapeHtml(p.title)} ${groupLabel}
+                        </span>
+                        <div style="display:flex; gap:0.3rem; align-items:center;">
+                            <button class="problem-delete-btn" data-id="${p.id}" title="Delete" style="background:none;border:none;color:#ef4444;cursor:pointer;font-size:0.8rem;font-weight:600;padding:0.2rem 0.5rem;">Delete</button>
+                            <button class="problem-done-btn ${p.done ? 'done' : ''}" data-id="${p.id}">${p.done ? '✓ Done' : 'Mark Done'}</button>
+                        </div>
+                    `;
+                    
+                    div.addEventListener('click', (e) => {
+                        if (e.target.classList.contains('problem-done-btn') || e.target.classList.contains('problem-delete-btn')) return;
+                        openIframeForProblem(p);
+                    });
+                    
+                    const doneBtn = div.querySelector('.problem-done-btn');
+                    doneBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        toggleProblemDone(p.id);
+                    });
+                    
+                    const deleteBtn = div.querySelector('.problem-delete-btn');
+                    if (deleteBtn) {
+                        deleteBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            if (!OWNER) return;
+                            openConfirmSheet(
+                                'Remove Problem',
+                                `Remove "${p.title}" from ${st.name}?`,
+                                'Remove',
+                                () => {
+                                    removeProblemFromStudent(p.id);
+                                    showToast('Problem removed');
+                                },
+                                true
+                            );
+                        });
+                    }
+                    
+                    problemListContainer.appendChild(div);
+                });
+            }
+
+            toggleProblemsBtn.classList.remove('hidden');
+            if (currentProblemsCollapsed) {
+                problemListContainer.style.display = 'none';
+                toggleProblemsBtn.textContent = '▼ Show problems';
+            } else {
+                problemListContainer.style.display = 'flex';
+                toggleProblemsBtn.textContent = '▲ Hide problems';
+            }
+        }
+
+        function openIframeForProblem(problem, isRestoring = false) {
+            if (!problem.url) {
+                showToast('No URL provided for this problem type');
+                return;
+            }
+
+            activeIframeProblemId = problem.id;
+            
+            iframeCard.classList.remove('hidden');
+            appContent.classList.add('iframe-active');
+            
+            let finalUrl = problem.url;
+            if (selectedStudentId && finalUrl !== '#') {
+                const separator = finalUrl.includes('?') ? '&' : '?';
+                if (!finalUrl.includes('studentId=')) {
+                    finalUrl = `${finalUrl}${separator}studentId=${selectedStudentId}`;
+                }
+            }
+
+            if (problemIframe.src !== finalUrl) {
+                iframeTitle.textContent = problem.title;
+                problemIframe.src = finalUrl;
+            }
+
+            problemIframe.onload = function() {
+                try {
+                    const iframeWindow = problemIframe.contentWindow;
+                    const iframeDoc = problemIframe.contentDocument || iframeWindow.document;
+                    if (iframeDoc) {
+                        if (iframeDoc.body) iframeDoc.body.style.overflow = 'hidden';
+                        if (iframeDoc.documentElement) iframeDoc.documentElement.style.overflow = 'hidden';
+                        
+                        const updateHeight = () => {
+                            const body = iframeDoc.body;
+                            const html = iframeDoc.documentElement;
+                            if (body && html) {
+                                const fullHeight = Math.max(
+                                    body.scrollHeight, body.offsetHeight, body.clientHeight,
+                                    html.clientHeight, html.scrollHeight, html.offsetHeight
+                                );
+                                if (fullHeight > 50) {
+                                    problemIframe.style.height = fullHeight + 'px';
+                                }
+                            }
+                        };
+
+                        updateHeight();
+                        setTimeout(updateHeight, 300);
+                        setTimeout(updateHeight, 800);
+                        setTimeout(updateHeight, 1500);
+
+                        if (iframeWindow.MutationObserver && iframeDoc.body) {
+                            const observer = new iframeWindow.MutationObserver(updateHeight);
+                            observer.observe(iframeDoc.body, { childList: true, subtree: true, attributes: true, characterData: true });
+                        }
+                    }
+                } catch (e) {
+                    problemIframe.style.height = '2000px';
+                }
+            };
+            
+            currentProblemsCollapsed = true;
+            problemListContainer.style.display = 'none';
+            toggleProblemsBtn.textContent = '▼ Show problems';
+            
+            if (!isRestoring) {
+                renderStudentDetail();
+            }
+            
+            saveToStorage();
+        }
+
+        window.addEventListener('message', function(event) {
+            if (event.data && (event.data.type === 'resizeIframe' || event.data.height)) {
+                const h = event.data.height || event.data.h;
+                if (h) problemIframe.style.height = h + 'px';
+            }
+        });
+
+        function closeIframe() {
+            activeIframeProblemId = null;
+            iframeCard.classList.add('hidden');
+            appContent.classList.remove('iframe-active');
+            problemIframe.src = 'about:blank';
+            problemIframe.style.height = 'auto';
+            
+            currentProblemsCollapsed = false;
+            problemListContainer.style.display = 'flex';
+            toggleProblemsBtn.textContent = '▲ Hide problems';
+            
+            if (showingDetail) renderStudentDetail();
+            saveToStorage();
+        }
+
+        function toggleProblemDone(problemId) {
+            const st = getSelectedStudent();
+            if (!st || !st.problems) return;
+            const p = st.problems.find(pr => pr.id === problemId);
+            if (p) {
+                p.done = !p.done;
+                saveStudentDoneStatus(st.id, p.id, p.done);
+                renderStudentDetail();
+                saveToStorage();
+            }
+        }
+
+        function removeProblemFromStudent(problemId) {
+            if (!OWNER) return;
+            const st = getSelectedStudent();
+            if (!st || !st.problems) return;
+            st.problems = st.problems.filter(p => p.id !== problemId);
+            if (activeIframeProblemId === problemId) {
+                closeIframe();
+            } else {
+                renderStudentDetail();
+            }
+            saveToStorage();
+        }
+
+        function showAssignProblemModal() {
+            if (!OWNER) return;
+            const st = getSelectedStudent();
+            if (!st) return;
+
+            const existingIds = (st.problems || []).map(p => p.id);
+            const available = universalProblemTypes.filter(up => !existingIds.includes(up.id));
+
+            if (!available.length) {
+                showToast('All problem types are already assigned');
+                return;
+            }
+
+            modalTitle.textContent = 'Assign Problem Type';
+            modalFields.innerHTML = '';
+            modalActions.style.display = 'flex';
+            modalCancelBtn.style.display = 'block';
+            modalConfirmBtn.className = 'btn-confirm';
+
+            const filterWrapper = document.createElement('div');
+            filterWrapper.className = 'field-group';
+            filterWrapper.style.marginBottom = '0.65rem';
+            const initialGroupFilter = selectedUnivGroupFilter !== 'ALL' ? selectedUnivGroupFilter : 'ALL';
+            const groupOptions = ['<option value="ALL">All Class Groups</option>']
+                .concat(GROUP_OPTIONS.map(g => `<option value="${g}" ${g === initialGroupFilter ? 'selected' : ''}>${g}</option>`))
+                .join('');
+            filterWrapper.innerHTML = `
+                <label>Filter by Class Group</label>
+                <div class="select-wrapper">
+                    <select id="assignGroupFilterSelect">${groupOptions}</select>
+                </div>
+            `;
+            modalFields.appendChild(filterWrapper);
+
+            const listDiv = document.createElement('div');
+            listDiv.className = 'select-problem-list';
+            const selectedIds = new Set();
+
+            function renderFilteredAssignList(groupFilter) {
+                listDiv.innerHTML = '';
+                const filtered = groupFilter === 'ALL'
+                    ? available
+                    : available.filter(up => (up.group || 'Class 1') === groupFilter);
+
+                if (!filtered.length) {
+                    listDiv.innerHTML = `<div class="univ-empty">No unassigned problem types in ${escapeHtml(groupFilter)}.</div>`;
+                    return;
+                }
+
+                filtered.forEach(up => {
+                    const item = document.createElement('div');
+                    item.className = 'select-problem-item' + (selectedIds.has(up.id) ? ' selected' : '');
+                    item.dataset.univId = up.id;
+                    const groupText = up.group ? `<span class="group-text">${escapeHtml(up.group)}</span>` : '';
+                    item.innerHTML = `
+                        <div class="check-icon">✓</div>
+                        <div class="title-text-wrapper">
+                            <span class="title-text">${escapeHtml(up.title)}</span>
+                            ${groupText}
+                        </div>
+                    `;
+                    item.addEventListener('click', () => {
+                        if (selectedIds.has(up.id)) {
+                            selectedIds.delete(up.id);
+                            item.classList.remove('selected');
+                        } else {
+                            selectedIds.add(up.id);
+                            item.classList.add('selected');
+                        }
+                    });
+                    listDiv.appendChild(item);
+                });
+            }
+
+            const assignGroupSelect = filterWrapper.querySelector('#assignGroupFilterSelect');
+            assignGroupSelect.addEventListener('change', (e) => {
+                renderFilteredAssignList(e.target.value);
+            });
+
+            renderFilteredAssignList(initialGroupFilter);
+            modalFields.appendChild(listDiv);
+
+            modalConfirmBtn.textContent = 'Assign Selected';
+            modalConfirmBtn.onclick = () => {
+                if (selectedIds.size === 0) return;
+                if (!st.problems) st.problems = [];
+                selectedIds.forEach(univId => {
+                    const univ = universalProblemTypes.find(u => u.id === univId);
+                    if (univ) {
+                        if (!st.problems.some(p => p.id === univId)) {
+                            st.problems.push({
+                                id: univId,
+                                title: univ.title,
+                                url: univ.url,
+                                done: false
+                            });
+                        }
+                    }
+                });
+                closeModal();
+                renderStudentDetail();
+                saveToStorage();
+                showToast(`Assigned ${selectedIds.size} problem${selectedIds.size > 1 ? 's' : ''}`);
+            };
+
+            modalOverlay.classList.add('active');
+        }
+
+        // ---------- MODAL (generic) ----------
+        function openSheet(title, fields, onConfirm) {
+            modalTitle.textContent = title;
+            modalFields.innerHTML = '';
+            const inputs = [];
+            fields.forEach((f, idx) => {
+                const group = document.createElement('div');
+                group.className = 'field-group';
+                const label = document.createElement('label');
+                label.innerHTML = f.label + (f.optional ? ' <span class="optional">(optional)</span>' : '');
+                group.appendChild(label);
+
+                let input;
+                if (f.type === 'select') {
+                    input = document.createElement('select');
+                    input.innerHTML = f.optionsHtml || '';
+                    if (f.value) input.value = f.value;
+                } else {
+                    input = document.createElement('input');
+                    input.type = 'text';
+                    input.value = f.value || '';
+                    input.placeholder = f.placeholder || '';
+                    input.autocomplete = 'off';
+                }
+                input.dataset.fieldIndex = idx;
+                group.appendChild(input);
+                inputs.push(input);
+                input.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') { e.preventDefault(); confirmModal(); }
+                });
+                modalFields.appendChild(group);
+            });
+
+            modalActions.style.display = 'flex';
+            modalCancelBtn.style.display = 'block';
+            modalConfirmBtn.className = 'btn-confirm';
+            modalConfirmBtn.textContent = 'Save';
+            modalConfirmBtn.onclick = () => {
+                const values = inputs.map(inp => inp.value);
+                onConfirm(values);
+                closeModal();
+            };
+            modalOverlay.classList.add('active');
+            if (inputs.length) {
+                setTimeout(() => {
+                    if (inputs[0].tagName === 'INPUT') { inputs[0].focus(); inputs[0].select(); }
+                }, 100);
+            }
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+            modalConfirmBtn.onclick = null;
+        }
+
+        function confirmModal() {
+            if (modalConfirmBtn.onclick) modalConfirmBtn.onclick();
+        }
+
+        modalCancelBtn.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
+
+        // ---------- CRUD DIALOGS ----------
+        function showAddClassModal() {
+            if (!OWNER) return;
+            openSheet('New Class', [
+                { label: 'Class name', value: 'New Class', placeholder: 'e.g. Mathematics' },
+                { label: 'First section', value: '', placeholder: 'e.g. Section A', optional: true }
+            ], (values) => {
+                const cName = values[0].trim();
+                if (!cName) return;
+                const sName = values[1].trim();
+
+                const newClass = { id: genClassId(), name: cName, sections: [], students: [] };
+                if (sName) {
+                    newClass.sections.push({ id: genSectionId(), name: sName, students: [] });
+                }
+                classes.push(newClass);
+                selectedClassId = newClass.id;
+                selectedSectionId = newClass.sections.length ? newClass.sections[0].id : null;
+                selectedStudentId = null;
+                renderAll();
+                showToast('Class created');
+            });
+        }
+
+        function showRenameClassModal(cls) {
+            if (!OWNER) return;
+            openSheet('Rename Class', [
+                { label: 'Class name', value: cls.name, placeholder: 'Class name' }
+            ], (values) => {
+                const nName = values[0].trim();
+                if (nName) {
+                    cls.name = nName;
+                    renderAll();
+                    showToast('Class renamed');
+                }
+            });
+        }
+
+        function showAddSectionModal(cls) {
+            if (!OWNER) return;
+            openSheet('New Section', [
+                { label: 'Section name', value: 'Section ' + (cls.sections.length + 1), placeholder: 'e.g. Section A' }
+            ], (values) => {
+                const name = values[0].trim();
+                if (!name) return;
+                const newSec = { id: genSectionId(), name: name, students: [] };
+                cls.sections.push(newSec);
+                selectedSectionId = newSec.id;
+                selectedStudentId = null;
+                renderAll();
+                showToast('Section added');
+            });
+        }
+
+        function showRenameSectionModal(sec) {
+            if (!OWNER) return;
+            openSheet('Rename Section', [
+                { label: 'Section name', value: sec.name, placeholder: 'Section name' }
+            ], (values) => {
+                const name = values[0].trim();
+                if (name) {
+                    sec.name = name;
+                    renderAll();
+                    showToast('Section renamed');
+                }
+            });
+        }
+
+        function showAddStudentModal() {
+            if (!OWNER) return;
+            const list = getStudentsContainer();
+            if (!list) return;
+            openSheet('New Student', [
+                { label: 'Student name', value: '', placeholder: 'e.g. John Doe' }
+            ], (values) => {
+                const name = values[0].trim();
+                if (!name) return;
+                const newSt = { id: genStudentId(), name: name, problems: [] };
+                list.push(newSt);
+                selectedStudentId = newSt.id;
+                renderAll();
+                showToast('Student added');
+            });
+        }
+
+        function showRenameStudentModal(st) {
+            if (!OWNER) return;
+            openSheet('Rename Student', [
+                { label: 'Student name', value: st.name, placeholder: 'Student name' }
+            ], (values) => {
+                const name = values[0].trim();
+                if (name) {
+                    st.name = name;
+                    renderAll();
+                    showToast('Student renamed');
+                }
+            });
+        }
+
+        // ---------- EXPORT / IMPORT (Exports directly as class-data.json for GitHub) ----------
+        function buildExportPayload() {
+            return buildStateSnapshot();
+        }
+
+        function exportData() {
+            if (!OWNER) return;
+            saveToStorage();
+            const data = buildExportPayload();
+            const jsonStr = JSON.stringify(data, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'class-data.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Exported class-data.json — upload to GitHub');
+        }
+
+        function importData(file) {
+            if (!OWNER) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (!data || !Array.isArray(data.classes)) {
+                        showToast('Invalid JSON: missing classes array');
+                        return;
+                    }
+                    openConfirmSheet(
+                        'Import class-data.json',
+                        'Importing will replace all current classes, students, problem types, and view states. Continue?',
+                        'Import & Replace',
+                        () => {
+                            applyParsedState(data, false);
+                            applyViewMode();
+                            applyFontScale();
+                            saveToStorage();
+                            renderAll();
+                            window.scrollTo({ top: savedScrollY || 0, behavior: 'instant' });
+                            showToast('Data restored successfully');
+                        },
+                        false
+                    );
+                } catch(err) {
+                    showToast('Failed to parse JSON file');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        importBtn.addEventListener('click', () => importFileInput.click());
+        importFileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                importData(e.target.files[0]);
+                importFileInput.value = '';
+            }
+        });
+        exportBtn.addEventListener('click', exportData);
+
+        // ---------- EVENTS ----------
+        classSelect.addEventListener('change', (e) => {
+            selectedClassId = Number(e.target.value);
+            const cls = getSelectedClass();
+            selectedSectionId = (cls && cls.sections.length) ? cls.sections[0].id : null;
+            if (selectedSectionId) {
+                const sec = getSelectedSection();
+                selectedStudentId = (OWNER && sec && sec.students.length) ? sec.students[0].id : null;
+            } else if (OWNER && cls && cls.students.length) {
+                selectedStudentId = cls.students[0].id;
+            } else {
+                selectedStudentId = null;
+            }
+            showingDetail = false;
+            activeIframeProblemId = null;
+            closeIframe();
+            renderAll();
+        });
+
+        sectionSelect.addEventListener('change', (e) => {
+            selectedSectionId = Number(e.target.value);
+            const sec = getSelectedSection();
+            selectedStudentId = (OWNER && sec && sec.students.length) ? sec.students[0].id : null;
+            showingDetail = false;
+            activeIframeProblemId = null;
+            closeIframe();
+            renderAll();
+        });
+
+        studentSelect.addEventListener('change', (e) => {
+            selectedStudentId = e.target.value ? Number(e.target.value) : null;
+            activeIframeProblemId = null;
+            closeIframe();
+            updateActionButtons();
+            saveToStorage();
+            if (selectedStudentId) {
+                showStudentDetail();
+            }
+        });
+
+        detailStudentSelect.addEventListener('change', (e) => {
+            selectedStudentId = e.target.value ? Number(e.target.value) : null;
+            if (studentSelect && selectedStudentId) {
+                studentSelect.value = selectedStudentId;
+            }
+            activeIframeProblemId = null;
+            closeIframe();
+            updateActionButtons();
+            saveToStorage();
+            if (selectedStudentId) {
+                showStudentDetail();
+            }
+        });
+
+        univGroupFilterSelect.addEventListener('change', (e) => {
+            selectedUnivGroupFilter = e.target.value;
+            selectedUnivProblemId = null;
+            renderUniversalProblemCard();
+            saveToStorage();
+        });
+
+        renameUnivProblemBtn.addEventListener('click', () => {
+            const up = universalProblemTypes.find(u => u.id === selectedUnivProblemId);
+            if (up) showEditUniversalProblemModal(up);
+        });
+
+        deleteUnivProblemBtn.addEventListener('click', () => {
+            if (selectedUnivProblemId) deleteUniversalProblem(selectedUnivProblemId);
+        });
+
+        document.querySelector('#studentCard .card-title').addEventListener('click', () => {
+            if (getSelectedStudent()) showStudentDetail();
+        });
+
+        const viewBtn = document.createElement('button');
+        viewBtn.className = 'icon-btn';
+        viewBtn.title = 'Open student details';
+        viewBtn.innerHTML = '👁️';
+        viewBtn.style.color = '#2563eb';
+        viewBtn.onclick = () => { if (getSelectedStudent()) showStudentDetail(); };
+        document.querySelector('#studentCard .card-actions').prepend(viewBtn);
+        
+        const originalUpdate = updateActionButtons;
+        updateActionButtons = function() {
+            originalUpdate();
+            if (viewBtn) viewBtn.disabled = !getSelectedStudent();
+        };
+
+        renameClassBtn.addEventListener('click', () => { const cls = getSelectedClass(); if (cls) showRenameClassModal(cls); });
+        deleteClassBtn.addEventListener('click', () => {
+            if (!OWNER) return;
+            const cls = getSelectedClass();
+            if (!cls) return;
+            openConfirmSheet(
+                'Delete Class',
+                `Delete class "${cls.name}" and all its sections and students?`,
+                'Delete',
+                () => {
+                    classes = classes.filter(c => c.id !== selectedClassId);
+                    selectedClassId = classes.length ? classes[0].id : null;
+                    const newCls = getSelectedClass();
+                    selectedSectionId = (newCls && newCls.sections.length) ? newCls.sections[0].id : null;
+                    if (selectedSectionId) {
+                        const sec = getSelectedSection();
+                        selectedStudentId = (sec && sec.students.length) ? sec.students[0].id : null;
+                    } else if (newCls && newCls.students.length) {
+                        selectedStudentId = newCls.students[0].id;
+                    } else {
+                        selectedStudentId = null;
+                    }
+                    showingDetail = false;
+                    activeIframeProblemId = null;
+                    closeIframe();
+                    renderAll();
+                    showToast('Class deleted');
+                },
+                true
+            );
+        });
+
+        addSectionBtn.addEventListener('click', () => { const cls = getSelectedClass(); if (cls) showAddSectionModal(cls); });
+        renameSectionBtn.addEventListener('click', () => { const sec = getSelectedSection(); if (sec) showRenameSectionModal(sec); });
+        deleteSectionBtn.addEventListener('click', () => {
+            if (!OWNER) return;
+            const cls = getSelectedClass();
+            const sec = getSelectedSection();
+            if (!cls || !sec) return;
+            openConfirmSheet(
+                'Delete Section',
+                `Delete section "${sec.name}" and all its students?`,
+                'Delete',
+                () => {
+                    cls.sections = cls.sections.filter(s => s.id !== selectedSectionId);
+                    selectedSectionId = cls.sections.length ? cls.sections[0].id : null;
+                    if (selectedSectionId) {
+                        const newSec = getSelectedSection();
+                        selectedStudentId = (newSec && newSec.students.length) ? newSec.students[0].id : null;
+                    } else if (cls.students.length) {
+                        selectedStudentId = cls.students[0].id;
+                    } else {
+                        selectedStudentId = null;
+                    }
+                    showingDetail = false;
+                    activeIframeProblemId = null;
+                    closeIframe();
+                    renderAll();
+                    showToast('Section deleted');
+                },
+                true
+            );
+        });
+
+        addStudentBtn.addEventListener('click', showAddStudentModal);
+        renameStudentBtn.addEventListener('click', () => { const st = getSelectedStudent(); if (st) showRenameStudentModal(st); });
+        deleteStudentBtn.addEventListener('click', () => {
+            if (!OWNER) return;
+            const list = getStudentsContainer();
+            const st = getSelectedStudent();
+            if (!list || !st) return;
+            openConfirmSheet(
+                'Delete Student',
+                `Delete student "${st.name}"?`,
+                'Delete',
+                () => {
+                    const idx = list.findIndex(s => s.id === selectedStudentId);
+                    if (idx !== -1) list.splice(idx, 1);
+                    selectedStudentId = list.length ? list[0].id : null;
+                    showingDetail = false;
+                    activeIframeProblemId = null;
+                    closeIframe();
+                    renderAll();
+                    showToast('Student deleted');
+                },
+                true
+            );
+        });
+
+        btnAddFirstClass.addEventListener('click', showAddClassModal);
+        btnAddFirstSection.addEventListener('click', () => { const cls = getSelectedClass(); if (cls) showAddSectionModal(cls); });
+        btnAddFirstStudent.addEventListener('click', showAddStudentModal);
+
+        addUniversalProblemBtn.addEventListener('click', showAddUniversalProblemModal);
+
+        backToMainBtn.addEventListener('click', () => {
+            showingDetail = false;
+            studentDetailView.classList.add('hidden');
+            appContent.classList.remove('student-view-active');
+            document.querySelectorAll('.app-content > .card').forEach(c => c.style.display = '');
+            closeIframe();
+            renderAll();
+        });
+
+        addProblemTypeBtn.addEventListener('click', showAssignProblemModal);
+        closeIframeBtn.addEventListener('click', closeIframe);
+
+        toggleProblemsBtn.addEventListener('click', () => {
+            currentProblemsCollapsed = !currentProblemsCollapsed;
+            if (currentProblemsCollapsed) {
+                problemListContainer.style.display = 'none';
+                toggleProblemsBtn.textContent = '▼ Show problems';
+            } else {
+                problemListContainer.style.display = 'flex';
+                toggleProblemsBtn.textContent = '▲ Hide problems';
+            }
+            saveToStorage();
+        });
+
+        // ---------- INIT ----------
+        async function init() {
+            try { await loadFromStorage(); } catch (e) { console.warn('load failed', e); }
+            sortUniversalProblems();
+
+            if (!selectedClassId && classes.length) selectedClassId = classes[0].id;
+            if (selectedClassId) {
+                const cls = getSelectedClass();
+                if (cls) {
+                    if (!selectedSectionId || !cls.sections.some(s => s.id === selectedSectionId)) {
+                        selectedSectionId = cls.sections.length ? cls.sections[0].id : null;
+                    }
+                    if (OWNER) {
+                        if (selectedSectionId) {
+                            const sec = cls.sections.find(s => s.id === selectedSectionId);
+                            if (sec && (!selectedStudentId || !sec.students.some(st => st.id === selectedStudentId))) {
+                                selectedStudentId = (sec.students && sec.students.length) ? sec.students[0].id : null;
+                            }
+                        } else if (cls.students && cls.students.length) {
+                            if (!cls.students.some(st => st.id === selectedStudentId)) {
+                                selectedStudentId = cls.students[0].id;
+                            }
+                        } else {
+                            selectedStudentId = null;
+                        }
+                    }
+                }
+            }
+            
+            const addClassHeaderBtn = document.createElement('button');
+            addClassHeaderBtn.id = 'addClassHeaderBtn';
+            addClassHeaderBtn.className = 'icon-btn';
+            addClassHeaderBtn.title = 'Add class';
+            addClassHeaderBtn.innerHTML = '➕';
+            addClassHeaderBtn.style.color = '#2563eb';
+            addClassHeaderBtn.addEventListener('click', showAddClassModal);
+            document.querySelector('#classCard .card-actions').prepend(addClassHeaderBtn);
+
+            renderAll();
+
+            storageReady = true;
+            saveToStorage();
+
+            try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+
+            if (OWNER && savedScrollY > 0) {
+                const target = savedScrollY;
+                isRestoringInitialScroll = true;
+                const stop = () => { isRestoringInitialScroll = false; };
+                ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(ev => window.addEventListener(ev, stop, { once: true, passive: true }));
+                [0, 150, 500, 1000, 2000, 3500].forEach(t => setTimeout(() => {
+                    if (!isRestoringInitialScroll) return;
+                    window.scrollTo({ top: target, behavior: 'instant' });
+                }, t));
+                setTimeout(() => { isRestoringInitialScroll = false; savedScrollY = window.scrollY || target; }, 3700);
+            }
+        }
+
+        init();
+
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(saveToStorage, 250);
+        });
+
+    })();
+</script>
+</body>
+</html>
