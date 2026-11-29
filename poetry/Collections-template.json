@@ -1,0 +1,23 @@
+{
+  "collections": [
+    {
+      "id": "zameen-dil-ki-baat",
+      "type": "Zameen",
+      "title": { "u": "دل کی بات", "h": "दिल की बात", "r": "Dil ki baat" },
+      "note": { "r": "Different poets, one zameen." },
+      "poems": ["TehzeebHafiGhazal1", "JaunEliaGhazal3", "MyGhazal2"]
+    },
+    {
+      "id": "radeef-hai",
+      "type": "Radeef",
+      "title": "Radeef: hai",
+      "poems": ["TehzeebHafiSher1", "JaunEliaDoha1"]
+    },
+    {
+      "id": "theme-judai",
+      "type": "Theme",
+      "title": { "r": "Judai (separation)", "u": "جدائی", "h": "जुदाई" },
+      "poems": ["JawwadSheikhSher1", "TehzeebHafiNazm2"]
+    }
+  ]
+}
