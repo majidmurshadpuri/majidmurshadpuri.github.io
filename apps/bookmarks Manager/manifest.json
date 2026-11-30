@@ -1,0 +1,15 @@
+{
+  "name": "Bookmarks Manager · Majid Murshadpuri",
+  "short_name": "Bookmarks",
+  "description": "Your links in folders inside folders — search, edit, move and delete many at once.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#16244a",
+  "theme_color": "#16244a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {"src": "icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any maskable"},
+    {"src": "icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable"}
+  ]
+}
