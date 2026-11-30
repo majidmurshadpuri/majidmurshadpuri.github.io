@@ -1,0 +1,130 @@
+{
+ "generated": "2026-12-01",
+ "pages": [
+  {
+   "href": "/math/MathsPracticeLibrary.html",
+   "title": "Maths Practice Library",
+   "desc": "Class 6, 7 & 8 Mathematics — interactive SA I practice papers and quizzes by Majid Murshadpuri.",
+   "kind": "section",
+   "updated": "2026-11-27"
+  },
+  {
+   "href": "/apps/apps.html",
+   "title": "Tools & Apps Studio",
+   "desc": "A warm workspace of converters, composers and creative utilities by Majid Murshadpuri.",
+   "kind": "section",
+   "updated": "2025-03-05"
+  },
+  {
+   "href": "/english/English%20Study%20Material.html",
+   "title": "English Literature & Criticism",
+   "desc": "A curated collection of HTML books on English Literature, Criticism, Theory and analytical thought — from Majid Murshadpuri.",
+   "kind": "section",
+   "updated": "2025-03-15"
+  },
+  {
+   "href": "/english/uppgt2026literature.html",
+   "title": "Literature Syllabus · UP PGT English 2026",
+   "desc": "Section 2 – Literature Syllabus coverage for UP PGT English Exam 2026, curated by Majid Murshadpuri.",
+   "kind": "english"
+  },
+  {
+   "href": "/math/class6/6th%20Math%20SA%20I%20Practice.html",
+   "title": "Class 6 Maths · SA I Practice",
+   "desc": "Interactive Class 6 Mathematics practice paper (SA I pattern) — regenerate questions, reveal answers, print with key.",
+   "kind": "maths",
+   "updated": "2026-11-27"
+  },
+  {
+   "href": "/math/class7/7th%20Math%20SA%20I%20Practice.html",
+   "title": "Class 7 Maths · SA I Practice",
+   "desc": "Interactive Class 7 Mathematics practice paper (SA I pattern) — regenerate questions, reveal answers, print with key.",
+   "kind": "maths"
+  },
+  {
+   "href": "/math/class8/8th%20Math%20SA%20I%20Practice.html",
+   "title": "Class 8 Maths · SA I Practice",
+   "desc": "Interactive Class 8 Mathematics practice paper (SA I pattern) — regenerate questions, reveal answers, print with key.",
+   "kind": "maths"
+  },
+  {
+   "href": "/math/class6/6thQuizHome.html",
+   "title": "Class 6 Math Quiz",
+   "desc": "Class 6 Math Quiz — test your skills and track your progress, level by level.",
+   "kind": "maths",
+   "added": "2026-11-12",
+   "updated": "2026-11-27"
+  },
+  {
+   "href": "/poetry/PoetrySection.html",
+   "title": "Poetry Section",
+   "desc": "Ghazals, nazms and poetry videos by Majid Murshadpuri, and the poems of other poets he loves.",
+   "kind": "section",
+   "updated": "2026-11-10"
+  },
+  {
+   "href": "/english/renaissance.html",
+   "title": "The Renaissance · Study Guide",
+   "desc": "The Renaissance — UPPSC GIC English Lecturer Mains study guide by Majid Murshadpuri: likely questions, origin, features, writers, model answers and revision.",
+   "kind": "english",
+   "added": "2026-11-14"
+  },
+  {
+   "href": "/math/class6/6thFAIIIPractice.html",
+   "title": "Class 6 Maths · FA III Number Sense Practice",
+   "desc": "Class 6 Mathematics FA III practice by Majid Murshadpuri: prime factorisation, LCM, HCF, mixed and improper fractions, adding fractions, with worked answers and a 14-question test.",
+   "kind": "maths",
+   "added": "2026-11-27",
+   "updated": "2026-11-27"
+  },
+  {
+   "href": "/math/class6/Class6Maths.html",
+   "title": "Class 6 · Mathematics",
+   "desc": "Class 6 Mathematics by Majid Murshadpuri: Math Quiz, FA III Number Sense practice and SA I practice paper.",
+   "kind": "section",
+   "added": "2026-11-27"
+  },
+  {
+   "href": "/math/mathprogresstracker/class_manager_problem_tracker.html",
+   "title": "My Practice Page · Class Manager",
+   "desc": "Students sign in with class, section and roll number to see the practice assigned by their teacher.",
+   "kind": "maths",
+   "updated": "2026-11-30"
+  },
+  {
+   "href": "/math/class7/Class7Maths.html",
+   "title": "Class 7 · Mathematics",
+   "desc": "Class 7 Mathematics: FA III practice with a printable paper, and the SA I practice paper.",
+   "kind": "section",
+   "updated": "2026-12-01"
+  },
+  {
+   "href": "/math/class8/Class8Maths.html",
+   "title": "Class 8 · Mathematics",
+   "desc": "Class 8 Mathematics: FA III practice with a printable paper, and the SA I practice paper.",
+   "kind": "section",
+   "updated": "2026-12-01"
+  },
+  {
+   "href": "/math/class7/Class7FAIIIPractice.html",
+   "title": "Class 7 · FA III · Practice",
+   "desc": "Exponents, triangles and percentages — worked answers, a test and a printable paper.",
+   "kind": "maths",
+   "updated": "2026-12-01"
+  },
+  {
+   "href": "/math/class8/Class8FAIIIPractice.html",
+   "title": "Class 8 · FA III · Practice",
+   "desc": "Exponents, variation, percentage, profit & loss, compound interest — worked answers, a test and a printable paper.",
+   "kind": "maths",
+   "updated": "2026-12-01"
+  },
+  {
+   "href": "/apps/bookmarks%20Manager/",
+   "title": "Bookmarks Manager",
+   "desc": "Keep your links in folders inside folders — search, edit, move and delete many at once.",
+   "kind": "app",
+   "updated": "2026-12-01"
+  }
+ ]
+}
