@@ -256,26 +256,28 @@ function enforceStudentFrameRestrictions(iframe){
       const style = doc.createElement('style');
       style.id = 'cm-student-guard-style';
       style.textContent =
-        '#showAllBtn, #show-all, #showAll, .show-all, .show-all-btn, .show-btn, .show-answer, .show-ans, ' +
-        '[data-action="show"], [data-action="show-all"], [onclick*="showAll" i], [onclick*="toggleAll" i] ' +
+        '#showAllBtn, #show-all, #showAll, .show-all, .show-all-btn, .show-btn, .show-answer, .show-ans, .ans-btn, .toggle-ans, ' +
+        '[data-action="show"], [data-action="show-all"], [onclick*="showAll" i], [onclick*="toggleAll" i], [onclick*="toggleAns" i], [onclick*="showAns" i] ' +
         '{ display: none !important; visibility: hidden !important; pointer-events: none !important; }';
       (doc.head || doc.documentElement).appendChild(style);
     }
 
-    // Hide any button or interactive control labeled "Show", "Show Answer", or "Show All"
+    // Hide any button or interactive control labeled "Show", "Show Answer", "Show All", or "Hide" (ignoring emojis/symbols)
     const hideMatchingButtons = () => {
       const candidates = doc.querySelectorAll('button, input[type="button"], input[type="submit"], a.btn, [role="button"]');
       candidates.forEach(el => {
         const raw = (el.tagName === 'INPUT' ? el.value : el.textContent) || '';
-        const label = raw.replace(/\s+/g, ' ').trim().toLowerCase();
-        const aria = (el.getAttribute('aria-label') || '').trim().toLowerCase();
+        // Strip emojis, icons, and symbols so "👁️ Show" -> "show" and "✓ Hide" -> "hide"
+        const cleanLabel = raw.replace(/[^a-zA-Z\s]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+        const aria = (el.getAttribute('aria-label') || '').replace(/[^a-zA-Z\s]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
         const idCls = ((el.id || '') + ' ' + (typeof el.className === 'string' ? el.className : '')).toLowerCase();
 
         const isShowButton =
-          /^show(\s+(all|answer|answers|solution|solutions))?$/.test(label) ||
-          /^show(\s+(all|answer|answers|solution|solutions))?$/.test(aria) ||
+          /^(show|hide)(\s+(all|answer|answers|solution|solutions))?$/.test(cleanLabel) ||
+          /^(show|hide)(\s+(all|answer|answers|solution|solutions))?$/.test(aria) ||
           /\bshow[-_]?all\b/.test(idCls) ||
-          /\bshow[-_]?ans(wer)?\b/.test(idCls);
+          /\bshow[-_]?ans(wer)?\b/.test(idCls) ||
+          /\bans[-_]?btn\b/.test(idCls);
 
         if (isShowButton) {
           el.style.setProperty('display', 'none', 'important');
