@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Class Studio | Majid Murshadpuri</title>
+<meta name="description" content="Private teacher tools for the Class Manager.">
+<meta name="author" content="Majid Murshadpuri">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#35205a">
+<link rel="stylesheet" href="/site.css?v=6dccdbcf" />
+<style>
+.studio{width:min(100% - 32px,46rem);margin:0 auto;padding:6px 0 40px}
+.sbox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px 16px 18px;margin:16px 0}
+.sbox h2{margin:0 0 6px;font-family:var(--hand,inherit);font-size:1.25rem}
+.sbox p{margin:6px 0;line-height:1.55}
+.sbtn{display:inline-block;border:0;cursor:pointer;background:var(--saffron,#ffc857);color:#1a2140;font-weight:700;padding:9px 18px;border-radius:999px;margin:6px 8px 0 0;text-decoration:none;font:inherit;font-weight:700}
+.sbtn.off{background:#ff8a76}
+.state{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:700}
+.state.on{background:#4fae83;color:#fff}.state.no{background:rgba(255,255,255,.15)}
+.sin{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.09);color:inherit;font:inherit;font-size:1rem;margin:8px 0}
+.krow{display:flex;gap:10px;align-items:baseline;padding:7px 6px;border-bottom:1px dashed rgba(255,255,255,.18);cursor:pointer}
+.krow code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--saffron,#ffc857);flex:none}
+.krow span{opacity:.85;font-size:.9rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.krow.hit{background:rgba(79,174,131,.25)}
+.kl{max-height:46vh;overflow:auto}
+.bad{color:#ff8a76;font-weight:700}.good{color:#7be0a8;font-weight:700}
+pre.tpl{white-space:pre-wrap;font-size:.8rem;background:rgba(0,0,0,.25);padding:12px;border-radius:12px;overflow:auto}
+</style>
+<noscript><style>
+.studio{width:min(100% - 32px,46rem);margin:0 auto;padding:6px 0 40px}
+.sbox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px 16px 18px;margin:16px 0}
+.sbox h2{margin:0 0 6px;font-family:var(--hand,inherit);font-size:1.25rem}
+.sbox p{margin:6px 0;line-height:1.55}
+.sbtn{display:inline-block;border:0;cursor:pointer;background:var(--saffron,#ffc857);color:#1a2140;font-weight:700;padding:9px 18px;border-radius:999px;margin:6px 8px 0 0;text-decoration:none;font:inherit;font-weight:700}
+.sbtn.off{background:#ff8a76}
+.state{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:700}
+.state.on{background:#4fae83;color:#fff}.state.no{background:rgba(255,255,255,.15)}
+.sin{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.09);color:inherit;font:inherit;font-size:1rem;margin:8px 0}
+.krow{display:flex;gap:10px;align-items:baseline;padding:7px 6px;border-bottom:1px dashed rgba(255,255,255,.18);cursor:pointer}
+.krow code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--saffron,#ffc857);flex:none}
+.krow span{opacity:.85;font-size:.9rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.krow.hit{background:rgba(79,174,131,.25)}
+.kl{max-height:46vh;overflow:auto}
+.bad{color:#ff8a76;font-weight:700}.good{color:#7be0a8;font-weight:700}
+pre.tpl{white-space:pre-wrap;font-size:.8rem;background:rgba(0,0,0,.25);padding:12px;border-radius:12px;overflow:auto}
+</style></noscript>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="stars" id="stars"></div>
+</div>
+
+<header class="top">
+  <div class="mark-wrap"><a class="mark" href="/">Majid Murshadpuri ✿</a></div>
+  <div class="top-actions">
+    <button class="round burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <button class="round d-close" id="drawerClose" type="button" aria-label="Close menu">✕</button>
+  <h3>Come on in 🚪</h3>
+  <p class="small">The little doors of this website.</p>
+  <a class="d-link d-home" href="/"><span class="e">🏡</span> Home</a><a class="d-link d-about" href="/MyResume.html"><span class="e">🌻</span> About Me</a><details class="d-more"><summary><span class="e">🚪</span> More rooms</summary><a class="d-link d-poetry" href="/poetry/PoetrySection.html"><span class="e">🪶</span> Poetry Section</a><a class="d-link d-maths cur" href="/math/MathsPracticeLibrary.html"><span class="e">🧮</span> Maths Practice Library</a><a class="d-link d-eng" href="/english/English%20Study%20Material.html"><span class="e">📝</span> English Study Material</a><a class="d-link d-apps" href="/apps/apps.html"><span class="e">🧰</span> Tools &amp; Apps Studio</a></details>
+  <div class="foot">made with curiosity ✿</div>
+</aside>
+
+<main>
+  <section class="hero">
+    <nav class="crumbs" aria-label="You are here"><a href="/">Home</a><span class="sep">›</span><a href="/math/MathsPracticeLibrary.html">Maths Practice Library</a><span class="sep">›</span><span aria-current="page">Class Studio</span></nav>
+    <p class="hi">The staff room 🗝️</p>
+    <span class="pill">Class Studio (private)</span>
+    <p class="lede">Nothing here is linked from the website. Only you know this address.</p>
+  </section>
+  <div class="studio">
+
+    <div class="sbox">
+      <h2>1 · Teacher tools on this device</h2>
+      <p>Status: <span class="state no" id="st">checking…</span></p>
+      <p>When ON, <i>Class Manager</i> shows everything a teacher needs: all students, their progress, problem types, and assigning work to one student or a whole section. When OFF, you see exactly what your students see. This is remembered only in this browser, so do it once on each phone or computer you use.</p>
+      <button class="sbtn" id="on" type="button">Turn ON here</button><button class="sbtn off" id="off" type="button">Turn OFF here</button>
+      <p style="margin-top:12px"><a class="sbtn" href="/math/mathprogresstracker/class_manager_problem_tracker.html">Open Class Manager →</a><a class="sbtn" href="/poetry/studio.html">Poetry studio →</a></p>
+    </div>
+
+    <div class="sbox">
+      <h2>2 · Check the published class list</h2>
+      <p>Reads the <code>class-data.json</code> that is live on the website right now and looks for slips before your students do.</p>
+      <button class="sbtn" id="chk" type="button">Check now</button>
+      <div id="rep" style="margin-top:10px"></div>
+    </div>
+
+    <div class="sbox">
+      <h2>3 · Publishing your changes</h2>
+      <ol style="padding-left:1.2em;line-height:1.7">
+        <li>Turn ON above, open Class Manager and make your changes (students, problem types, assignments).</li>
+        <li>Tap <b>⬇</b> to download <code>class-data.json</code>.</li>
+        <li>Upload it to GitHub in the folder <code>math/mathprogresstracker/</code>, replacing the old one.</li>
+        <li>Come back here and press <b>Check now</b>. Students see the update the next time they open the page.</li>
+        <li><b>⬆</b> imports a file back; <b>⟳</b> reloads the published file as your working copy (useful on a new phone).</li>
+      </ol>
+      <p>Keep your working copy on one device, or import the latest <code>class-data.json</code> before editing somewhere else.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="hearts">✿ ✿ ✿</div>
+  <small>Majid Murshadpuri · Hapur, Uttar Pradesh, India.</small>
+</footer>
+<script src="/site.js?v=390fabdf" defer></script>
+<script>
+(function(){
+  var KEY='cm_owner';
+  function isOn(){try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
+  function paint(){var on=isOn(),el=document.getElementById('st');
+    el.textContent=on?'ON — teacher tools visible here':'OFF — student view only';el.className='state '+(on?'on':'no');}
+  document.getElementById('on').onclick=function(){try{localStorage.setItem(KEY,'1')}catch(e){alert('This browser blocks saving. Use a normal (non-private) tab.')}paint()};
+  document.getElementById('off').onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}paint()};
+  paint();
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function okUrl(u){u=String(u||'').trim(); if(!u)return false;
+    if(/^https?:\/\/[^\s\/]+\.[^\s\/]+/i.test(u))return true;            /* full link */
+    if(/^(\.\/|\/)?[\w\-\/%. ]+\.html?(\?.*)?$/i.test(u))return true;   /* a page on this site */
+    return false;}
+  document.getElementById('chk').onclick=function(){
+    var rep=document.getElementById('rep'); rep.innerHTML='Checking…';
+    fetch('class-data.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){
+      var T=d.types||{},S=d.students||{},A=d.assign||{},bad=[],info=[],seen={},secs={};
+      Object.keys(S).forEach(function(id){var s=S[id],k=[s.cls,s.sec,s.roll].join('|').toLowerCase();
+        if(seen[k])bad.push('Two students share Class '+esc(s.cls)+'-'+esc(s.sec)+' roll '+esc(s.roll)+': '+esc(seen[k])+' and '+esc(s.name));else seen[k]=s.name;
+        var g='Class '+s.cls+'-'+s.sec;secs[g]=(secs[g]||0)+1;});
+      var used={};
+      Object.keys(A).forEach(function(sid){
+        if(!S[sid])bad.push('Assignments exist for a student who is no longer on the list ('+esc(sid)+').');
+        Object.keys(A[sid]).forEach(function(tid){used[tid]=(used[tid]||0)+1;if(!T[tid])bad.push('A student has a removed problem type ('+esc(tid)+').');});});
+      Object.keys(T).forEach(function(id){var t=T[id];
+        if(!okUrl(t.url))bad.push('<b>'+esc(t.title)+'</b> has a page link that will not open: <code>'+esc(t.url)+'</code>');
+        if(!used[id])info.push(esc(t.title)+' ('+esc(t.group||'')+') is not assigned to anyone yet.');});
+      var n=0;Object.keys(A).forEach(function(s){n+=Object.keys(A[s]).length});
+      var h='<p><span class="good">'+Object.keys(S).length+' students</span> · '+Object.keys(T).length+' problem types · '+n+' assignments'+(d.savedAt?' · saved '+esc(new Date(d.savedAt).toLocaleString()):'')+'</p>';
+      h+='<p>'+Object.keys(secs).sort().map(function(g){return esc(g)+': '+secs[g]}).join(' &nbsp;·&nbsp; ')+'</p>';
+      h+=bad.length?'<p class="bad">Please fix:</p><ul style="padding-left:1.2em;line-height:1.6">'+bad.map(function(b){return '<li class="bad" style="font-weight:400">'+b+'</li>'}).join('')+'</ul>':'<p class="good">✓ No problems found.</p>';
+      if(info.length)h+='<p style="opacity:.8">For your information:</p><ul style="padding-left:1.2em;line-height:1.6;opacity:.85">'+info.map(function(b){return '<li>'+b+'</li>'}).join('')+'</ul>';
+      rep.innerHTML=h;
+    }).catch(function(e){rep.innerHTML='<p class="bad">Could not read class-data.json ('+esc(e.message)+'). Is it uploaded in the same folder as this page?</p>'});
+  };
+})();
+</script>
+</body>
+</html>
