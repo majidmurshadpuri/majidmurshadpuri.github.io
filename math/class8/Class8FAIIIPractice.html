@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Class 8 · FA III Practice | Majid Murshadpuri</title>
+<meta name="description" content="Class 8 Mathematics FA III practice — exponents, variation, percentage, profit & loss and compound interest, with worked answers, a test and a printable paper.">
+<meta name="author" content="Majid Murshadpuri">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#14213d">
+<link rel="canonical" href="https://majidmurshadpuri.github.io/math/class8/Class8FAIIIPractice.html">
+<style>
+:root{--navy:#14213d;--navy2:#22336b;--gold:#c9a227;--gold2:#ecc65c;--parch:#f6ebcc;--parch2:#ecdcab;--ink:#2a1d0e;--ember:#b4491f;--green:#2e6b3a;--card:#fffaf0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:Georgia,"Times New Roman",serif;color:var(--ink);min-height:100vh;padding-bottom:92px;
+background:radial-gradient(ellipse at top,#faf0d4,#eedca8 70%,#e4ce94);background-attachment:fixed}
+button{font-family:inherit;cursor:pointer}
+sup{font-size:.68em;line-height:0}
+header{position:sticky;top:0;z-index:30;background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--gold2);
+display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:3px solid var(--gold);box-shadow:0 3px 10px rgba(0,0,0,.25)}
+#menuBtn{background:transparent;border:1.5px solid var(--gold);color:var(--gold2);font-size:22px;line-height:1;width:42px;height:42px;border-radius:10px}
+header h1{font-size:1.12rem;margin:0;flex:1;letter-spacing:.3px}
+header h1 small{display:block;font-size:.72rem;font-weight:normal;color:#e8dcb5;opacity:.9}
+#pill{background:var(--gold);color:var(--navy);font-weight:bold;font-size:.8rem;padding:5px 10px;border-radius:20px;white-space:nowrap}
+#ov{position:fixed;inset:0;background:rgba(10,15,30,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+#ov.on{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;left:0;bottom:0;width:82%;max-width:340px;background:linear-gradient(180deg,var(--navy),#0e1730);z-index:50;
+transform:translateX(-105%);transition:transform .28s;overflow-y:auto;padding:18px 14px;color:#f3e7c0;border-right:3px solid var(--gold)}
+#drawer.on{transform:none}
+#drawer h2{margin:0 0 4px;color:var(--gold2);font-size:1.15rem}
+#drawer .sub{font-size:.8rem;opacity:.8;margin-bottom:14px}
+.mi{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(201,162,39,.35);
+color:#f6ecc8;padding:11px 12px;border-radius:10px;margin-bottom:7px;font-size:.95rem}
+a.mi{text-decoration:none}
+.mi.cur{background:var(--gold);color:var(--navy);font-weight:bold}
+.mi .ck{margin-left:auto;font-size:1rem}
+.mi.test{border-color:var(--ember);background:rgba(180,73,31,.25)}
+.mi.rst{border-color:#a33;color:#ffb8a8;margin-top:14px}
+.credit{margin-top:18px;font-size:.78rem;opacity:.85;border-top:1px solid rgba(201,162,39,.4);padding-top:10px;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:14px 12px}
+.sheet{background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:14px 12px;box-shadow:0 4px 14px rgba(60,40,10,.18)}
+.qhead{font-size:1.1rem;line-height:1.5;padding-bottom:10px;border-bottom:2px dashed var(--gold);margin-bottom:10px}
+.qno{display:inline-block;background:var(--navy);color:var(--gold2);font-weight:bold;padding:2px 10px;border-radius:8px;margin-right:6px}
+.part{background:#fff;border:1.5px solid #d8c07a;border-left:6px solid var(--gold);border-radius:12px;padding:12px;margin:12px 0}
+.part.done{border-left-color:var(--green);background:#f3faf0;border-color:#a9cba3}
+.prow{display:flex;gap:12px;align-items:center;min-height:62px}
+.pl{font-weight:bold;color:var(--ember);font-size:1.15rem;min-width:30px}
+.pq{font-size:1.5rem;overflow-x:auto;padding:4px 2px;flex:1;line-height:1.7}
+.pq.sm{font-size:1.3rem}
+.pq.txt{font-size:1.1rem;line-height:1.65}
+.ans{margin-top:10px;background:var(--parch);border:1.5px solid var(--gold);border-radius:10px;padding:10px 12px;font-size:1.08rem;overflow-x:auto}
+.ans .tag{font-size:.78rem;color:var(--ember);font-weight:bold;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.ln{margin:4px 0;line-height:2.1;white-space:normal;overflow-wrap:anywhere}
+.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btns button{flex:1 1 90px;padding:11px 8px;font-size:.92rem;border-radius:10px;border:2px solid var(--navy);background:var(--navy);color:var(--gold2);font-weight:bold}
+.btns button.b2{background:#fff;color:var(--navy)}
+.btns button.b3{background:var(--ember);border-color:var(--ember);color:#fff}
+.btns button.b3.on{background:var(--green);border-color:var(--green)}
+.btns button:active{transform:scale(.97)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.35}
+.fr .n{padding:0 .3em;border-bottom:.08em solid currentColor;text-align:center}
+.fr .d{padding:0 .3em;text-align:center}
+table.vt{border-collapse:collapse;margin:6px 0 8px;font-size:1rem;background:#fffdf5}
+table.vt td{border:1.5px solid #8c7330;padding:5px 10px;text-align:center}
+table.vt td:first-child{text-align:left;font-weight:bold}
+.ok-t{color:var(--green);font-weight:bold}.no-t{color:#b3261e;font-weight:bold}
+nav#nav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:linear-gradient(135deg,var(--navy),var(--navy2));border-top:3px solid var(--gold);
+display:flex;gap:10px;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+nav#nav button{flex:1;padding:12px;font-size:1rem;font-weight:bold;border-radius:10px;border:2px solid var(--gold);background:var(--gold);color:var(--navy)}
+nav#nav button:disabled{opacity:.35}
+nav#nav .mid{color:var(--gold2);font-size:.85rem;text-align:center;min-width:70px}
+.big{display:block;width:100%;padding:14px;margin-top:12px;font-size:1.05rem;font-weight:bold;border-radius:12px;border:2px solid var(--navy);background:var(--navy);color:var(--gold2)}
+.big.alt{background:#fff;color:var(--navy)}
+.big.em{background:var(--ember);border-color:var(--ember);color:#fff}
+.big:disabled{opacity:.45}
+.gate h2{margin:2px 0 8px;color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{padding:6px 10px;border-radius:20px;border:1.5px solid #b9a25a;background:#fff;font-size:.86rem}
+.chip.ok{background:#dff1da;border-color:#6aa763;color:#1f4a28}
+.lock{background:#fbe9dd;border:1.5px solid var(--ember);border-radius:10px;padding:10px;margin-top:8px;font-size:.95rem}
+.tq{font-size:1.2rem;line-height:1.8;padding:10px 4px;overflow-x:auto}
+.tmeta{display:flex;justify-content:space-between;color:var(--ember);font-weight:bold;margin-bottom:6px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid #cdb774;border-radius:12px;padding:12px;margin:9px 0;font-size:1.2rem;color:var(--ink);min-height:58px;font-family:inherit}
+.opt .ol{font-size:1rem;font-weight:bold;background:var(--parch2);color:var(--navy);border-radius:50%;min-width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+.opt.sel{background:var(--navy);color:var(--gold2);border-color:var(--gold)}
+.opt.sel .ol{background:var(--gold);color:var(--navy)}
+.opt.good{background:#dff1da;border-color:#4d9a4d}
+.opt.bad{background:#fbe0da;border-color:#c0452e}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pal button{width:38px;height:38px;border-radius:8px;border:1.5px solid #b9a25a;background:#fff;font-weight:bold;color:var(--navy)}
+.pal button.ans{background:var(--gold)}
+.pal button.cur{outline:3px solid var(--ember)}
+.score{text-align:center;padding:10px 0}
+.score .big1{font-size:3.2rem;font-weight:bold;color:var(--navy);line-height:1}
+.score .pc{font-size:1.2rem;color:var(--ember);font-weight:bold;margin:6px 0}
+table.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:.95rem}
+table.tb td,table.tb th{border:1px solid #cdb774;padding:7px 8px;text-align:left}
+table.tb th{background:var(--navy);color:var(--gold2)}
+details.rv{background:#fff;border:1.5px solid #d8c07a;border-radius:10px;margin:8px 0;padding:0}
+details.rv summary{padding:10px 12px;font-size:1rem;cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;overflow-x:auto}
+details.rv summary::-webkit-details-marker{display:none}
+details.rv .bd{padding:4px 12px 12px;border-top:1px dashed var(--gold)}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:var(--gold2);padding:10px 16px;border-radius:24px;
+border:2px solid var(--gold);z-index:60;opacity:0;pointer-events:none;transition:all .25s;max-width:90%;text-align:center;font-size:.92rem}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.foot{text-align:center;font-size:.78rem;color:#6b5527;margin-top:14px}
+</style>
+</head>
+<body>
+<header>
+  <button id="menuBtn" data-act="menu" aria-label="Menu">☰</button>
+  <h1>Class 8 Practice<small id="subt"></small></h1>
+  <span id="pill"></span>
+</header>
+<div id="ov" data-act="closemenu"></div>
+<aside id="drawer"></aside>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="toast"></div>
+
+<script src="/math/paper-print.js"></script>
+<script>
+(function(){
+'use strict';
+var KEY='mp_class8practice_v1';
+var TYPES=['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10'];
+var NT=TYPES.length, TOTAL=NT*2;
+var NAMES={q1:'Laws of Exponents',q2:'Exponents with Prime Factors',q3:'Direct Variation',q4:'Indirect Variation',q5:'Salary, Saving & Expenditure',
+ q6:'Percentage of Two Parts',q7:'Discount',q8:'Profit & Loss',q9:'Compound Interest',q10:'Growth & Depreciation'};
+var INSTR={
+ q1:'Simplify. Write the answer in exponential form:',
+ q2:'Simplify. Write the answer using prime factors:',
+ q3:'Solve the following problems using direct variation.',
+ q4:'Solve the following problems using indirect (inverse) variation.',
+ q5:'Solve the following problems on percentage (salary, saving and expenditure).',
+ q6:'In each case the whole is made of two parts. Find the percentage of each part.',
+ q7:'Solve the following problems on discount.',
+ q8:'Solve the following problems on profit and loss.',
+ q9:'Find the amount and the compound interest (interest compounded annually).',
+ q10:'Solve the following problems on increase and depreciation of value.'
+};
+var PQC={q1:'sm',q2:'sm',q3:'txt',q4:'txt',q5:'txt',q6:'txt',q7:'txt',q8:'txt',q9:'txt',q10:'txt'};
+var NM=['Ramesh','Anil','Rahul','Sanjay','Imran','Vikram','Mohan','Arjun','Karan','Farhan'];
+var NF=['Sunita','Meena','Kavita','Nisha','Farha','Anita','Priya','Rekha','Seema','Pooja'];
+
+/* ---------- helpers ---------- */
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function gcd(a,b){while(b){var t=a%b;a=b;b=t;}return a;}
+function lcm(a,b){return a/gcd(a,b)*b;}
+function sx(n){return n<0?'−'+(-n):String(n);}
+function tm(n){return n<0?'(−'+(-n)+')':String(n);}
+function pw(b,e){return e===1?String(b):b+'<sup>'+e+'</sup>';}
+function pwn(b,e){return e===1?String(b):b+'<sup>'+sx(e)+'</sup>';}
+function fr(n,d){if(d===1)return '<span>'+n+'</span>';return '<span class="fr"><span class="n">'+n+'</span><span class="d">'+d+'</span></span>';}
+function ln(s){return '<div class="ln">'+s+'</div>';}
+function ap(o,x,y){return o==='×'?x+y:x-y;}
+function tick(ok){return '<span class="'+(ok?'ok-t">✓':'no-t">✗')+'</span>';}
+function inr(n){var s=String(Math.round(n));var neg=s.charAt(0)==='-';if(neg)s=s.slice(1);
+ if(s.length>3){var l=s.slice(-3),r=s.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g,',');s=r+','+l;}return (neg?'−':'')+s;}
+function rs(n){return '₹&nbsp;'+inr(n);}
+function km(n){return inr(n)+' km';}
+function pct(n){return n+'%';}
+function person(){var g=Math.random()<0.5?'m':'f';return {nm:pick(g==='m'?NM:NF),g:g};}
+function he(g){return g==='m'?'he':'she';}
+function He(g){return g==='m'?'He':'She';}
+function his(g){return g==='m'?'his':'her';}
+function nz(m){var v=ri(1,m);return Math.random()<0.5?-v:v;}
+function vtable(xl,x1,x2,yl,y1,y2){
+ return '<table class="vt"><tr><td>'+xl+'</td><td>'+x1+'</td><td>'+x2+'</td></tr><tr><td>'+yl+'</td><td>'+y1+'</td><td>'+y2+'</td></tr></table>';
+}
+function divisors(n){var a=[];for(var i=1;i<=n;i++)if(n%i===0)a.push(i);return a;}
+
+/* ---------- prime-factor helpers (2,3,5) ---------- */
+var PR=[2,3,5];
+var POOL_B=[2,3,4,5,6,8,9,10,12,15,16,18,20,24,25,27,30,32,36,40,45,48,50,54,60,64,72,75,80,81,90,96];
+function fac5(n){var m={2:0,3:0,5:0};PR.forEach(function(p){while(n%p===0){m[p]++;n/=p;}});return m;}
+function primeStr(m){var a=[];PR.forEach(function(p){if(m[p]>0)a.push(pw(p,m[p]));});return a.length?a.join(' × '):'1';}
+function renderNet(n){
+ var pos=[],neg=[];
+ PR.forEach(function(p){if(n[p]>0)pos.push(pw(p,n[p]));else if(n[p]<0)neg.push(pw(p,-n[p]));});
+ if(!pos.length&&!neg.length)return '1';
+ if(!neg.length)return pos.join(' × ');
+ return fr(pos.length?pos.join(' × '):'1',neg.join(' × '));
+}
+function netValue(net){
+ var pn=1,pd=1;PR.forEach(function(p){if(net[p]>0)pn*=Math.pow(p,net[p]);else if(net[p]<0)pd*=Math.pow(p,-net[p]);});
+ return {pn:pn,pd:pd};
+}
+function net2(d){
+ var fa=fac5(d.a),fc=fac5(d.c),ff=fac5(d.f),net={};
+ PR.forEach(function(p){net[p]=fa[p]*d.b+fc[p]*d.d-ff[p]*d.e;});
+ return net;
+}
+
+/* ---------- Q3 / Q4 templates ---------- */
+var ITEMS3=['notebooks','pens','pencils','chocolates','oranges','balloons'];
+var PROD=['bolts','bottles','toys','biscuit packets'];
+function genDir(){
+ var t=ri(0,6),d={t:t},x1,x2,r;
+ function two(a,b,c,e){x1=ri(a,b);do{x2=ri(c,e);}while(x2===x1);}
+ if(t===0){two(3,12,4,20);r=ri(4,45);d.w=pick(ITEMS3);}
+ else if(t===1){two(2,8,3,12);r=5*ri(6,16);}
+ else if(t===2){two(3,10,4,26);r=10*ri(15,60);var p=person();d.nm=p.nm;d.g=p.g;}
+ else if(t===3){two(3,12,4,30);r=ri(4,25);d.w=pick(PROD);}
+ else if(t===4){two(2,9,3,15);r=ri(4,25);}
+ else if(t===5){two(2,9,3,20);r=ri(10,18);}
+ else{two(3,12,4,30);r=ri(6,30);}
+ d.x1=x1;d.x2=x2;d.r=r;d.y1=r*x1;d.y2=r*x2;return d;
+}
+function dirInfo(d){
+ switch(d.t){
+ case 0:return {txt:'If the cost of '+d.x1+' '+d.w+' is '+rs(d.y1)+', find the cost of '+d.x2+' '+d.w+'.',xl:'Number of '+d.w,yl:'Cost (₹)',xw:'number of '+d.w,yw:'cost',ans:'Cost of '+d.x2+' '+d.w+' = '+rs(d.y2),fmt:rs};
+ case 1:return {txt:'A bus travels '+d.y1+' km in '+d.x1+' hours. How far will it travel in '+d.x2+' hours at the same speed?',xl:'Time (hours)',yl:'Distance (km)',xw:'time',yw:'distance',ans:'Distance travelled in '+d.x2+' hours = '+d.y2+' km',fmt:km};
+ case 2:return {txt:d.nm+' earns '+rs(d.y1)+' in '+d.x1+' days. How much will '+he(d.g)+' earn in '+d.x2+' days?',xl:'Number of days',yl:'Earnings (₹)',xw:'number of days',yw:'earnings',ans:'Earnings in '+d.x2+' days = '+rs(d.y2),fmt:rs};
+ case 3:return {txt:'A machine makes '+d.y1+' '+d.w+' in '+d.x1+' minutes. How many '+d.w+' will it make in '+d.x2+' minutes?',xl:'Time (minutes)',yl:'Number of '+d.w,xw:'time',yw:'number of '+d.w,ans:'Number of '+d.w+' made in '+d.x2+' minutes = '+d.y2,fmt:inr};
+ case 4:return {txt:'On a map, '+d.x1+' cm represents '+d.y1+' km. What distance (in km) will be represented by '+d.x2+' cm?',xl:'Distance on map (cm)',yl:'Actual distance (km)',xw:'distance on the map',yw:'actual distance',ans:'Actual distance = '+d.y2+' km',fmt:km};
+ case 5:return {txt:'A car covers '+d.y1+' km using '+d.x1+' litres of petrol. How far can it travel using '+d.x2+' litres of petrol?',xl:'Petrol (litres)',yl:'Distance (km)',xw:'petrol used',yw:'distance covered',ans:'Distance covered = '+d.y2+' km',fmt:km};
+ default:return {txt:'A printer prints '+d.y1+' pages in '+d.x1+' minutes. How many pages will it print in '+d.x2+' minutes?',xl:'Time (minutes)',yl:'Number of pages',xw:'time',yw:'number of pages',ans:'Pages printed in '+d.x2+' minutes = '+d.y2,fmt:inr};
+ }
+}
+var K4=[24,36,48,60,72,90,96,120,144,180,240,360];
+var R4=[{x:[2,40],y:[2,45]},{x:[20,100],y:[2,12]},{x:[10,100],y:[2,60]},{x:[2,24],y:[2,40]},{x:[5,60],y:[2,30]}];
+function genInd(){
+ for(var tr=0;tr<5000;tr++){
+  var t=ri(0,4),k=pick(K4),D=divisors(k),R=R4[t];
+  var x1=pick(D),x2=pick(D);if(x1===x2)continue;
+  var y1=k/x1,y2=k/x2;
+  if(x1<R.x[0]||x1>R.x[1]||x2<R.x[0]||x2>R.x[1]||y1<R.y[0]||y1>R.y[1]||y2<R.y[0]||y2>R.y[1])continue;
+  var d={t:t,x1:x1,x2:x2,y1:y1,y2:y2,k:k};
+  if(t===4){var p=person();d.nm=p.nm;d.g=p.g;}
+  return d;
+ }
+ return {t:0,x1:6,x2:9,y1:12,y2:8,k:72};
+}
+function indInfo(d){
+ switch(d.t){
+ case 0:return {txt:d.x1+' workers can finish a piece of work in '+d.y1+' days. How many days will '+d.x2+' workers take to finish the same work?',xl:'Number of workers',yl:'Number of days',xw:'number of workers',yw:'number of days',ans:'Days taken by '+d.x2+' workers = '+d.y2,fmt:inr};
+ case 1:return {txt:'A car travelling at '+d.x1+' km/h takes '+d.y1+' hours to reach a town. How long will it take if it travels at '+d.x2+' km/h?',xl:'Speed (km/h)',yl:'Time (hours)',xw:'speed',yw:'time taken',ans:'Time taken at '+d.x2+' km/h = '+d.y2+' hours',fmt:function(v){return v+' hours';}};
+ case 2:return {txt:'A hostel has food for '+d.x1+' students for '+d.y1+' days. For how many days will the same food last for '+d.x2+' students?',xl:'Number of students',yl:'Number of days',xw:'number of students',yw:'number of days the food lasts',ans:'The food will last for '+d.y2+' days',fmt:inr};
+ case 3:return {txt:d.x1+' taps can fill a tank in '+d.y1+' hours. How long will '+d.x2+' taps take to fill the same tank?',xl:'Number of taps',yl:'Time (hours)',xw:'number of taps',yw:'time taken',ans:d.x2+' taps will fill the tank in '+d.y2+' hours',fmt:function(v){return v+' hours';}};
+ default:return {txt:d.nm+' reads '+d.x1+' pages every day and finishes a book in '+d.y1+' days. In how many days will '+he(d.g)+' finish the book by reading '+d.x2+' pages every day?',xl:'Pages read per day',yl:'Number of days',xw:'pages read per day',yw:'number of days',ans:He(d.g)+' will finish the book in '+d.y2+' days',fmt:inr};
+ }
+}
+
+/* ---------- Q5 salary templates ---------- */
+function txt5(d){
+ var n=d.nm,h=he(d.g),H=He(d.g),s=his(d.g);
+ switch(d.m){
+ case 0:return n+'’s monthly salary is '+rs(d.S)+'. '+H+' spends '+d.p+'% of it every month. Find '+s+' monthly saving.';
+ case 1:return n+'’s monthly salary is '+rs(d.S)+' and '+h+' spends '+rs(d.E)+' every month. What percent of '+s+' salary does '+h+' save?';
+ case 2:return n+' earns '+rs(d.S)+' per month and saves '+rs(d.V)+' every month. Find the percentage of salary spent (expenditure percentage).';
+ case 3:return n+'’s monthly salary is '+rs(d.S)+'. '+H+' saves '+d.s+'% of it. Find '+s+' monthly expenditure.';
+ case 4:return n+' spends '+d.p+'% of '+s+' monthly salary. If '+s+' monthly expenditure is '+rs(d.E)+', find '+s+' total monthly salary.';
+ default:return n+' saves '+d.s+'% of '+s+' salary. If '+s+' monthly saving is '+rs(d.V)+', find '+s+' total salary.';
+ }
+}
+function ans5(d){ // {v, fmt}
+ switch(d.m){
+ case 0:return {v:d.S-d.S*d.p/100,fmt:rs};
+ case 1:return {v:100-d.E*100/d.S,fmt:pct};
+ case 2:return {v:100-d.V*100/d.S,fmt:pct};
+ case 3:return {v:d.S-d.S*d.s/100,fmt:rs};
+ case 4:return {v:d.E*100/d.p,fmt:rs};
+ default:return {v:d.V*100/d.s,fmt:rs};
+ }
+}
+
+/* ---------- Q6 templates ---------- */
+var T6=[
+ {a:'A class has {N} students, of which {B} are boys and the rest are girls.',l1:'boys',l2:'girls'},
+ {a:'A bag contains {N} marbles. {B} of them are red and the rest are blue.',l1:'red marbles',l2:'blue marbles'},
+ {a:'In a school of {N} students, {B} students come by bus and the rest walk to school.',l1:'students who come by bus',l2:'students who walk'},
+ {a:'A basket has {N} fruits. {B} of them are mangoes and the rest are oranges.',l1:'mangoes',l2:'oranges'},
+ {a:'A farmer has {N} hectares of land. He grows wheat on {B} hectares and rice on the rest.',l1:'land under wheat',l2:'land under rice'},
+ {a:'{N} students appeared in a test. {B} of them passed and the rest failed.',l1:'students who passed',l2:'students who failed'}
+];
+function txt6(d){var T=T6[d.t];return T.a.replace('{N}',d.N).replace('{B}',d.B)+' Find the percentage of '+T.l1+' and of '+T.l2+'.';}
+
+/* ---------- Q7 / Q8 items ---------- */
+var ITEMS7=['a shirt','a school bag','a pair of shoes','a wrist watch','a cricket bat','a bicycle','a jacket','a table lamp'];
+var ITEMS8=['a table','a television','a refrigerator','a sofa set','a pair of shoes','a bicycle','a mixer grinder','a wrist watch'];
+function txt7(d){
+ switch(d.m){
+ case 0:return 'The marked price of '+d.item+' is '+rs(d.MP)+'. It is sold for '+rs(d.SP)+'. Find the discount percentage.';
+ case 1:return 'A shopkeeper marks '+d.item+' at '+rs(d.MP)+' and offers a discount of '+d.d+'%. Find the selling price.';
+ case 2:return 'After a discount of '+d.d+'%, '+d.item+' is sold for '+rs(d.SP)+'. Find its marked price.';
+ default:return 'The marked price of '+d.item+' is '+rs(d.MP)+'. A discount of '+d.d+'% is given on it. Find the discount (in ₹).';
+ }
+}
+function ans7(d){
+ switch(d.m){
+ case 0:return {v:d.d,fmt:pct};
+ case 1:return {v:d.SP,fmt:rs};
+ case 2:return {v:d.MP,fmt:rs};
+ default:return {v:d.D,fmt:rs};
+ }
+}
+function txt8(d){
+ switch(d.m){
+ case 0:return 'A shopkeeper buys '+d.item+' for '+rs(d.CP)+' and sells it at a profit of '+d.p+'%. Find the selling price.';
+ case 1:return 'A shopkeeper buys '+d.item+' for '+rs(d.CP)+' and sells it at a loss of '+d.p+'%. Find the selling price.';
+ case 2:return 'A dealer sells '+d.item+' for '+rs(d.SP)+' and earns a profit of '+d.p+'%. Find the cost price.';
+ default:return 'A dealer sells '+d.item+' for '+rs(d.SP)+' and suffers a loss of '+d.p+'%. Find the cost price.';
+ }
+}
+function ans8(d){return {v:d.m<2?d.SP:d.CP,fmt:rs};}
+
+/* ---------- Q9 / Q10 compound helpers ---------- */
+var RN=[[5,2],[5,3],[10,2],[10,3],[20,2],[20,3],[25,2],[25,3],[4,2],[8,2],[50,2],[50,3],[2,2]];
+function frac(R,sign){var u=100+sign*R,v=100,g=gcd(u,v);return [u/g,v/g];}
+function mkPN(sign,lo,hi){
+ for(var t=0;t<1000;t++){
+  var rn=pick(RN),R=rn[0],n=rn[1],f=frac(R,sign),base=Math.pow(f[1],n);
+  if(base>20000)continue;
+  var kmin=Math.ceil(lo/base),kmax=Math.floor(hi/base);if(kmax<kmin)continue;
+  var L=lcm(base,100),la=Math.ceil(lo/L),lb=Math.floor(hi/L),P;
+  if(lb>=la)P=L*ri(la,lb);else P=base*ri(kmin,kmax);
+  return {P:P,R:R,n:n};
+ }
+ return {P:10000,R:10,n:2};
+}
+function compound(P,R,n,sign){var f=frac(R,sign),k=P/Math.pow(f[1],n);return k*Math.pow(f[0],n);}
+var TG=[
+ {inc:true,money:false,a:'The population of a village is {V}. It increases at the rate of {r}% per annum. Find the population after {n} years.'},
+ {inc:true,money:true,a:'The price of a plot of land is {V}. It increases at {r}% per annum. Find its price after {n} years.'},
+ {inc:true,money:true,a:'A person’s salary is {V} per month. It increases at {r}% per annum. Find the salary after {n} years.'},
+ {inc:false,money:true,a:'The value of a machine is {V}. It depreciates at {r}% per annum. Find its value after {n} years.'},
+ {inc:false,money:true,a:'A car was bought for {V}. Its value decreases at the rate of {r}% per annum. Find its value after {n} years.'},
+ {inc:false,money:false,a:'The population of a town is {V}. It decreases at {r}% per annum. Find the population after {n} years.'}
+];
+function txt10(d){var T=TG[d.t];return T.a.replace('{V}',T.money?rs(d.V):inr(d.V)).replace('{r}',d.r).replace('{n}',d.n);}
+function txt9(d){
+ if(d.t===0)return 'Find the amount and the compound interest on '+rs(d.P)+' for '+d.n+' years at '+d.R+'% per annum, interest being compounded annually.';
+ return pick2(d);
+}
+function pick2(d){return d.nm+' deposits '+rs(d.P)+' in a bank that pays '+d.R+'% per annum compound interest (compounded annually). Find the amount and the compound interest after '+d.n+' years.';}
+
+/* ---------- generators ---------- */
+var gen={};
+gen.q1=function(){
+ for(var t=0;t<5000;t++){
+  var a=ri(2,9),b=nz(9),c=nz(9),d=nz(9),e=pick([-4,-3,-2,2,3,4]);
+  var io=pick(['×','÷']),oo=pick(['×','÷']),or=pick(['P','D']);
+  var inner=ap(io,b,c);if(inner===0)continue;
+  var pwr=inner*e;if(Math.abs(pwr)>18)continue;
+  var fin=or==='P'?ap(oo,pwr,d):ap(oo,d,pwr);
+  if(fin===0||Math.abs(fin)>20)continue;
+  return {a:a,b:b,c:c,d:d,e:e,io:io,oo:oo,or:or};
+ }
+ return {a:3,b:2,c:-5,d:4,e:3,io:'×',oo:'÷',or:'P'};
+};
+gen.q2=function(){
+ for(var t=0;t<5000;t++){
+  var bs=shuffle(POOL_B).slice(0,3),d={a:bs[0],b:nz(4),c:bs[1],d:nz(4),f:bs[2],e:nz(4)};
+  var net=net2(d),tot=0,mx=0;
+  PR.forEach(function(p){tot+=Math.abs(net[p]);mx=Math.max(mx,Math.abs(net[p]));});
+  if(tot<2||tot>14||mx>10)continue;
+  return d;
+ }
+ return {a:4,b:2,c:3,d:-1,f:6,e:1};
+};
+gen.q3=genDir;
+gen.q4=genInd;
+gen.q5=function(){
+ var pe=person(),m=ri(0,5),S=500*ri(16,120),d={nm:pe.nm,g:pe.g,m:m,S:S};
+ var sp=pick([60,65,70,75,80,85,90]),ss=pick([10,15,20,25,30,35,40]);
+ if(m===0){d.p=sp;}
+ else if(m===1){d.E=S*sp/100;}
+ else if(m===2){d.V=S*ss/100;}
+ else if(m===3){d.s=ss;}
+ else if(m===4){d.p=sp;d.E=S*sp/100;delete d.S;d.S0=S;}
+ else{d.s=ss;d.V=S*ss/100;delete d.S;d.S0=S;}
+ return d;
+};
+gen.q6=function(){
+ var t=ri(0,5),Ns=[20,25,40,50,60,75,80,100,120,125,150,200,250,300,400];
+ for(var i=0;i<500;i++){
+  var N=pick(Ns),B=ri(Math.ceil(N/10),Math.floor(N*9/10));
+  if((B*100)%N!==0||B*2===N)continue;
+  return {t:t,N:N,B:B};
+ }
+ return {t:0,N:40,B:24};
+};
+gen.q7=function(){
+ var m=ri(0,3),MP=100*ri(4,90),dd=pick([5,10,15,20,25,30,40,50]),item=pick(ITEMS7);
+ var D=MP*dd/100;
+ return {m:m,item:item,MP:MP,d:dd,D:D,SP:MP-D};
+};
+gen.q8=function(){
+ var m=ri(0,3),CP=100*ri(3,80),p=pick([5,10,15,20,25,30,40,50]),item=pick(ITEMS8);
+ var SP=m===0||m===2?CP+CP*p/100:CP-CP*p/100;
+ return {m:m,item:item,CP:CP,p:p,SP:SP};
+};
+gen.q9=function(){
+ var x=mkPN(1,2000,150000),t=ri(0,1),d={t:t,P:x.P,R:x.R,n:x.n};
+ if(t===1){var p=person();d.nm=p.nm;d.g=p.g;}
+ return d;
+};
+gen.q10=function(){
+ var t=ri(0,5),T=TG[t],x=mkPN(T.inc?1:-1,10000,900000);
+ return {t:t,V:x.P,r:x.R,n:x.n};
+};
+function uniqueGen(t,avoid){
+ var tries=0,x;
+ do{x=gen[t]();tries++;}
+ while(tries<200&&avoid.some(function(o){return o&&JSON.stringify(o)===JSON.stringify(x);}));
+ return x;
+}
+
+/* ---------- question HTML ---------- */
+function exprQ1(d){
+ var P='('+pwn(d.a,d.b)+' '+d.io+' '+pwn(d.a,d.c)+')<sup>'+sx(d.e)+'</sup>',D=pwn(d.a,d.d);
+ return d.or==='P'?P+' '+d.oo+' '+D:D+' '+d.oo+' '+P;
+}
+function exprQ2(d){return fr(pwn(d.a,d.b)+' × '+pwn(d.c,d.d),pwn(d.f,d.e));}
+function qHTML(t,d){
+ if(t==='q1')return exprQ1(d);
+ if(t==='q2')return exprQ2(d);
+ if(t==='q3')return dirInfo(d).txt;
+ if(t==='q4')return indInfo(d).txt;
+ if(t==='q5')return txt5(d);
+ if(t==='q6')return txt6(d);
+ if(t==='q7')return txt7(d);
+ if(t==='q8')return txt8(d);
+ if(t==='q9')return txt9(d);
+ return txt10(d);
+}
+function testQ(t,d){
+ if(t==='q1')return 'Simplify (answer in exponential form):<br>'+exprQ1(d);
+ if(t==='q2')return 'Simplify (answer using prime factors):<br>'+exprQ2(d);
+ if(t==='q6'){var T=T6[d.t];return qHTML(t,d)+' <br><i>(Options show: '+T.l1+', '+T.l2+')</i>';}
+ return qHTML(t,d);
+}
+
+/* ---------- answers ---------- */
+function sgn(o){return o==='×'?'+':'−';}
+function aHTML(t,d){
+ var s='',v,i;
+ if(t==='q1'){
+  var inner=ap(d.io,d.b,d.c),pwr=inner*d.e,fin=d.or==='P'?ap(d.oo,pwr,d.d):ap(d.oo,d.d,pwr),a=d.a;
+  s=ln('<b>Step 1.</b> Solve the bracket &nbsp;(a<sup>m</sup> × a<sup>n</sup> = a<sup>m + n</sup>, &nbsp;a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m − n</sup>)')
+   +ln(pwn(a,d.b)+' '+d.io+' '+pwn(a,d.c)+' = '+a+'<sup>'+sx(d.b)+' '+sgn(d.io)+' '+tm(d.c)+'</sup> = '+pwn(a,inner))
+   +ln('<b>Step 2.</b> Power of a power &nbsp;((a<sup>m</sup>)<sup>n</sup> = a<sup>m × n</sup>)')
+   +ln('('+pwn(a,inner)+')<sup>'+sx(d.e)+'</sup> = '+a+'<sup>'+tm(inner)+' × '+tm(d.e)+'</sup> = '+pwn(a,pwr))
+   +ln('<b>Step 3.</b> Rewrite: &nbsp;'+(d.or==='P'?pwn(a,pwr)+' '+d.oo+' '+pwn(a,d.d):pwn(a,d.d)+' '+d.oo+' '+pwn(a,pwr)));
+  var x=d.or==='P'?pwr:d.d,y=d.or==='P'?d.d:pwr;
+  s+=ln(pwn(a,x)+' '+d.oo+' '+pwn(a,y)+' = '+a+'<sup>'+sx(x)+' '+sgn(d.oo)+' '+tm(y)+'</sup> = '+pwn(a,fin))
+   +ln('<b>Answer: '+pwn(a,fin)+'</b>'+(fin<0?' = '+fr(1,pwn(a,-fin))+' &nbsp;(a<sup>−n</sup> = 1/a<sup>n</sup>)':''));
+ }else if(t==='q2'){
+  s=aq2(d);
+ }else if(t==='q3'||t==='q4'){
+  var I=t==='q3'?dirInfo(d):indInfo(d),dir=t==='q3';
+  s=ln(dir?'When the '+I.xw+' increases, the '+I.yw+' also increases (and when one decreases, so does the other). So this is <b>direct variation</b>.'
+          :'When the '+I.xw+' increases, the '+I.yw+' decreases (and the other way round). So this is <b>indirect (inverse) variation</b>.')
+   +vtable(I.xl,d.x1,d.x2,I.yl,d.y1,'x');
+  if(dir){
+   s+=ln('In direct variation, the ratio of the two quantities stays the same.')
+    +ln(fr(d.x1,d.y1)+' = '+fr(d.x2,'x'))
+    +ln(d.x1+' × x = '+d.y1+' × '+d.x2)
+    +ln('x = '+fr(d.y1+' × '+d.x2,d.x1)+' = '+fr(d.y1*d.x2,d.x1)+' = '+d.y2)
+    +ln('<b>'+I.ans+'</b>')
+    +ln('<i>Check (unitary method): '+d.y1+' ÷ '+d.x1+' = '+d.r+' for 1 unit; '+d.r+' × '+d.x2+' = '+d.y2+'</i>');
+  }else{
+   s+=ln('In indirect variation, the product of the two quantities stays the same.')
+    +ln(d.x1+' × '+d.y1+' = '+d.x2+' × x')
+    +ln(d.x1*d.y1+' = '+d.x2+'x')
+    +ln('x = '+fr(d.x1*d.y1,d.x2)+' = '+d.y2)
+    +ln('<b>'+I.ans+'</b>');
+  }
+ }else if(t==='q5'){
+  var S0=d.S||d.S0;
+  switch(d.m){
+  case 0:s=ln('Expenditure = '+d.p+'% of '+rs(d.S)+' = '+fr(d.p,100)+' × '+d.S+' = '+rs(d.S*d.p/100))
+     +ln('Saving = Salary − Expenditure = '+rs(d.S)+' − '+rs(d.S*d.p/100)+' = <b>'+rs(ans5(d).v)+'</b>');break;
+  case 1:s=ln('Saving = Salary − Expenditure = '+rs(d.S)+' − '+rs(d.E)+' = '+rs(d.S-d.E))
+     +ln('Saving % = '+fr('Saving','Salary')+' × 100 = '+fr(d.S-d.E,d.S)+' × 100 = <b>'+ans5(d).v+'%</b>');break;
+  case 2:s=ln('Expenditure = Salary − Saving = '+rs(d.S)+' − '+rs(d.V)+' = '+rs(d.S-d.V))
+     +ln('Expenditure % = '+fr('Expenditure','Salary')+' × 100 = '+fr(d.S-d.V,d.S)+' × 100 = <b>'+ans5(d).v+'%</b>');break;
+  case 3:s=ln('Saving = '+d.s+'% of '+rs(d.S)+' = '+fr(d.s,100)+' × '+d.S+' = '+rs(d.S*d.s/100))
+     +ln('Expenditure = Salary − Saving = '+rs(d.S)+' − '+rs(d.S*d.s/100)+' = <b>'+rs(ans5(d).v)+'</b>');break;
+  case 4:s=ln(d.p+'% of salary = '+rs(d.E))
+     +ln(fr(d.p,100)+' × Salary = '+d.E)
+     +ln('Salary = '+d.E+' × '+fr(100,d.p)+' = '+fr(d.E+' × 100',d.p)+' = <b>'+rs(S0)+'</b>');break;
+  default:s=ln(d.s+'% of salary = '+rs(d.V))
+     +ln(fr(d.s,100)+' × Salary = '+d.V)
+     +ln('Salary = '+d.V+' × '+fr(100,d.s)+' = '+fr(d.V+' × 100',d.s)+' = <b>'+rs(S0)+'</b>');
+  }
+ }else if(t==='q6'){
+  var T=T6[d.t],p1=d.B*100/d.N,p2=(d.N-d.B)*100/d.N;
+  s=ln('Total = '+d.N+'; &nbsp;'+T.l1+' = '+d.B+'; &nbsp;'+T.l2+' = '+d.N+' − '+d.B+' = '+(d.N-d.B))
+   +ln('Percentage of '+T.l1+' = '+fr(d.B,d.N)+' × 100 = <b>'+p1+'%</b>')
+   +ln('Percentage of '+T.l2+' = '+fr(d.N-d.B,d.N)+' × 100 = <b>'+p2+'%</b>')
+   +ln('Check: '+p1+'% + '+p2+'% = 100% '+tick(true));
+ }else if(t==='q7'){
+  switch(d.m){
+  case 0:s=ln('Discount = Marked price − Selling price = '+rs(d.MP)+' − '+rs(d.SP)+' = '+rs(d.D))
+     +ln('Discount % = '+fr('Discount','Marked price')+' × 100 = '+fr(d.D,d.MP)+' × 100 = <b>'+d.d+'%</b>');break;
+  case 1:s=ln('Discount = '+d.d+'% of '+rs(d.MP)+' = '+fr(d.d,100)+' × '+d.MP+' = '+rs(d.D))
+     +ln('Selling price = Marked price − Discount = '+rs(d.MP)+' − '+rs(d.D)+' = <b>'+rs(d.SP)+'</b>');break;
+  case 2:s=ln('Selling price = Marked price − '+d.d+'% of Marked price = (100 − '+d.d+')% of Marked price = '+(100-d.d)+'% of Marked price')
+     +ln(fr(100-d.d,100)+' × Marked price = '+d.SP)
+     +ln('Marked price = '+d.SP+' × '+fr(100,100-d.d)+' = '+fr(d.SP+' × 100',100-d.d)+' = <b>'+rs(d.MP)+'</b>');break;
+  default:s=ln('Discount = '+d.d+'% of '+rs(d.MP)+' = '+fr(d.d,100)+' × '+d.MP+' = <b>'+rs(d.D)+'</b>');
+  }
+ }else if(t==='q8'){
+  var amt=d.CP*d.p/100;
+  switch(d.m){
+  case 0:s=ln('Profit = '+d.p+'% of CP = '+fr(d.p,100)+' × '+d.CP+' = '+rs(amt))
+     +ln('Selling price = CP + Profit = '+rs(d.CP)+' + '+rs(amt)+' = <b>'+rs(d.SP)+'</b>');break;
+  case 1:s=ln('Loss = '+d.p+'% of CP = '+fr(d.p,100)+' × '+d.CP+' = '+rs(amt))
+     +ln('Selling price = CP − Loss = '+rs(d.CP)+' − '+rs(amt)+' = <b>'+rs(d.SP)+'</b>');break;
+  case 2:s=ln('SP = CP + '+d.p+'% of CP = (100 + '+d.p+')% of CP = '+(100+d.p)+'% of CP')
+     +ln(fr(100+d.p,100)+' × CP = '+d.SP)
+     +ln('CP = '+d.SP+' × '+fr(100,100+d.p)+' = '+fr(d.SP+' × 100',100+d.p)+' = <b>'+rs(d.CP)+'</b>');break;
+  default:s=ln('SP = CP − '+d.p+'% of CP = (100 − '+d.p+')% of CP = '+(100-d.p)+'% of CP')
+     +ln(fr(100-d.p,100)+' × CP = '+d.SP)
+     +ln('CP = '+d.SP+' × '+fr(100,100-d.p)+' = '+fr(d.SP+' × 100',100-d.p)+' = <b>'+rs(d.CP)+'</b>');
+  }
+ }else if(t==='q9'||t==='q10'){
+  var q9=t==='q9',P=q9?d.P:d.V,R=q9?d.R:d.r,n=d.n,sign=q9?1:(TG[d.t].inc?1:-1),f=frac(R,sign),base=Math.pow(f[1],n),A=compound(P,R,n,sign);
+  var fmtv=q9||TG[d.t].money?rs:inr;
+  s=ln((q9?'A':'Value after '+n+' years')+' = '+(q9?'P':'V')+'(1 '+(sign>0?'+':'−')+' '+fr('R',100)+')<sup>n</sup>')
+   +ln('= '+fmtv(P)+' × ('+fr(100+sign*R,100)+')<sup>'+n+'</sup>')
+   +ln('= '+fmtv(P)+' × ('+fr(f[0],f[1])+')<sup>'+n+'</sup> = '+fmtv(P)+' × '+fr(Math.pow(f[0],n),base))
+   +ln('= '+(P/base)+' × '+Math.pow(f[0],n)+' = '+fmtv(A));
+  if(q9)s+=ln('Compound Interest = A − P = '+rs(A)+' − '+rs(P)+' = '+rs(A-P))
+   +ln('<b>Amount = '+rs(A)+', &nbsp;Compound Interest = '+rs(A-P)+'</b>');
+  else s+=ln('<b>Value after '+n+' years = '+fmtv(A)+'</b>');
+ }
+ return s;
+}
+function aq2(d){
+ var s='',terms=[[d.a,d.b],[d.c,d.d],[d.f,d.e]],facs=terms.map(function(t){return fac5(t[0]);}),net=net2(d),seen={},any=false;
+ function tot(f){return PR.reduce(function(a,p){return a+f[p];},0);}
+ s+=ln('<b>Step 1.</b> Write each base as a product of primes.');
+ terms.forEach(function(t,i){if(tot(facs[i])>1&&!seen[t[0]]){seen[t[0]]=1;any=true;s+=ln(t[0]+' = '+primeStr(facs[i]));}});
+ if(!any)s+=ln('All the bases are already prime numbers.');
+ s+=ln('<b>Step 2.</b> Use (a<sup>m</sup>)<sup>n</sup> = a<sup>m × n</sup> on each term.');
+ terms.forEach(function(t,i){
+  var f=facs[i];if(tot(f)<2&&!(tot(f)===1&&false))return;
+  var inner=[],res=[];
+  PR.forEach(function(p){if(f[p]){inner.push(pw(p,f[p]));res.push(pwn(p,f[p]*t[1]));}});
+  s+=ln(pwn(t[0],t[1])+' = ('+inner.join(' × ')+')<sup>'+sx(t[1])+'</sup> = '+res.join(' × '));
+ });
+ s+=ln('<b>Step 3.</b> Add the powers of each prime in the numerator and subtract the power in the denominator &nbsp;(a<sup>m</sup> × a<sup>n</sup> = a<sup>m + n</sup>, &nbsp;a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m − n</sup>).');
+ PR.forEach(function(p){
+  var ca=facs[0][p]*d.b,cc=facs[1][p]*d.d,cf=facs[2][p]*d.e;
+  if(!ca&&!cc&&!cf)return;
+  s+=ln('Prime '+p+': &nbsp;'+p+'<sup>'+tm(ca)+' + '+tm(cc)+' − '+tm(cf)+'</sup> = '+
+   (net[p]===0?p+'<sup>0</sup> = 1':pwn(p,net[p])+(net[p]<0?' = '+fr(1,pw(p,-net[p])):'')));
+ });
+ var v=netValue(net),fin='<b>Answer: '+renderNet(net)+'</b>';
+ if(v.pn<=1e9&&v.pd<=1e9&&(v.pn>1||v.pd>1))fin+=' = '+(v.pd===1?v.pn:fr(v.pn,v.pd));
+ return s+ln(fin);
+}
+
+/* ---------- MCQ builder ---------- */
+function finish(corr,cands,filler){
+ var seen={};seen[corr[0]]=1;var wrong=[];
+ shuffle(cands).forEach(function(c){if(wrong.length<3&&!seen[c[0]]){seen[c[0]]=1;wrong.push(c);}});
+ var tries=0;
+ while(wrong.length<3&&tries<1000){tries++;var c=filler?filler():null;if(c&&!seen[c[0]]){seen[c[0]]=1;wrong.push(c);}}
+ var all=shuffle([corr].concat(wrong)),ok=0;
+ all.forEach(function(c,i){if(c===corr)ok=i;});
+ return {opts:all.map(function(c){return c[1];}),ok:ok};
+}
+function numBuild(v,list,fmt,step){
+ var cands=[];list.forEach(function(x){if(x>0&&x===Math.floor(x)&&x!==v&&x<1e10)cands.push([String(x),fmt(x)]);});
+ return finish([String(v),fmt(v)],cands,function(){var x=v+ri(-9,9)*step;return x>0&&x!==v?[String(x),fmt(x)]:null;});
+}
+function netBuild(net){
+ var mk=function(n){return [PR.map(function(p){return n[p];}).join(','),renderNet(n)];},cs=[];
+ function cp(){return {2:net[2],3:net[3],5:net[5]};}
+ PR.forEach(function(p){
+  [1,-1].forEach(function(dl){var n=cp();n[p]+=dl;cs.push(mk(n));});
+  var f=cp();f[p]=-f[p];cs.push(mk(f));
+  var z=cp();z[p]=0;cs.push(mk(z));
+ });
+ return finish(mk(net),cs,function(){var n=cp();n[pick(PR)]+=pick([-3,-2,2,3]);return mk(n);});
+}
+function build(t,d){
+ var i,I;
+ if(t==='q1'){
+  var inner=ap(d.io,d.b,d.c),pwr=inner*d.e,fin=d.or==='P'?ap(d.oo,pwr,d.d):ap(d.oo,d.d,pwr);
+  var other=d.or==='P'?ap(d.oo==='×'?'÷':'×',pwr,d.d):ap(d.oo==='×'?'÷':'×',d.d,pwr);
+  var cs=[fin+1,fin-1,fin+2,fin-2,-fin,other,(d.b+d.c)*d.e+d.d,inner+d.e+d.d].filter(function(k){return k!==0&&Math.abs(k)<=30;});
+  return finish([String(fin),pwn(d.a,fin)],cs.map(function(k){return [String(k),pwn(d.a,k)];}),function(){var k=ri(-18,18);return k?[String(k),pwn(d.a,k)]:null;});
+ }
+ if(t==='q2')return netBuild(net2(d));
+ if(t==='q3'){
+  I=dirInfo(d);
+  return numBuild(d.y2,[d.y1+d.x2-d.x1,d.y1*d.x2,d.y1*(d.x2-d.x1),d.y1*d.x1/d.x2,d.y2+d.r,d.y2-d.r,d.y1+d.x2],I.fmt,d.r);
+ }
+ if(t==='q4'){
+  I=indInfo(d);
+  return numBuild(d.y2,[d.y1+d.x2-d.x1,d.y1-(d.x2-d.x1),d.y1*d.x2/d.x1,d.y2+1,d.y2-1,d.x2-d.y1+d.x1,d.y1+d.y2],I.fmt,2);
+ }
+ if(t==='q5'){
+  var a=ans5(d),v=a.v,S0=d.S||d.S0,step=a.fmt===pct?5:500,list;
+  if(d.m===0)list=[d.S*d.p/100,d.S+d.S*d.p/100,v+500,v-500,v*2];
+  else if(d.m===1)list=[100-v,v+5,v-5,v+10,v-10,Math.round(d.E*100/d.S)];
+  else if(d.m===2)list=[100-v,v+5,v-5,v+10,v-10];
+  else if(d.m===3)list=[d.S*d.s/100,d.S+d.S*d.s/100,v+500,v-500,v*2];
+  else if(d.m===4)list=[d.E*d.p/100,d.E*(100-d.p)/100,d.E*100/(100-d.p),d.E+d.E*d.p/100];
+  else list=[d.V*d.s/100,d.V*(100-d.s)/100,d.V*100/(100-d.s),d.V+d.V*d.s/100];
+  return numBuild(v,list,a.fmt,step);
+ }
+ if(t==='q6'){
+  var p1=d.B*100/d.N,p2=100-p1,F=function(x,y){return [x+','+y,x+'% and '+y+'%'];};
+  var cs6=[F(p2,p1),F(p1+10,p2-10),F(p1-10,p2+10),F(p1+5,p2-5),F(p1-5,p2+5),F(d.B,d.N-d.B)].filter(function(c){var q=c[0].split(',');return +q[0]>0&&+q[1]>0&&+q[0]<100&&+q[1]<100;});
+  return finish(F(p1,p2),cs6,function(){var x=pick([5,10,15,20,25,30,35,40,45,60,65,70,75,80,85,90]);return F(x,100-x);});
+ }
+ if(t==='q7'){
+  var a7=ans7(d);
+  var l7=d.m===0?[100-d.d,d.d+5,d.d-5,d.d+10,d.d-10,d.D]:d.m===1?[d.MP+d.D,d.D,d.SP+d.D,d.SP-d.D,d.MP-d.d]:d.m===2?[d.SP-d.SP*d.d/100,d.SP+d.D,d.SP+d.d,d.SP*(100+d.d)/100,d.SP+d.MP*d.d/100]:[d.SP,d.MP+d.D,d.D*2,d.D+d.d,d.D-d.d];
+  return numBuild(a7.v,l7,a7.fmt,a7.fmt===pct?5:50);
+ }
+ if(t==='q8'){
+  var a8=ans8(d),amt=d.CP*d.p/100,l8;
+  if(d.m===0)l8=[d.CP-amt,amt,d.CP+d.p,d.CP+amt*2,d.SP+amt];
+  else if(d.m===1)l8=[d.CP+amt,amt,d.CP-d.p,d.CP-amt*2,d.SP-amt];
+  else if(d.m===2)l8=[d.SP-d.SP*d.p/100,d.SP+d.SP*d.p/100,d.SP-d.p,d.SP*(100-d.p)/100,d.CP+d.SP*d.p/100];
+  else l8=[d.SP+d.SP*d.p/100,d.SP-d.SP*d.p/100,d.SP+d.p,d.SP*(100+d.p)/100,d.CP-d.SP*d.p/100];
+  return numBuild(a8.v,l8,rs,100);
+ }
+ if(t==='q9'){
+  var P=d.P,R=d.R,n=d.n,A=compound(P,R,n,1),CI=A-P,SI=P*R*n/100,F9=function(x,y){return ['A'+x+'C'+y,'Amount '+rs(x)+', C.I. '+rs(y)];};
+  var cs9=[F9(P+SI,SI),F9(A,SI),F9(A,A-P+SI),F9(P+CI,CI)];
+  var p1=compound(P,R,n-1,1);if(n>1)cs9.push(F9(p1,p1-P));
+  cs9.push(F9(A+P/100*R,CI+P/100*R));
+  cs9=cs9.filter(function(c){return c[0].indexOf('.')<0&&!/A-|C-|NaN/.test(c[0]);});
+  return finish(F9(A,CI),cs9,function(){var o=ri(1,6)*100*pick([-1,1]);return F9(A+o,CI+o);});
+ }
+ var T=TG[d.t],sg=T.inc?1:-1,A10=compound(d.V,d.r,d.n,sg),fm=T.money?rs:inr;
+ var si=d.V*d.r*d.n/100,wrong=compound(d.V,d.r,d.n,-sg),n1=compound(d.V,d.r,d.n-1,sg);
+ return numBuild(A10,[d.V+sg*si,wrong,n1,d.V+sg*d.V*d.r/100,d.V+sg*si*2],fm,Math.max(100,Math.round(d.V/1000)*100));
+}
+
+/* ---------- state ---------- */
+var memStore=null;
+function loadRaw(){try{return localStorage.getItem(KEY);}catch(e){return memStore;}}
+function save(){var s=JSON.stringify(S);try{localStorage.setItem(KEY,s);}catch(e){memStore=s;}}
+function fresh(){
+ var it={};
+ TYPES.forEach(function(t){
+  var a=uniqueGen(t,[]),b=uniqueGen(t,[a]);
+  it[t+'_a']={d:a,show:false,done:false};
+  it[t+'_b']={d:b,show:false,done:false};
+ });
+ return {v:'q1',items:it,test:null};
+}
+function validState(s){
+ if(!s||!s.items||typeof s.v!=='string')return false;
+ return TYPES.every(function(t){return s.items[t+'_a']&&s.items[t+'_b']&&s.items[t+'_a'].d&&s.items[t+'_b'].d;});
+}
+var S;
+(function(){var raw=loadRaw(),p=null;try{p=raw?JSON.parse(raw):null;}catch(e){p=null;}S=validState(p)?p:fresh();save();})();
+var menuOpen=false,confirmReset=false;
+
+function doneCount(){var c=0;TYPES.forEach(function(t){['a','b'].forEach(function(p){if(S.items[t+'_'+p].done)c++;});});return c;}
+function allDone(){return doneCount()===TOTAL;}
+function typeDone(t){return S.items[t+'_a'].done&&S.items[t+'_b'].done;}
+
+/* ---------- test ---------- */
+function newTest(){
+ var qs=[];
+ TYPES.forEach(function(t){
+  var a=uniqueGen(t,[]),b=uniqueGen(t,[a]);
+  [a,b].forEach(function(d){var m=build(t,d);qs.push({t:t,d:d,opts:m.opts,ok:m.ok});});
+ });
+ qs=shuffle(qs);
+ S.test={qs:qs,ans:qs.map(function(){return null;}),idx:0,submitted:false};
+}
+function score(){var c=0;S.test.qs.forEach(function(q,i){if(S.test.ans[i]===q.ok)c++;});return c;}
+
+/* ---------- views ---------- */
+var app=document.getElementById('app'),nav=document.getElementById('nav'),drawer=document.getElementById('drawer');
+var LET=['a','b','c','d'];
+
+function practiceHTML(t){
+ var h='<section class="sheet"><div class="qhead"><span class="qno">Q'+t.slice(1)+'.</span>'+INSTR[t]+'</div>';
+ ['a','b'].forEach(function(p){
+  var k=t+'_'+p,it=S.items[k];
+  h+='<div class="part'+(it.done?' done':'')+'"><div class="prow"><span class="pl">('+p+')</span><div class="pq '+(PQC[t]||'')+'">'+qHTML(t,it.d)+'</div></div>';
+  if(it.show)h+='<div class="ans"><div class="tag">Answer</div>'+aHTML(t,it.d)+'</div>';
+  h+='<div class="btns">'
+   +'<button class="b1" data-act="show" data-k="'+k+'">'+(it.show?'Hide Answer':'Show Answer')+'</button>'
+   +'<button class="b2" data-act="regen" data-k="'+k+'">Regenerate</button>'
+   +'<button class="b3'+(it.done?' on':'')+'" data-act="done" data-k="'+k+'">'+(it.done?'✓ Done':'Done')+'</button>'
+   +'</div></div>';
+ });
+ h+='</section><div class="foot">Tap <b>Done</b> on both parts when you are satisfied with this type of question.</div>';
+ return h;
+}
+function gateHTML(){
+ var dc=doneCount(),ok=allDone(),T=S.test;
+ var h='<section class="sheet gate"><h2>Test Mode</h2>'
+  +'<div>Mark all <b>'+TOTAL+'</b> practice questions as <b>Done</b> to unlock the test. The test has <b>'+TOTAL+' MCQs</b> (2 of every type) in random order, 1 mark each. Your result is shown only after you submit the whole test.</div>'
+  +'<div class="chips">'+TYPES.map(function(t){return '<span class="chip'+(typeDone(t)?' ok':'')+'">'+(typeDone(t)?'✓ ':'')+'Q'+t.slice(1)+' · '+NAMES[t]+'</span>';}).join('')+'</div>'
+  +'<div><b>Progress: '+dc+' / '+TOTAL+' done</b></div>';
+ if(!ok)h+='<div class="lock">🔒 Test is locked. Finish the remaining '+(TOTAL-dc)+' question(s) first.</div>';
+ if(T&&!T.submitted)h+='<button class="big em" data-act="resume">Resume Test</button><button class="big alt" data-act="starttest" '+(ok?'':'disabled')+'>Start a New Test</button>';
+ else if(T&&T.submitted)h+='<button class="big em" data-act="viewresult">View Last Result</button><button class="big alt" data-act="starttest" '+(ok?'':'disabled')+'>Start a New Test</button>';
+ else h+='<button class="big em" data-act="starttest" '+(ok?'':'disabled')+'>Start Test</button>';
+ h+='<button class="big alt" data-act="go" data-v="q1">Back to Practice</button></section>'
+  +'<div class="foot">Developed by Majid Murshadpuri · WhatsApp 9536379468</div>';
+ return h;
+}
+function testHTML(){
+ var T=S.test,q=T.qs[T.idx],answered=T.ans.filter(function(a){return a!==null;}).length;
+ var h='<section class="sheet"><div class="tmeta"><span>Question '+(T.idx+1)+' of '+TOTAL+'</span><span>Answered: '+answered+'/'+TOTAL+'</span></div>'
+  +'<div class="tq">'+testQ(q.t,q.d)+'</div>';
+ q.opts.forEach(function(o,i){
+  h+='<button class="opt'+(T.ans[T.idx]===i?' sel':'')+'" data-act="opt" data-i="'+i+'"><span class="ol">'+LET[i]+'</span><span>'+o+'</span></button>';
+ });
+ h+='<div class="pal">'+T.qs.map(function(x,i){return '<button class="'+(T.ans[i]!==null?'ans ':'')+(i===T.idx?'cur':'')+'" data-act="tj" data-i="'+i+'">'+(i+1)+'</button>';}).join('')+'</div></section>'
+  +'<div class="foot">You can change answers any time before submitting.</div>';
+ return h;
+}
+function resultHTML(){
+ var T=S.test,sc=score(),pc=Math.round(sc/TOTAL*100),msg;
+ if(pc>=90)msg='Outstanding! You are fully prepared.';
+ else if(pc>=70)msg='Good work! A little more polishing and you are there.';
+ else if(pc>=50)msg='Fair attempt. Revise the weak types below and retry.';
+ else msg='Needs more practice. Go back to the practice screens and try again.';
+ var per={};TYPES.forEach(function(t){per[t]=[0,0];});
+ T.qs.forEach(function(q,i){per[q.t][1]++;if(T.ans[i]===q.ok)per[q.t][0]++;});
+ var h='<section class="sheet"><div class="score"><div class="big1">'+sc+' / '+TOTAL+'</div><div class="pc">'+pc+'%</div><div>'+msg+'</div></div>'
+  +'<table class="tb"><tr><th>Type</th><th>Correct</th></tr>'+TYPES.map(function(t){return '<tr><td>Q'+t.slice(1)+' · '+NAMES[t]+'</td><td>'+per[t][0]+' / '+per[t][1]+'</td></tr>';}).join('')+'</table>'
+  +'<h3 style="color:var(--navy);margin:14px 0 4px">Review</h3>';
+ T.qs.forEach(function(q,i){
+  var a=T.ans[i],good=a===q.ok;
+  h+='<details class="rv"><summary><span class="'+(good?'ok-t':'no-t')+'">'+(good?'✓':'✗')+' '+(i+1)+'.</span><span>Q'+q.t.slice(1)+' · '+NAMES[q.t]+'</span></summary><div class="bd"><div class="tq" style="font-size:1.05rem">'+testQ(q.t,q.d)+'</div>';
+  q.opts.forEach(function(o,j){
+   h+='<div class="opt'+(j===q.ok?' good':(j===a?' bad':''))+'" style="font-size:1.05rem;margin:6px 0"><span class="ol">'+LET[j]+'</span><span>'+o+'</span>'
+    +(j===q.ok?'<span class="ok-t" style="margin-left:auto">correct</span>':(j===a?'<span class="no-t" style="margin-left:auto">your answer</span>':''))+'</div>';
+  });
+  h+='<div class="ans"><div class="tag">Solution</div>'+aHTML(q.t,q.d)+'</div></div></details>';
+ });
+ h+='<button class="big em" data-act="starttest">Retake Test (new questions)</button><button class="big alt" data-act="go" data-v="q1">Back to Practice</button></section>'
+  +'<div class="foot">Developed by Majid Murshadpuri · WhatsApp 9536379468</div>';
+ return h;
+}
+function navHTML(){
+ var v=S.v,i=TYPES.indexOf(v);
+ if(i>=0){
+  return '<button data-act="prev" '+(i===0?'disabled':'')+'>◀ Prev</button><span class="mid">'+(i+1)+' / '+NT+'</span><button data-act="next">'+(i===NT-1?'Test ▶':'Next ▶')+'</button>';
+ }
+ if(v==='gate')return '<button data-act="go" data-v="'+TYPES[NT-1]+'">◀ Prev</button><span class="mid">Test</span><button disabled>Next ▶</button>';
+ if(v==='test'){
+  var T=S.test,last=T.idx===TOTAL-1;
+  return '<button data-act="tprev" '+(T.idx===0?'disabled':'')+'>◀ Prev</button><span class="mid">'+(T.idx+1)+' / '+TOTAL+'</span>'
+   +(last?'<button data-act="submit">Submit ✔</button>':'<button data-act="tnext">Next ▶</button>');
+ }
+ return '<button data-act="go" data-v="gate">◀ Test Menu</button><button data-act="go" data-v="q1">Practice ▶</button>';
+}
+function drawerHTML(){
+ var h='<h2>Contents</h2><div class="sub">'+doneCount()+' / '+TOTAL+' questions done</div>';
+ TYPES.forEach(function(t){
+  h+='<button class="mi'+(S.v===t?' cur':'')+'" data-act="go" data-v="'+t+'"><span>Q'+t.slice(1)+' · '+NAMES[t]+'</span><span class="ck">'+(typeDone(t)?'✓':'')+'</span></button>';
+ });
+ h+='<button class="mi test'+((S.v==='gate'||S.v==='test'||S.v==='result')?' cur':'')+'" data-act="go" data-v="gate"><span>Test Mode</span><span class="ck">'+(allDone()?'🔓':'🔒')+'</span></button>'
+  +'<button class="mi" data-act="print"><span>🖨 Print paper · A4 landscape, 2 copies</span></button>'
+  +'<a class="mi" href="/math/class8/Class8Maths.html"><span>📚 All Class 8 material</span></a>'+'<a class="mi" href="/math/MathsPracticeLibrary.html"><span>🧮 Maths Practice Library</span></a>'+'<a class="mi" href="/"><span>🏡 Home</span></a>'
+  +'<button class="mi rst" data-act="reset">'+(confirmReset?'Tap again to erase everything':'Reset all progress')+'</button>'
+  +'<div class="credit">Developed by Majid Murshadpuri<br>WhatsApp: 9536379468<br>Your progress is saved on this device automatically.</div>';
+ return h;
+}
+function render(top){
+ var v=S.v,h='';
+ if(TYPES.indexOf(v)>=0)h=practiceHTML(v);
+ else if(v==='gate')h=gateHTML();
+ else if(v==='test'&&S.test)h=testHTML();
+ else if(v==='result'&&S.test)h=resultHTML();
+ else{S.v='gate';h=gateHTML();}
+ app.innerHTML=h;
+ nav.innerHTML=navHTML();
+ drawer.innerHTML=drawerHTML();
+ document.getElementById('pill').textContent=doneCount()+'/'+TOTAL+' ✓';
+ document.getElementById('subt').textContent=TYPES.indexOf(S.v)>=0?('Q'+S.v.slice(1)+' · '+NAMES[S.v]):(S.v==='test'?'Test in progress':(S.v==='result'?'Test result':'Test Mode'));
+ document.getElementById('drawer').classList.toggle('on',menuOpen);
+ document.getElementById('ov').classList.toggle('on',menuOpen);
+ if(top)window.scrollTo(0,0);
+}
+function toast(m){var e=document.getElementById('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){e.classList.remove('on');},2400);}
+function setView(v){S.v=v;menuOpen=false;confirmReset=false;save();render(true);}
+
+
+/* ---------- printable paper: 10 questions x 2 marks = 20, A4 landscape, printed twice ---------- */
+function newPaper(){
+ var types=TYPES.slice(),qs=[],used={};
+ types.forEach(function(t){var d=uniqueGen(t,[],'a');(used[t]=used[t]||[]).push(d);qs.push({t:t,d:d});});
+ while(qs.length<10){var t=pick(types),d=uniqueGen(t,used[t]||[],'b');(used[t]=used[t]||[]).push(d);qs.push({t:t,d:d});}
+ return qs;
+}
+function paperHTML(qs){
+ var h='<div class="pp-school">Delight Public School</div>'
+  +'<div class="pp-line">Class 8 &ndash; FA III &ndash; Subject: Math</div>'
+  +'<div class="pp-meta"><span>Max Marks: 20</span><span>Duration: 1 Hour</span></div><hr class="pp-bar">'
+  +'<div class="pp-note">Note: All the questions are compulsory.</div>';
+ qs.forEach(function(q,i){
+  h+='<div class="pp-q"><span class="pp-no">Q.'+(i+1)+'</span><div class="pp-body"><div class="pp-main"><div><div class="pp-ins">'+INSTR[q.t]+'</div><div class="pp-ex">'+qHTML(q.t,q.d)+'</div></div><span class="pp-m">[2]</span></div></div></div>';
+ });
+ return h;
+}
+function printPaper(){
+ menuOpen=false;render(false);
+ PaperPrint.open(function(){return paperHTML(newPaper());});
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+ var el=e.target.closest?e.target.closest('[data-act]'):null;
+ if(!el)return;
+ var act=el.getAttribute('data-act'),k=el.getAttribute('data-k'),i=parseInt(el.getAttribute('data-i'),10),v=el.getAttribute('data-v');
+ var i0=TYPES.indexOf(S.v);
+ switch(act){
+  case 'menu':menuOpen=!menuOpen;render(false);break;
+  case 'closemenu':menuOpen=false;confirmReset=false;render(false);break;
+  case 'go':setView(v);break;
+  case 'prev':if(i0>0)setView(TYPES[i0-1]);break;
+  case 'next':setView(i0>=NT-1?'gate':TYPES[i0+1]);break;
+  case 'show':S.items[k].show=!S.items[k].show;save();render(false);break;
+  case 'regen':
+   var kp=k.split('_'),t=kp[0],pp=kp[1],sib=S.items[t+'_'+(pp==='a'?'b':'a')].d;
+   S.items[k].d=uniqueGen(t,[S.items[k].d,sib]);S.items[k].show=false;save();render(false);break;
+  case 'done':S.items[k].done=!S.items[k].done;save();render(false);
+   if(S.items[k].done&&allDone())toast('🎉 All done! Test Mode is unlocked (see menu).');break;
+  case 'starttest':
+   if(!allDone()){toast('Mark all '+TOTAL+' questions Done first ('+doneCount()+'/'+TOTAL+').');break;}
+   newTest();setView('test');break;
+  case 'resume':setView('test');break;
+  case 'viewresult':setView('result');break;
+  case 'opt':S.test.ans[S.test.idx]=i;save();render(false);break;
+  case 'tj':S.test.idx=i;save();render(true);break;
+  case 'tprev':if(S.test.idx>0){S.test.idx--;save();render(true);}break;
+  case 'tnext':if(S.test.idx<TOTAL-1){S.test.idx++;save();render(true);}break;
+  case 'submit':
+   var left=S.test.ans.filter(function(a){return a===null;}).length;
+   if(left){toast('Answer all questions first — '+left+' left.');
+    S.test.idx=S.test.ans.indexOf(null);save();render(true);break;}
+   S.test.submitted=true;setView('result');break;
+  case 'print':printPaper();break;
+  case 'reset':
+   if(!confirmReset){confirmReset=true;render(false);setTimeout(function(){if(confirmReset){confirmReset=false;render(false);}},4000);}
+   else{S=fresh();confirmReset=false;menuOpen=false;save();render(true);toast('Progress erased.');}
+   break;
+ }
+});
+
+/* ---------- boot ---------- */
+if(S.v==='test'&&(!S.test||S.test.submitted))S.v=S.test?'result':'gate';
+render(false);
+if(typeof window!=='undefined'&&window.__MP_TEST)window.__mp={gen:gen,build:build,aHTML:aHTML,qHTML:qHTML,testQ:testQ,TYPES:TYPES,net2:net2,netValue:netValue,ans5:ans5,ans7:ans7,ans8:ans8,compound:compound,newTest:newTest,S:function(){return S;}};
+})();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});}
+</script>
+</body>
+</html>
