@@ -1,0 +1,200 @@
+{
+  "version": 5,
+  "savedAt": "2026-12-01T09:24:19.635Z",
+  "types": {
+    "u1": {
+      "title": "1 digit + 1 digit = 1 digit",
+      "url": "https://majidmurshadpuri.github.io/EnglishStudyMaterial/1d+1d=1d.html",
+      "group": "Class 1"
+    },
+    "u2": {
+      "title": "1 digit + 1 digit = 1 or 2 digit",
+      "url": "Ikfkhfufuffuouf",
+      "group": "Class 1"
+    },
+    "u4": {
+      "title": "2 digit + 3 digit",
+      "url": "www.bbsjshdjeuehrry.com",
+      "group": "Class 3"
+    },
+    "u3": {
+      "title": "3 digit × 3 digit",
+      "url": "http://",
+      "group": "Class 5"
+    },
+    "u5": {
+      "title": "Prime Factorisation",
+      "url": "https://majidmurshadpuri.github.io/EnglishStudyMaterial/6th5-smoothPrimeFactorisation.html",
+      "group": "Class 6"
+    },
+    "u6": {
+      "title": "LCM",
+      "url": "https://majidmurshadpuri.github.io/EnglishStudyMaterial/MathQuesTypes/6th5-smoothLCM.html",
+      "group": "Class 6"
+    },
+    "tmx48wj46hzx": {
+      "title": "HCF",
+      "url": "https://majidmurshadpuri.github.io/EnglishStudyMaterial/6th5-smoothHCF.html",
+      "group": "Class 6"
+    },
+    "tmx4abznltrc": {
+      "title": "Division (10-20)",
+      "url": "https://majidmurshadpuri.github.io/EnglishStudyMaterial/MathQuesTypes/5th10-20Division.html",
+      "group": "Class 5"
+    },
+    "tmx4adwvkr5h": {
+      "title": "Division (21-99)",
+      "url": "https://majidmurshadpuri.github.io/EnglishStudyMaterial/MathQuesTypes/5th21-99Division.html",
+      "group": "Class 5"
+    }
+  },
+  "students": {
+    "st11": {
+      "name": "Layba Noori",
+      "cls": "6",
+      "sec": "B",
+      "roll": "1"
+    },
+    "st12": {
+      "name": "Afsheen",
+      "cls": "6",
+      "sec": "B",
+      "roll": "2"
+    },
+    "st13": {
+      "name": "Namra",
+      "cls": "6",
+      "sec": "B",
+      "roll": "3"
+    },
+    "st14": {
+      "name": "Humaira II",
+      "cls": "6",
+      "sec": "B",
+      "roll": "4"
+    },
+    "st15": {
+      "name": "Aaliya",
+      "cls": "6",
+      "sec": "B",
+      "roll": "6"
+    },
+    "st16": {
+      "name": "Alsiya",
+      "cls": "6",
+      "sec": "B",
+      "roll": "26"
+    },
+    "st17": {
+      "name": "Daniya",
+      "cls": "6",
+      "sec": "B",
+      "roll": "7"
+    },
+    "st18": {
+      "name": "Shifa",
+      "cls": "6",
+      "sec": "B",
+      "roll": "8"
+    },
+    "stmx4af2khn3d": {
+      "name": "Razi",
+      "cls": "6",
+      "sec": "A",
+      "roll": "56"
+    }
+  },
+  "assign": {
+    "st11": {
+      "u6": {
+        "seed": 220100,
+        "assignedAt": 1795800000001,
+        "done": false
+      },
+      "tmx48wj46hzx": {
+        "seed": 195788,
+        "assignedAt": 1796105136641
+      }
+    },
+    "st12": {
+      "u6": {
+        "seed": 918102,
+        "assignedAt": 1795800000001,
+        "done": true,
+        "doneAt": 1796102299128
+      },
+      "u5": {
+        "seed": 715273,
+        "assignedAt": 1795966854759,
+        "done": true,
+        "doneAt": 1796102300241
+      },
+      "tmx48wj46hzx": {
+        "seed": 958748,
+        "assignedAt": 1796102270554
+      }
+    },
+    "st13": {
+      "u6": {
+        "seed": 115011,
+        "assignedAt": 1795800000001
+      },
+      "u5": {
+        "seed": 456110,
+        "assignedAt": 1795968988286
+      }
+    },
+    "st14": {
+      "u5": {
+        "seed": 770839,
+        "assignedAt": 1795800000000
+      }
+    },
+    "st15": {
+      "u5": {
+        "seed": 512999,
+        "assignedAt": 1795800000000,
+        "done": true,
+        "doneAt": 1796015510218
+      },
+      "u6": {
+        "seed": 123847,
+        "assignedAt": 1796015513957,
+        "done": true,
+        "doneAt": 1796103022836
+      },
+      "tmx48wj46hzx": {
+        "seed": 940072,
+        "assignedAt": 1796103017193
+      }
+    },
+    "st16": {
+      "u5": {
+        "seed": 509238,
+        "assignedAt": 1795800000000
+      }
+    },
+    "st17": {
+      "u5": {
+        "seed": 477388,
+        "assignedAt": 1795800000000
+      },
+      "tmx48wj46hzx": {
+        "seed": 633877,
+        "assignedAt": 1796102358239
+      }
+    },
+    "st18": {
+      "u5": {
+        "seed": 310545,
+        "assignedAt": 1795968825026
+      }
+    },
+    "stmx4af2khn3d": {
+      "tmx4adwvkr5h": {
+        "seed": 758218,
+        "assignedAt": 1796104834623
+      }
+    }
+  }
+}
