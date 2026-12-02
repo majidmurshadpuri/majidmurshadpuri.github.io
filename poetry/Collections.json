@@ -1,0 +1,10 @@
+{
+  "collections": [
+    {
+      "id": "sample",
+      "type": "Zameen",
+      "title": { "u": "زمین: دل", "h": "ज़मीन: दिल", "r": "Zameen: Dil" },
+      "note": "Many poets, one zameen."
+    }
+  ]
+}
