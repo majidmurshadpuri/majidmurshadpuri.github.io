@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF link sequencer · find accessible</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, monospace;
+        }
+        body {
+            background: #f5f7fc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 1rem;
+        }
+        .card {
+            background: white;
+            max-width: 760px;
+            width: 100%;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.15);
+            padding: 2rem 2rem 2rem 2rem;
+            transition: 0.2s;
+        }
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-top: 0.2rem;
+            margin-bottom: 0.6rem;
+            color: #0b1e42;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        h1 span {
+            font-size: 1.4rem;
+            opacity: 0.7;
+        }
+        .base-url {
+            background: #eef2f9;
+            padding: 0.85rem 1rem;
+            border-radius: 18px;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 0.8rem;
+            word-break: break-all;
+            line-height: 1.4;
+            color: #1a2b4c;
+            margin: 1.2rem 0 1.2rem 0;
+            border-left: 4px solid #2d7aff;
+        }
+        .base-url strong {
+            color: #003ea8;
+            font-weight: 600;
+        }
+        .control-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 1.8rem 0 1rem;
+        }
+        button {
+            background: #0b1e42;
+            border: none;
+            color: white;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 6px 12px rgba(0, 40, 100, 0.15);
+            transition: 0.1s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            letter-spacing: 0.01em;
+            border: 1px solid #192f57;
+        }
+        button:hover:not(:disabled) {
+            background: #142f5a;
+            box-shadow: 0 10px 18px rgba(0, 30, 80, 0.2);
+            transform: scale(1.01);
+        }
+        button:active:not(:disabled) {
+            background: #091a33;
+            transform: scale(0.98);
+            box-shadow: 0 3px 7px rgba(0, 0, 0, 0.15);
+        }
+        button:disabled {
+            background: #b3c2d8;
+            border-color: #a0b2cc;
+            box-shadow: none;
+            cursor: not-allowed;
+            opacity: 0.7;
+            transform: none;
+        }
+        #stopBtn {
+            background: #b22234;
+            border-color: #8b1a2b;
+        }
+        #stopBtn:hover:not(:disabled) {
+            background: #9e1e2f;
+        }
+        #stopBtn:disabled {
+            background: #d9b1b8;
+            border-color: #c99ba3;
+        }
+        .badge {
+            background: #ecf3ff;
+            padding: 0.45rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #0b1e42;
+            border: 1px solid #c8d9f0;
+        }
+        .status-area {
+            background: #ffffff;
+            border-radius: 24px;
+            margin-top: 2rem;
+            border: 1px solid #dde5f0;
+            overflow: hidden;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
+        }
+        .status-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: #f9fcff;
+            border-bottom: 1px solid #dde5f0;
+            font-weight: 500;
+            color: #0c2d57;
+        }
+        #statusMessage {
+            font-family: 'SF Mono', monospace;
+            font-size: 0.9rem;
+            background: #f0f5fe;
+            padding: 0.3rem 0.9rem;
+            border-radius: 30px;
+        }
+        .log {
+            padding: 1.2rem 1.5rem;
+            max-height: 320px;
+            overflow-y: auto;
+            background: #ffffff;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 0.8rem;
+            line-height: 1.7;
+            color: #183256;
+        }
+        .log-entry {
+            display: flex;
+            gap: 0.8rem;
+            border-bottom: 1px solid #eef2f8;
+            padding: 0.35rem 0;
+            align-items: baseline;
+        }
+        .log-entry .idx {
+            font-weight: 600;
+            min-width: 3.2rem;
+            color: #2d7aff;
+        }
+        .log-entry .code {
+            font-weight: 600;
+            min-width: 4rem;
+        }
+        .log-entry .url {
+            word-break: break-all;
+            color: #3b4f6e;
+            flex: 1;
+            font-size: 0.75rem;
+        }
+        .ok {
+            color: #0e6b2e;
+            background: #e2f5e9;
+            padding: 0.1rem 0.6rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            display: inline-block;
+            text-align: center;
+        }
+        .fail {
+            color: #a13030;
+            background: #ffe6e6;
+            padding: 0.1rem 0.6rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+        .pending {
+            color: #8a6e1f;
+            background: #fff1cc;
+            padding: 0.1rem 0.6rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+        .highlight {
+            background: #d4e6ff;
+            border-radius: 12px;
+            padding: 0.6rem 1rem;
+            margin-top: 0.8rem;
+            font-weight: 500;
+            border-left: 5px solid #2d7aff;
+            color: #00296b;
+            word-break: break-all;
+        }
+        .highlight a {
+            color: #003ea8;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .highlight a:hover {
+            text-decoration: underline;
+        }
+        .counter {
+            font-feature-settings: "tnum";
+        }
+        .small-note {
+            font-size: 0.8rem;
+            color: #5c7090;
+            margin-top: 0.2rem;
+            padding-left: 0.2rem;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>
+        📄 PDF link sequencer
+        <span>00 → 99</span>
+    </h1>
+
+    <div class="base-url">
+        <strong>base pattern</strong><br>
+        https://cdnbbsr.s3waas.gov.in/s32d2ca7eedf739ef4c3800713ec482e1a/uploads/2026/12/2026121101<span style="background:#cfe1ff; padding:0.1rem 0.4rem; border-radius:8px;">.pdf</span><br>
+        <span style="font-size:0.75rem; opacity:0.8;">🔹 replace last two digits (00..99) before .pdf</span>
+    </div>
+
+    <div class="control-row">
+        <button id="startBtn" autofocus>▶ Start sequential check</button>
+        <button id="stopBtn" disabled>⏹ Stop</button>
+        <span class="badge counter" id="progressBadge">progress: 0 / 100</span>
+    </div>
+
+    <div class="status-area">
+        <div class="status-header">
+            <span>🔎 scan log</span>
+            <span id="statusMessage">idle</span>
+        </div>
+        <div class="log" id="logContainer">
+            <div class="log-entry" style="opacity:0.6; justify-content:center;">— click "Start" to check suffixes 00 to 99 —</div>
+        </div>
+    </div>
+
+    <div id="resultHighlight" class="highlight" style="display: none;"></div>
+</div>
+
+<script>
+    (function() {
+        // ======================== CONFIG ========================
+        const BASE_URL_TEMPLATE = "https://cdnbbsr.s3waas.gov.in/s32d2ca7eedf739ef4c3800713ec482e1a/uploads/2026/12/2026121101{SUFFIX}.pdf";
+        const TOTAL_STEPS = 100;          // 00 .. 99
+
+        // ======================== STATE ========================
+        let currentIndex = 0;              // next suffix index to test (0 => "00")
+        let isRunning = false;
+        let stopRequested = false;
+        let activeController = null;       // AbortController for the current fetch
+        let foundAccessible = false;       // if we already found a good one, stop everything
+
+        // DOM elements
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const logContainer = document.getElementById('logContainer');
+        const progressBadge = document.getElementById('progressBadge');
+        const statusMessage = document.getElementById('statusMessage');
+        const resultHighlight = document.getElementById('resultHighlight');
+
+        // ======================== HELPERS ========================
+        function formatSuffix(index) {
+            // index 0..99  ->  '00','01' ... '99'
+            return index.toString().padStart(2, '0');
+        }
+
+        function buildUrl(suffix) {
+            return BASE_URL_TEMPLATE.replace('{SUFFIX}', suffix);
+        }
+
+        // Clear log and reset UI (except highlight)
+        function resetLogAndState() {
+            logContainer.innerHTML = '';
+            resultHighlight.style.display = 'none';
+            resultHighlight.innerHTML = '';
+        }
+
+        // Add a log line (safe, no innerHTML injection from url)
+        function addLogEntry(index, suffix, status, detail = '') {
+            const url = buildUrl(suffix);
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+
+            const idxSpan = document.createElement('span');
+            idxSpan.className = 'idx';
+            idxSpan.textContent = `${index+1}.`;
+
+            const codeSpan = document.createElement('span');
+            codeSpan.className = 'code';
+
+            let statusClass = 'pending';
+            let statusText = '⏳';
+            if (status === 'ok') {
+                statusClass = 'ok';
+                statusText = '✅ OK';
+            } else if (status === 'fail') {
+                statusClass = 'fail';
+                statusText = '❌ fail';
+            } else if (status === 'abort') {
+                statusClass = 'fail';
+                statusText = '⏹ abort';
+            } else {
+                statusText = '⏳';
+            }
+
+            const badgeSpan = document.createElement('span');
+            badgeSpan.className = statusClass;
+            badgeSpan.textContent = statusText;
+
+            const urlSpan = document.createElement('span');
+            urlSpan.className = 'url';
+            urlSpan.textContent = url;
+
+            codeSpan.appendChild(badgeSpan);
+            entry.appendChild(idxSpan);
+            entry.appendChild(codeSpan);
+            entry.appendChild(urlSpan);
+
+            if (detail) {
+                const detailSpan = document.createElement('span');
+                detailSpan.style.fontSize = '0.7rem';
+                detailSpan.style.color = '#6f7f9a';
+                detailSpan.textContent = detail;
+                entry.appendChild(detailSpan);
+            }
+
+            logContainer.appendChild(entry);
+            // auto scroll to bottom
+            logContainer.scrollTop = logContainer.scrollHeight;
+
+            // update progress badge
+            progressBadge.textContent = `progress: ${index+1} / ${TOTAL_STEPS}`;
+        }
+
+        // Update status message
+        function setStatus(text, isActive = false) {
+            statusMessage.textContent = text;
+            if (isActive) {
+                statusMessage.style.background = '#d9ecff';
+            } else {
+                statusMessage.style.background = '#f0f5fe';
+            }
+        }
+
+        // Show final accessible link
+        function showAccessibleLink(suffix, index) {
+            const url = buildUrl(suffix);
+            resultHighlight.style.display = 'block';
+            resultHighlight.innerHTML = `
+                ✅ <strong>Accessible PDF found at suffix ${suffix}</strong> (position ${index+1})<br>
+                <a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>
+            `;
+            // also auto-scroll highlight into view
+            resultHighlight.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Reset the whole run state (keep log? we clear log)
+        function resetForNewRun() {
+            // abort any ongoing fetch
+            if (activeController) {
+                try { activeController.abort(); } catch (e) {}
+                activeController = null;
+            }
+            isRunning = false;
+            stopRequested = false;
+            foundAccessible = false;
+            currentIndex = 0;
+            startBtn.disabled = false;
+            stopBtn.disabled = true;
+            progressBadge.textContent = `progress: 0 / ${TOTAL_STEPS}`;
+            setStatus('idle');
+            resetLogAndState();
+        }
+
+        // Check single URL with fetch HEAD (fallback to GET if HEAD fails due to CORS/405)
+        // Returns { ok: boolean, status: number, reason: string }
+        async function checkUrl(url, signal) {
+            // Try HEAD first (lightweight)
+            try {
+                const headResponse = await fetch(url, {
+                    method: 'HEAD',
+                    signal: signal,
+                    mode: 'cors',        // we want CORS to know if accessible, but file likely allows GET/HEAD
+                    cache: 'no-store',
+                });
+                // Some servers return 403/405 for HEAD but GET works, so if HEAD fails we might retry with GET.
+                // But to keep it simple and avoid extra requests, if HEAD is ok (2xx) we are done.
+                if (headResponse.ok) {
+                    return { ok: true, status: headResponse.status, reason: 'HEAD ok' };
+                }
+                // If HEAD returns 405, 403, 501 etc., we attempt GET (some S3 may not allow HEAD but allow GET)
+                // but we don't want to download whole pdf; we can use Range or just GET with abort after headers.
+                // In browser, GET fetch will download full response? We can avoid by using a small range or just rely on HEAD.
+                // However many S3 buckets allow HEAD. To be robust: we try GET with Range header to fetch only first byte.
+                // That avoids full download.
+                if (headResponse.status === 405 || headResponse.status === 403 || headResponse.status === 501) {
+                    // fallback to GET with Range
+                    return await checkWithGetRange(url, signal);
+                }
+                // any other non-ok status -> fail
+                return { ok: false, status: headResponse.status, reason: `HEAD ${headResponse.status}` };
+            } catch (err) {
+                // If HEAD fails due to network/CORS, we try GET range (but might also fail)
+                if (err.name === 'AbortError') throw err; // rethrow abort
+                // try GET fallback
+                try {
+                    return await checkWithGetRange(url, signal);
+                } catch (getErr) {
+                    if (getErr.name === 'AbortError') throw getErr;
+                    return { ok: false, status: 0, reason: 'network/CORS error' };
+                }
+            }
+        }
+
+        // Helper: use GET with Range header to avoid downloading full file
+        async function checkWithGetRange(url, signal) {
+            try {
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: { 'Range': 'bytes=0-0' }, // request only first byte
+                    signal: signal,
+                    mode: 'cors',
+                    cache: 'no-store',
+                });
+                // If server ignores Range and returns full file, we still get status 200 OK,
+                // but we abort the body consumption to avoid downloading the whole pdf.
+                // We only care about status.
+                if (response.ok) {
+                    // Cancel the body to avoid downloading entire pdf
+                    if (response.body) {
+                        try { response.body.cancel(); } catch (e) {}
+                    }
+                    return { ok: true, status: response.status, reason: 'GET range ok' };
+                } else {
+                    return { ok: false, status: response.status, reason: `GET ${response.status}` };
+                }
+            } catch (err) {
+                if (err.name === 'AbortError') throw err;
+                return { ok: false, status: 0, reason: 'GET range failed' };
+            }
+        }
+
+        // Core: sequential check from currentIndex up to 99
+        async function runSequentialCheck() {
+            if (!isRunning) return;
+            if (foundAccessible) {
+                // a result already found, stop
+                finishRun('found');
+                return;
+            }
+            if (currentIndex >= TOTAL_STEPS) {
+                // all done, no accessible found
+                finishRun('exhausted');
+                return;
+            }
+
+            const suffix = formatSuffix(currentIndex);
+            const url = buildUrl(suffix);
+            const thisIndex = currentIndex;
+
+            // update status
+            setStatus(`checking suffix ${suffix} ...`, true);
+            // add pending entry (maybe later update? we'll add result entry directly, but can show pending then replace)
+            // we will just log final state after fetch
+
+            // create abort controller for this request (so stop button can cancel)
+            activeController = new AbortController();
+            const signal = activeController.signal;
+
+            let result;
+            try {
+                result = await checkUrl(url, signal);
+            } catch (err) {
+                if (err.name === 'AbortError') {
+                    // stop was requested during fetch
+                    addLogEntry(thisIndex, suffix, 'abort', 'request cancelled');
+                    setStatus(`stopped at ${suffix}`, false);
+                    // clean up
+                    activeController = null;
+                    // if stop requested, exit gracefully
+                    if (stopRequested) {
+                        isRunning = false;
+                        startBtn.disabled = false;
+                        stopBtn.disabled = true;
+                        setStatus('stopped by user');
+                    }
+                    return;
+                } else {
+                    // unexpected error
+                    result = { ok: false, status: 0, reason: err.message || 'fetch error' };
+                }
+            } finally {
+                // if activeController is still this one, clear it
+                if (activeController && activeController.signal === signal) {
+                    activeController = null;
+                }
+            }
+
+            // if we were stopped while checking, discard result
+            if (stopRequested) {
+                addLogEntry(thisIndex, suffix, 'abort', 'stopped');
+                isRunning = false;
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+                setStatus('stopped by user');
+                return;
+            }
+
+            // process result
+            if (result.ok) {
+                // Found accessible!
+                addLogEntry(thisIndex, suffix, 'ok', result.reason);
+                foundAccessible = true;
+                showAccessibleLink(suffix, thisIndex);
+                setStatus(`✅ accessible at suffix ${suffix}`, true);
+                // stop the run (success)
+                finishRun('found');
+                return;
+            } else {
+                // failed – log and continue
+                addLogEntry(thisIndex, suffix, 'fail', result.reason);
+                // move to next
+                currentIndex++;
+                // continue if not stopped and not found
+                if (!stopRequested && !foundAccessible && currentIndex < TOTAL_STEPS) {
+                    // small delay to avoid hammering (optional, keep 0 but fine)
+                    setTimeout(() => runSequentialCheck(), 40);
+                } else {
+                    if (currentIndex >= TOTAL_STEPS && !foundAccessible && !stopRequested) {
+                        // exhausted all
+                        finishRun('exhausted');
+                    } else if (stopRequested) {
+                        // stop handled earlier but just in case
+                        isRunning = false;
+                        startBtn.disabled = false;
+                        stopBtn.disabled = true;
+                        setStatus('stopped');
+                    }
+                }
+            }
+        }
+
+        // finish run – set UI to done
+        function finishRun(reason) {
+            if (!isRunning && reason !== 'found' && reason !== 'exhausted') return;
+            isRunning = false;
+            stopRequested = false;
+            startBtn.disabled = false;
+            stopBtn.disabled = true;
+
+            if (reason === 'found') {
+                // status already set in showAccessibleLink
+                progressBadge.textContent = `progress: ${currentIndex+1} / ${TOTAL_STEPS} (stopped)`;
+            } else if (reason === 'exhausted') {
+                setStatus('⛔ none of the 100 links were accessible', false);
+                progressBadge.textContent = `progress: 100 / ${TOTAL_STEPS}`;
+                // add a final entry
+                const entry = document.createElement('div');
+                entry.className = 'log-entry';
+                entry.style.fontWeight = '500';
+                entry.style.color = '#a13030';
+                entry.innerHTML = '<span style="min-width:3.2rem;">🔚</span> all suffixes checked, no accessible PDF found';
+                logContainer.appendChild(entry);
+                logContainer.scrollTop = logContainer.scrollHeight;
+            } else if (reason === 'stopped') {
+                // handled elsewhere
+            }
+        }
+
+        // Stop handler
+        function stopRun() {
+            if (!isRunning) return;
+            stopRequested = true;
+            // abort active fetch if any
+            if (activeController) {
+                try { activeController.abort(); } catch (e) {}
+                activeController = null;
+            }
+            isRunning = false;
+            startBtn.disabled = false;
+            stopBtn.disabled = true;
+            setStatus('stopped by user');
+        }
+
+        // Start handler (fresh start)
+        function startRun() {
+            if (isRunning) return;
+
+            // reset all state
+            resetForNewRun();
+            // reset progress and highlight
+            currentIndex = 0;
+            foundAccessible = false;
+            stopRequested = false;
+            isRunning = true;
+            startBtn.disabled = true;
+            stopBtn.disabled = false;
+            setStatus('starting...', true);
+            progressBadge.textContent = `progress: 0 / ${TOTAL_STEPS}`;
+
+            // launch first check
+            runSequentialCheck();
+        }
+
+        // ======================== EVENT LISTENERS ========================
+        startBtn.addEventListener('click', startRun);
+        stopBtn.addEventListener('click', stopRun);
+
+        // optional: on page unload abort (cleanup)
+        window.addEventListener('beforeunload', () => {
+            if (activeController) {
+                try { activeController.abort(); } catch (e) {}
+            }
+        });
+
+        // initial UI state: no highlight
+        resultHighlight.style.display = 'none';
+    })();
+</script>
+</body>
+</html>
