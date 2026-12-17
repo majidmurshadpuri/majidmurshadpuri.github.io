@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Little Math · Subtraction Quiz</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #f0f4f8;
+            color: #1e293b;
+            padding: 0;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .math-card {
+            background: white;
+            border-radius: 0;
+            box-shadow: none;
+            border: none;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 0 0 1.5rem 0;
+        }
+
+        .header-row {
+            background: white;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            margin-bottom: 1rem;
+        }
+
+        .header-row h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .font-scale-control {
+            display: flex;
+            align-items: center;
+            background: #f1f5f9;
+            border-radius: 20px;
+            padding: 2px 6px;
+            gap: 2px;
+        }
+
+        .font-scale-btn {
+            background: transparent;
+            border: none;
+            color: #475569;
+            font-size: 0.8rem;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            line-height: 1;
+            transition: 0.15s;
+        }
+
+        .font-scale-btn:active {
+            background: #cbd5e1;
+        }
+
+        .font-scale-label {
+            color: #64748b;
+            font-size: 0.75rem;
+            font-weight: 600;
+            min-width: 36px;
+            text-align: center;
+            user-select: none;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: white;
+            border: 1.5px solid #cbd5e1;
+            padding: 0.6rem 1.1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #7c3aed;
+            cursor: pointer;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            white-space: nowrap;
+        }
+
+        .btn:active {
+            background: #f5f3ff;
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: #7c3aed;
+            border-color: #7c3aed;
+            color: white;
+            box-shadow: 0 3px 8px rgba(124, 58, 237, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: #6d28d9;
+            border-color: #6d28d9;
+        }
+
+        .btn-primary:active {
+            background: #5b21b6;
+            transform: translateY(1px);
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Score Summary Banner */
+        .score-banner {
+            margin: 0 1.25rem 1rem 1.25rem;
+            padding: 1rem 1.25rem;
+            border-radius: 14px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            border: 1.5px solid #e2e8f0;
+            background: #f8fafc;
+        }
+
+        .score-banner.visible {
+            display: flex;
+        }
+
+        .score-banner.excellent {
+            background: #f0fdf4;
+            border-color: #86efac;
+            color: #166534;
+        }
+
+        .score-banner.good {
+            background: #f5f3ff;
+            border-color: #c4b5fd;
+            color: #5b21b6;
+        }
+
+        .score-banner.practice {
+            background: #fffbeb;
+            border-color: #fcd34d;
+            color: #92400e;
+        }
+
+        .score-main {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .score-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .score-message {
+            font-size: 0.95rem;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .score-pill {
+            font-size: 1.1rem;
+            font-weight: 800;
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid currentColor;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Warning Toast (Inline) */
+        .inline-notice {
+            margin: 0 1.25rem 0.75rem 1.25rem;
+            padding: 0.65rem 1rem;
+            border-radius: 10px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: none;
+            text-align: center;
+        }
+
+        .inline-notice.visible {
+            display: block;
+        }
+
+        .problem-list-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 0 1.25rem;
+        }
+
+        .problem-row {
+            display: flex;
+            flex-direction: column;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 1rem 1.25rem;
+            transition: 0.15s;
+            gap: 0.9rem;
+        }
+
+        .problem-row.unanswered-highlight {
+            border-color: #f87171;
+            box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.15);
+        }
+
+        .problem-row.graded-correct {
+            border-color: #86efac;
+            background: #f8fafc;
+        }
+
+        .problem-row.graded-wrong {
+            border-color: #fca5a5;
+            background: #f8fafc;
+        }
+
+        .problem-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .problem-left-side {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .serial-number {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #94a3b8;
+            min-width: 1.5rem;
+            text-align: left;
+            flex-shrink: 0;
+        }
+
+        .equation-inline {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            font-size: 1.85rem;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #0f172a;
+        }
+
+        .sub-expression {
+            display: inline-flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            font-size: inherit;
+            line-height: inherit;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .target-number {
+            font-weight: 800;
+            font-size: inherit;
+            color: #0f172a;
+            letter-spacing: 0.4px;
+        }
+
+        .operator-sign {
+            font-weight: 700;
+            font-size: inherit;
+            color: #475569;
+        }
+
+        .equals-sign {
+            font-weight: 600;
+            font-size: inherit;
+            color: #64748b;
+        }
+
+        .answer-hidden {
+            color: #94a3b8;
+            font-weight: 600;
+            font-size: 1.85rem;
+            line-height: 1.35;
+        }
+
+        .answer-value-graded {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: #16a34a;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.4px;
+        }
+
+        .answer-borrow-badge {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #9333ea;
+            background: #f3e8ff;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            width: fit-content;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        /* MCQ Options Grid */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.7rem;
+            padding-left: 2.5rem;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            width: 100%;
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.15s;
+            color: #0f172a;
+            font-size: 1.25rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: #a78bfa;
+            background: #faf5ff;
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.99);
+        }
+
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.85rem;
+            height: 1.85rem;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 0.9rem;
+            font-weight: 800;
+            flex-shrink: 0;
+            transition: 0.15s;
+        }
+
+        .option-text {
+            flex: 1;
+            letter-spacing: 0.3px;
+        }
+
+        .option-status {
+            font-size: 0.95rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        /* Selected State (Before Submit) */
+        .option-btn.selected {
+            border-color: #7c3aed;
+            background: #f5f3ff;
+            color: #5b21b6;
+            box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.15);
+        }
+
+        .option-btn.selected .option-letter {
+            background: #7c3aed;
+            color: #ffffff;
+        }
+
+        /* Locked State (After Submit) */
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        /* Graded States */
+        .option-btn.correct {
+            border-color: #16a34a;
+            background: #dcfce7;
+            color: #14532d;
+            box-shadow: none;
+        }
+
+        .option-btn.correct .option-letter {
+            background: #16a34a;
+            color: #ffffff;
+        }
+
+        .option-btn.wrong {
+            border-color: #dc2626;
+            background: #fee2e2;
+            color: #7f1d1d;
+            box-shadow: none;
+        }
+
+        .option-btn.wrong .option-letter {
+            background: #dc2626;
+            color: #ffffff;
+        }
+
+        .option-btn.dimmed {
+            opacity: 0.55;
+        }
+
+        /* Footer Submit Area */
+        .quiz-footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 1.25rem 1.25rem 0 1.25rem;
+        }
+
+        .progress-text {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .btn-submit {
+            width: 100%;
+            max-width: 340px;
+            padding: 0.9rem 1.5rem;
+            font-size: 1.05rem;
+            border-radius: 24px;
+        }
+
+        @media (max-width: 540px) {
+            .header-row { padding: 0.75rem 0.85rem; }
+            .header-row h1 { font-size: 1.15rem; }
+            .btn { font-size: 0.8rem; padding: 0.5rem 0.9rem; }
+            .score-banner { margin: 0 0.85rem 0.85rem 0.85rem; padding: 0.85rem 1rem; }
+            .score-title { font-size: 1.1rem; }
+            .inline-notice { margin: 0 0.85rem 0.75rem 0.85rem; }
+            .problem-list-wrapper { padding: 0 0.85rem; gap: 0.85rem; }
+            .problem-row { padding: 0.85rem 0.9rem; gap: 0.75rem; }
+            .problem-left-side { gap: 0.65rem; }
+            .serial-number { font-size: 1.2rem; }
+            .equation-inline { font-size: 1.45rem; gap: 0.45rem; }
+            .sub-expression { gap: 0.4rem; }
+            .answer-hidden, .answer-value-graded { font-size: 1.45rem; }
+            .answer-borrow-badge { font-size: 0.78rem; }
+            .options-grid {
+                padding-left: 0;
+                gap: 0.55rem;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .option-btn {
+                padding: 0.65rem 0.75rem;
+                font-size: 1.1rem;
+                gap: 0.5rem;
+            }
+            .option-letter {
+                width: 1.6rem;
+                height: 1.6rem;
+                font-size: 0.8rem;
+            }
+            .quiz-footer { padding: 1.1rem 0.85rem 0 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="math-card" id="mathCard">
+    <div class="header-row">
+        <h1>➖ Multi-Digit Subtraction Quiz</h1>
+        <div class="header-controls">
+            <div class="font-scale-control" title="Adjust Font Size">
+                <button class="font-scale-btn" id="fontDecBtn">A-</button>
+                <span class="font-scale-label" id="fontScaleLabel">100%</span>
+                <button class="font-scale-btn" id="fontIncBtn">A+</button>
+            </div>
+            <div class="action-buttons">
+                <button class="btn" id="regenerateBtn">🔄 Regenerate</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="score-banner" id="scoreBanner">
+        <div class="score-main">
+            <div class="score-title" id="scoreTitle">You scored 0 / 5</div>
+            <div class="score-message" id="scoreMessage"></div>
+        </div>
+        <div class="score-pill" id="scorePill">0%</div>
+    </div>
+
+    <div class="inline-notice" id="inlineNotice">Please answer all 5 questions before submitting!</div>
+
+    <div class="problem-list-wrapper" id="problemGrid"></div>
+
+    <div class="quiz-footer">
+        <div class="progress-text" id="progressText">0 of 5 answered</div>
+        <button class="btn btn-primary btn-submit" id="submitBtn">✅ Submit Quiz</button>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const studentId = urlParams.get('studentId') || 'default';
+        const rawSeed = urlParams.get('seed');
+        const hasSeed = rawSeed !== null && rawSeed !== '' && !Number.isNaN(Number(rawSeed));
+        // Deterministic seed handling identical to Class Manager integration
+        let seed = hasSeed ? (Number(rawSeed) >>> 0) : ((Math.random() * 4294967296) >>> 0);
+        let rng = createSeededRandom(seed);
+
+        function createSeededRandom(s) {
+            let a = s >>> 0;
+            return function () {
+                a |= 0;
+                a = (a + 0x6D2B79F5) | 0;
+                let t = Math.imul(a ^ (a >>> 15), 1 | a);
+                t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+
+        const BASE_KEY = `littleMathSubBorrowMCQ_v1_student_${studentId}`;
+        function storageKey() { return hasSeed ? BASE_KEY + '_seed_' + seed : BASE_KEY; }
+
+        const FONT_SCALE_KEY = 'littleMath_globalFontScale';
+        const PROBLEM_COUNT = 5;
+        const OPTION_LABELS = ['A', 'B', 'C', 'D'];
+
+        let problems = [];
+        let selectedAnswers = new Array(PROBLEM_COUNT).fill(null); // stores selected option value (number)
+        let isSubmitted = false;
+        let showValidationError = false;
+        let fontScale = 100;
+
+        const problemGrid = document.getElementById('problemGrid');
+        const regenerateBtn = document.getElementById('regenerateBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const scoreBanner = document.getElementById('scoreBanner');
+        const scoreTitle = document.getElementById('scoreTitle');
+        const scoreMessage = document.getElementById('scoreMessage');
+        const scorePill = document.getElementById('scorePill');
+        const inlineNotice = document.getElementById('inlineNotice');
+        const progressText = document.getElementById('progressText');
+        const fontDecBtn = document.getElementById('fontDecBtn');
+        const fontIncBtn = document.getElementById('fontIncBtn');
+        const fontScaleLabel = document.getElementById('fontScaleLabel');
+
+        // --- Subtraction & Borrow Analysis Helpers ---
+
+        function randomInt(min, max) {
+            return Math.floor(rng() * (max - min + 1)) + min;
+        }
+
+        function shuffleArray(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(rng() * (i + 1));
+                const tmp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = tmp;
+            }
+            return copy;
+        }
+
+        /**
+         * Analyze borrows, cascading borrows across zeros, subtraction from zero,
+         * and subtraction of zero across all columns of (a - b) where a > b.
+         */
+        function analyzeSubtraction(a, b) {
+            let tempA = a;
+            let tempB = b;
+            let borrow = 0;
+            let borrowCount = 0;
+            let chainBorrowCount = 0;
+            let subFromZeroCount = 0;
+            let subOfZeroCount = 0;
+            let borrowAcrossZeroCount = 0;
+
+            const maxLen = Math.max(String(a).length, String(b).length);
+            for (let i = 0; i < maxLen; i++) {
+                const dA = tempA % 10;
+                const dB = tempB % 10;
+                const incomingBorrow = borrow;
+
+                if (dA === 0 && incomingBorrow === 1) {
+                    borrowAcrossZeroCount++;
+                }
+                if (dA === 0 && (dB > 0 || incomingBorrow > 0)) {
+                    subFromZeroCount++;
+                }
+                if (dB === 0 && tempB >= 0 && i < String(b).length) {
+                    subOfZeroCount++;
+                }
+
+                const effA = dA - incomingBorrow;
+                if (effA < dB) {
+                    borrow = 1;
+                    borrowCount++;
+                    if (incomingBorrow === 1) {
+                        chainBorrowCount++;
+                    }
+                } else {
+                    borrow = 0;
+                }
+
+                tempA = Math.floor(tempA / 10);
+                tempB = Math.floor(tempB / 10);
+            }
+
+            return {
+                diff: a - b,
+                borrowCount,
+                chainBorrowCount,
+                subFromZeroCount,
+                subOfZeroCount,
+                borrowAcrossZeroCount
+            };
+        }
+
+        /**
+         * Generate 3 realistic, plausible wrong MCQ options based on common
+         * borrowing mistakes (borrowing 10 instead of 9 across zero, forgetting
+         * to decrement after borrow, off by 10/100/1000, or small digit swaps).
+         */
+        function generateSmartDistractors(a, b, correctDiff) {
+            const candidates = [];
+
+            // Mistake 1: Standard place-value borrow slips (+/- 10, 100, 1000)
+            candidates.push(correctDiff + 10);
+            candidates.push(correctDiff - 10);
+            candidates.push(correctDiff + 100);
+            candidates.push(correctDiff - 100);
+            candidates.push(correctDiff + 1000);
+            candidates.push(correctDiff - 1000);
+
+            // Mistake 2: Borrowing 10 instead of 9 across a zero (adds 10^k in zero columns)
+            const sA = String(a);
+            for (let i = 1; i < sA.length - 1; i++) {
+                if (sA[i] === '0') {
+                    const placeVal = Math.pow(10, sA.length - 1 - i);
+                    candidates.push(correctDiff + placeVal);
+                }
+            }
+
+            // Mistake 3: Forgetting to borrow in one column (subtracting smaller from larger)
+            let noBorrowStr = '';
+            const padA = String(a).padStart(5, '0');
+            const padB = String(b).padStart(5, '0');
+            for (let i = 0; i < 5; i++) {
+                noBorrowStr += String(Math.abs(Number(padA[i]) - Number(padB[i])));
+            }
+            const noBorrowVal = Number(noBorrowStr);
+            if (noBorrowVal > 0 && noBorrowVal !== correctDiff) {
+                candidates.push(noBorrowVal);
+            }
+
+            // Mistake 4: Adjacent digit swap in the difference
+            const diffStr = String(correctDiff);
+            if (diffStr.length >= 3) {
+                const pos = randomInt(1, diffStr.length - 2);
+                const chars = diffStr.split('');
+                if (chars[pos] !== chars[pos + 1]) {
+                    const tmp = chars[pos];
+                    chars[pos] = chars[pos + 1];
+                    chars[pos + 1] = tmp;
+                    candidates.push(Number(chars.join('')));
+                }
+            }
+
+            // Mistake 5: Small off-by errors (+1, -1, +9, -9, +110, -90)
+            candidates.push(correctDiff + 1010);
+            candidates.push(correctDiff + 90);
+            candidates.push(correctDiff - 90);
+            candidates.push(correctDiff + 110);
+            candidates.push(correctDiff + 990);
+
+            // Deduplicate, keep only positive values different from correctDiff
+            const validUnique = [];
+            const used = new Set([correctDiff]);
+            const shuffledCandidates = shuffleArray(candidates);
+
+            for (const val of shuffledCandidates) {
+                if (typeof val === 'number' && Number.isFinite(val) && val > 0 && !used.has(val)) {
+                    used.add(val);
+                    validUnique.push(val);
+                    if (validUnique.length === 3) break;
+                }
+            }
+
+            // Fallback safety loop if somehow fewer than 3 unique distractors exist
+            const fallbackOffsets = [10, 20, 100, 200, 1000, 1, -1];
+            let fIdx = 0;
+            while (validUnique.length < 3 && fIdx < fallbackOffsets.length) {
+                const val = correctDiff + fallbackOffsets[fIdx++];
+                if (val > 0 && !used.has(val)) {
+                    used.add(val);
+                    validUnique.push(val);
+                }
+            }
+
+            return shuffleArray([correctDiff, ...validUnique]);
+        }
+
+        /**
+         * Generates an ultra-tough 5-digit subtraction pair (a - b) with smart MCQ options.
+         */
+        function generateToughPair(existingKeys, forcedLenB = null) {
+            for (let attempt = 0; attempt < 800; attempt++) {
+                const lenA = 5;
+                const lenB = (forcedLenB === 4 || forcedLenB === 5)
+                    ? forcedLenB
+                    : (rng() < 0.5 ? 4 : 5);
+
+                const maxLen = lenA;
+                const digitsA = new Array(maxLen).fill(0);
+                const digitsB = new Array(maxLen).fill(0);
+
+                const startA = 0;
+                const startB = maxLen - lenB;
+
+                if (lenA === lenB) {
+                    digitsA[startA] = randomInt(3, 9);
+                    digitsB[startB] = randomInt(1, digitsA[startA] - 1);
+                } else {
+                    digitsA[startA] = randomInt(2, 9);
+                    digitsB[startB] = randomInt(5, 9);
+                }
+
+                for (let i = startA + 1; i < maxLen; i++) {
+                    digitsA[i] = rng() < 0.65 ? randomInt(0, 3) : randomInt(0, 5);
+                }
+                for (let i = startB + 1; i < maxLen; i++) {
+                    digitsB[i] = rng() < 0.65 ? randomInt(6, 9) : randomInt(0, 9);
+                }
+
+                const pattern = randomInt(0, 4);
+                if (pattern === 0 && lenA === 5) {
+                    digitsA[1] = 0;
+                    digitsA[2] = 0;
+                    digitsA[3] = 0;
+                    digitsA[4] = randomInt(0, 4);
+                    digitsB[maxLen - 1] = randomInt(5, 9);
+                    if (rng() < 0.5) digitsB[maxLen - 2] = 0;
+                } else if (pattern === 1) {
+                    const zStart = startA + 1;
+                    if (zStart + 1 < maxLen) {
+                        digitsA[zStart] = 0;
+                        digitsA[zStart + 1] = 0;
+                    }
+                    digitsA[maxLen - 1] = randomInt(0, 3);
+                    digitsB[maxLen - 1] = randomInt(6, 9);
+                } else if (pattern === 2) {
+                    digitsA[maxLen - 1] = 0;
+                    digitsA[maxLen - 2] = randomInt(0, 2);
+                    digitsB[maxLen - 1] = randomInt(4, 9);
+                    const bZeroPos = randomInt(startB + 1, maxLen - 2);
+                    digitsB[bZeroPos] = 0;
+                } else if (pattern === 3 && lenA === 5) {
+                    digitsA[1] = 0;
+                    digitsA[2] = randomInt(1, 3);
+                    digitsA[3] = 0;
+                    digitsA[4] = randomInt(0, 2);
+                    digitsB[maxLen - 1] = randomInt(5, 9);
+                    digitsB[maxLen - 2] = randomInt(4, 9);
+                } else {
+                    const pA = randomInt(startA + 1, maxLen - 1);
+                    digitsA[pA] = 0;
+                    if (pA < maxLen - 1 && rng() < 0.6) digitsA[pA + 1] = 0;
+                    const pB = randomInt(startB + 1, maxLen - 1);
+                    digitsB[pB] = 0;
+                    digitsB[maxLen - 1] = randomInt(6, 9);
+                }
+
+                const a = Number(digitsA.join(''));
+                const b = Number(digitsB.join(''));
+
+                if (String(a).length !== lenA || String(b).length !== lenB) continue;
+                if (a <= b) continue;
+
+                const pairKey = `${a}-${b}`;
+                if (existingKeys.has(pairKey)) continue;
+
+                const stats = analyzeSubtraction(a, b);
+                if (
+                    stats.borrowCount >= 3 &&
+                    stats.chainBorrowCount >= 1 &&
+                    stats.subFromZeroCount >= 1 &&
+                    (stats.subOfZeroCount >= 1 || stats.borrowAcrossZeroCount >= 1)
+                ) {
+                    existingKeys.add(pairKey);
+                    return {
+                        a,
+                        b,
+                        diff: stats.diff,
+                        borrowCount: stats.borrowCount,
+                        borrowAcrossZeroCount: stats.borrowAcrossZeroCount,
+                        options: generateSmartDistractors(a, b, stats.diff)
+                    };
+                }
+            }
+
+            const fallbacks = forcedLenB === 4
+                ? [
+                    [50004, 9687],
+                    [70080, 6945],
+                    [80010, 4908],
+                    [60400, 9578],
+                    [40002, 8985]
+                ]
+                : [
+                    [40002, 19067],
+                    [60010, 29485],
+                    [80005, 34908],
+                    [90030, 50946],
+                    [50004, 9687]
+                ];
+            for (const [fa, fb] of fallbacks) {
+                const key = `${fa}-${fb}`;
+                if (!existingKeys.has(key)) {
+                    existingKeys.add(key);
+                    const st = analyzeSubtraction(fa, fb);
+                    return {
+                        a: fa,
+                        b: fb,
+                        diff: st.diff,
+                        borrowCount: st.borrowCount,
+                        borrowAcrossZeroCount: st.borrowAcrossZeroCount,
+                        options: generateSmartDistractors(fa, fb, st.diff)
+                    };
+                }
+            }
+            return {
+                a: 50004,
+                b: 9687,
+                diff: 40317,
+                borrowCount: 4,
+                borrowAcrossZeroCount: 3,
+                options: generateSmartDistractors(50004, 9687, 40317)
+            };
+        }
+
+        // --- Font Scale Controls ---
+
+        function loadFontScale() {
+            const stored = localStorage.getItem(FONT_SCALE_KEY);
+            if (stored && !isNaN(stored)) {
+                fontScale = parseInt(stored, 10);
+            } else {
+                fontScale = 100;
+            }
+            applyFontScale();
+        }
+
+        function applyFontScale() {
+            document.body.style.zoom = (fontScale / 100);
+            if (fontScaleLabel) fontScaleLabel.textContent = fontScale + '%';
+            postHeight();
+        }
+
+        function postHeight() {
+            try {
+                const card = document.getElementById('mathCard');
+                const h = Math.ceil(card.getBoundingClientRect().height * (parseFloat(document.body.style.zoom) || 1)) + 8;
+                window.parent.postMessage({ type: 'resizeIframe', height: h }, '*');
+            } catch (e) {}
+        }
+
+        function saveFontScale() {
+            localStorage.setItem(FONT_SCALE_KEY, fontScale);
+        }
+
+        fontDecBtn.addEventListener('click', () => {
+            if (fontScale > 50) {
+                fontScale -= 10;
+                applyFontScale();
+                saveFontScale();
+            }
+        });
+
+        fontIncBtn.addEventListener('click', () => {
+            fontScale += 10;
+            applyFontScale();
+            saveFontScale();
+        });
+
+        // --- Problem Generation & Quiz State ---
+
+        function generateProblems() {
+            rng = createSeededRandom(seed);
+            const seen = new Set();
+            const list = [];
+            for (let i = 0; i < PROBLEM_COUNT; i++) {
+                list.push(generateToughPair(seen));
+            }
+
+            const has4DigitB = list.some(p => String(p.b).length === 4);
+            const has5DigitB = list.some(p => String(p.b).length === 5);
+
+            if (!has4DigitB) {
+                const idx = randomInt(0, PROBLEM_COUNT - 1);
+                list[idx] = generateToughPair(seen, 4);
+            } else if (!has5DigitB) {
+                const idx = randomInt(0, PROBLEM_COUNT - 1);
+                list[idx] = generateToughPair(seen, 5);
+            }
+
+            return list;
+        }
+
+        function regenerateAll() {
+            seed = (Math.random() * 4294967296) >>> 0;
+            problems = generateProblems();
+            selectedAnswers = new Array(PROBLEM_COUNT).fill(null);
+            isSubmitted = false;
+            showValidationError = false;
+            saveState();
+            render();
+        }
+
+        function selectOption(problemIdx, optionValue) {
+            if (isSubmitted) return;
+            selectedAnswers[problemIdx] = optionValue;
+            if (showValidationError && selectedAnswers.every(ans => ans !== null)) {
+                showValidationError = false;
+            }
+            saveState();
+            render();
+        }
+
+        function handleSubmitClick() {
+            if (isSubmitted) {
+                if (!hasSeed) {
+                    regenerateAll();
+                }
+                return;
+            }
+
+            const allAnswered = selectedAnswers.every(ans => ans !== null);
+            if (!allAnswered) {
+                showValidationError = true;
+                render();
+                const firstUnanswered = selectedAnswers.findIndex(ans => ans === null);
+                if (firstUnanswered !== -1) {
+                    const el = document.getElementById(`problem-row-${firstUnanswered}`);
+                    if (el && el.scrollIntoView) {
+                        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+                return;
+            }
+
+            showValidationError = false;
+            isSubmitted = true;
+            saveState();
+            render();
+            if (scoreBanner && scoreBanner.scrollIntoView) {
+                scoreBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function saveState() {
+            try {
+                const state = {
+                    problems: problems.map(p => ({
+                        a: p.a,
+                        b: p.b,
+                        diff: p.diff,
+                        borrowCount: p.borrowCount,
+                        borrowAcrossZeroCount: p.borrowAcrossZeroCount,
+                        options: p.options
+                    })),
+                    selectedAnswers: selectedAnswers,
+                    isSubmitted: isSubmitted
+                };
+                localStorage.setItem(storageKey(), JSON.stringify(state));
+            } catch (e) {
+                console.warn('Could not save state', e);
+            }
+        }
+
+        function isValidProblemSet(arr) {
+            if (!Array.isArray(arr) || arr.length !== PROBLEM_COUNT) return false;
+            const seenPairs = new Set();
+            let has4DigitB = false;
+            let has5DigitB = false;
+
+            for (const p of arr) {
+                if (
+                    typeof p.a !== 'number' ||
+                    typeof p.b !== 'number' ||
+                    typeof p.diff !== 'number' ||
+                    !Array.isArray(p.options) ||
+                    p.options.length !== 4
+                ) {
+                    return false;
+                }
+
+                const lenA = String(p.a).length;
+                const lenB = String(p.b).length;
+                if (lenA !== 5 || (lenB !== 4 && lenB !== 5)) return false;
+                if (lenB === 4) has4DigitB = true;
+                if (lenB === 5) has5DigitB = true;
+                if (p.a <= p.b || p.a - p.b !== p.diff) return false;
+
+                const stats = analyzeSubtraction(p.a, p.b);
+                if (stats.borrowCount < 3 || stats.subFromZeroCount < 1) return false;
+
+                if (!p.options.includes(p.diff) || new Set(p.options).size !== 4) return false;
+
+                const pairKey = `${p.a}-${p.b}`;
+                if (seenPairs.has(pairKey)) return false;
+                seenPairs.add(pairKey);
+            }
+
+            return has4DigitB && has5DigitB;
+        }
+
+        function loadState() {
+            if (hasSeed) {
+                problems = generateProblems();
+                selectedAnswers = new Array(PROBLEM_COUNT).fill(null);
+                isSubmitted = false;
+                try {
+                    const st = JSON.parse(localStorage.getItem(storageKey()) || 'null');
+                    if (st && Array.isArray(st.problems) && Array.isArray(st.selectedAnswers)) {
+                        const allMatch = problems.every((p, i) => {
+                            const q = st.problems[i];
+                            return q && q.a === p.a && q.b === p.b && q.diff === p.diff;
+                        });
+                        if (allMatch) {
+                            selectedAnswers = st.selectedAnswers.slice(0, PROBLEM_COUNT);
+                            isSubmitted = !!st.isSubmitted;
+                        }
+                    }
+                } catch (e) {}
+                return;
+            }
+            try {
+                const raw = localStorage.getItem(storageKey());
+                if (raw) {
+                    const state = JSON.parse(raw);
+                    if (state.problems && isValidProblemSet(state.problems)) {
+                        problems = state.problems;
+                        selectedAnswers = Array.isArray(state.selectedAnswers) && state.selectedAnswers.length === PROBLEM_COUNT
+                            ? state.selectedAnswers
+                            : new Array(PROBLEM_COUNT).fill(null);
+                        isSubmitted = !!state.isSubmitted;
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn('Failed to load state, generating new', e);
+            }
+            problems = generateProblems();
+            selectedAnswers = new Array(PROBLEM_COUNT).fill(null);
+            isSubmitted = false;
+            saveState();
+        }
+
+        function updateScoreBanner() {
+            if (!isSubmitted) {
+                scoreBanner.classList.remove('visible', 'excellent', 'good', 'practice');
+                return;
+            }
+
+            let correctCount = 0;
+            problems.forEach((p, idx) => {
+                if (selectedAnswers[idx] === p.diff) correctCount++;
+            });
+
+            const pct = Math.round((correctCount / PROBLEM_COUNT) * 100);
+            scoreTitle.textContent = `You scored ${correctCount} / ${PROBLEM_COUNT}`;
+            scorePill.textContent = `${pct}%`;
+
+            scoreBanner.classList.remove('excellent', 'good', 'practice');
+            if (correctCount === PROBLEM_COUNT) {
+                scoreBanner.classList.add('excellent');
+                scoreMessage.textContent = 'Awesome work! You mastered borrowing across zeros! 🎉';
+            } else if (correctCount >= 3) {
+                scoreBanner.classList.add('good');
+                scoreMessage.textContent = 'Great effort! Review the highlighted answers to aim for 5/5. 💪';
+            } else {
+                scoreBanner.classList.add('practice');
+                scoreMessage.textContent = 'Good try! Check the borrow badges and practice again. ✏️';
+            }
+            scoreBanner.classList.add('visible');
+        }
+
+        function updateFooter() {
+            const answeredCount = selectedAnswers.filter(ans => ans !== null).length;
+            if (isSubmitted) {
+                progressText.textContent = 'Quiz submitted and graded';
+                if (hasSeed) {
+                    submitBtn.style.display = 'none';
+                } else {
+                    submitBtn.style.display = 'inline-flex';
+                    submitBtn.innerHTML = '🔄 Try New Quiz';
+                }
+            } else {
+                progressText.textContent = `${answeredCount} of ${PROBLEM_COUNT} answered`;
+                submitBtn.style.display = 'inline-flex';
+                submitBtn.innerHTML = '✅ Submit Quiz';
+            }
+        }
+
+        function render() {
+            if (!problemGrid) return;
+            problemGrid.innerHTML = '';
+
+            if (showValidationError && !isSubmitted) {
+                inlineNotice.classList.add('visible');
+            } else {
+                inlineNotice.classList.remove('visible');
+            }
+
+            updateScoreBanner();
+
+            problems.forEach((p, idx) => {
+                const selectedVal = selectedAnswers[idx];
+                const isCorrect = isSubmitted && selectedVal === p.diff;
+                const isWrong = isSubmitted && selectedVal !== p.diff;
+
+                const row = document.createElement('div');
+                row.id = `problem-row-${idx}`;
+                row.className = 'problem-row';
+                if (showValidationError && selectedVal === null && !isSubmitted) {
+                    row.classList.add('unanswered-highlight');
+                }
+                if (isCorrect) row.classList.add('graded-correct');
+                if (isWrong) row.classList.add('graded-wrong');
+
+                // Top header of each problem card
+                const header = document.createElement('div');
+                header.className = 'problem-header';
+
+                const leftSide = document.createElement('div');
+                leftSide.className = 'problem-left-side';
+
+                const serialDiv = document.createElement('div');
+                serialDiv.className = 'serial-number';
+                serialDiv.textContent = `${idx + 1}.`;
+
+                const eqInline = document.createElement('div');
+                eqInline.className = 'equation-inline';
+
+                const exprSpan = document.createElement('span');
+                exprSpan.className = 'sub-expression';
+                exprSpan.innerHTML = `<span class="target-number">${p.a}</span><span class="operator-sign">−</span><span class="target-number">${p.b}</span>`;
+
+                const eqSign = document.createElement('span');
+                eqSign.className = 'equals-sign';
+                eqSign.textContent = '=';
+
+                const ansSpan = document.createElement('span');
+                if (isSubmitted) {
+                    ansSpan.className = 'answer-value-graded';
+                    ansSpan.textContent = p.diff;
+                } else {
+                    ansSpan.className = 'answer-hidden';
+                    ansSpan.textContent = '?';
+                }
+
+                eqInline.appendChild(exprSpan);
+                eqInline.appendChild(eqSign);
+                eqInline.appendChild(ansSpan);
+
+                leftSide.appendChild(serialDiv);
+                leftSide.appendChild(eqInline);
+                header.appendChild(leftSide);
+
+                // Borrow badge shown only after submission
+                if (isSubmitted) {
+                    const badgeDiv = document.createElement('div');
+                    badgeDiv.className = 'answer-borrow-badge';
+                    badgeDiv.textContent = p.borrowAcrossZeroCount > 0
+                        ? `${p.borrowCount} borrows (across 0)`
+                        : `${p.borrowCount} borrows`;
+                    header.appendChild(badgeDiv);
+                }
+
+                // MCQ Options Grid (A, B, C, D)
+                const optionsGrid = document.createElement('div');
+                optionsGrid.className = 'options-grid';
+
+                p.options.forEach((optVal, optIdx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'option-btn';
+                    btn.disabled = isSubmitted;
+
+                    const isSelected = selectedVal === optVal;
+                    const isRightOption = optVal === p.diff;
+
+                    let statusSymbol = '';
+
+                    if (!isSubmitted) {
+                        if (isSelected) btn.classList.add('selected');
+                    } else {
+                        if (isRightOption) {
+                            btn.classList.add('correct');
+                            statusSymbol = '✓';
+                        } else if (isSelected && !isRightOption) {
+                            btn.classList.add('wrong');
+                            statusSymbol = '✗';
+                        } else {
+                            btn.classList.add('dimmed');
+                        }
+                    }
+
+                    const letterSpan = document.createElement('span');
+                    letterSpan.className = 'option-letter';
+                    letterSpan.textContent = OPTION_LABELS[optIdx];
+
+                    const textSpan = document.createElement('span');
+                    textSpan.className = 'option-text';
+                    textSpan.textContent = optVal;
+
+                    btn.appendChild(letterSpan);
+                    btn.appendChild(textSpan);
+
+                    if (statusSymbol) {
+                        const statusSpan = document.createElement('span');
+                        statusSpan.className = 'option-status';
+                        statusSpan.textContent = statusSymbol;
+                        btn.appendChild(statusSpan);
+                    }
+
+                    btn.addEventListener('click', () => selectOption(idx, optVal));
+                    optionsGrid.appendChild(btn);
+                });
+
+                row.appendChild(header);
+                row.appendChild(optionsGrid);
+                problemGrid.appendChild(row);
+            });
+
+            updateFooter();
+            postHeight();
+        }
+
+        function init() {
+            loadFontScale();
+            loadState();
+            render();
+
+            if (hasSeed) regenerateBtn.style.display = 'none';
+            regenerateBtn.addEventListener('click', regenerateAll);
+            submitBtn.addEventListener('click', handleSubmitClick);
+            window.addEventListener('load', postHeight);
+            window.addEventListener('resize', postHeight);
+            window.addEventListener('beforeunload', saveState);
+        }
+
+        init();
+    })();
+</script>
+</body>
+</html>
