@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Majid Murshadpuri">
+<title>Class Quiz</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,#1b2350,#35205a 60%,#5a2a4a) fixed;color:#fff6e6;font:17px/1.55 Georgia,'Times New Roman',serif}
+main{width:min(100% - 28px,44rem);margin:0 auto;padding:18px 0 48px}
+h1{color:#ffc857;font-size:1.6rem;margin:6px 0}h2{font-size:1.1rem;margin:0 0 8px;color:#ffc857}
+.box{background:rgba(255,255,255,.08);border:1px solid rgba(255,200,87,.35);border-radius:18px;padding:16px;margin:14px 0}
+select,input[type=password]{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1.5px solid #ffc857;background:#fff6e6;color:#1a2140;font:inherit}
+button{border:0;border-radius:999px;padding:11px 22px;margin:6px 8px 0 0;background:#ffc857;color:#1a2140;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5}
+.opt{display:flex;gap:12px;align-items:center;padding:12px;margin:8px 0;border:1.5px solid rgba(255,255,255,.28);border-radius:14px;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:#ffc857;flex:none}
+.opt:has(input:checked){background:rgba(255,200,87,.22);border-color:#ffc857}
+.msg{font-weight:700;color:#ffb0a0}.good{color:#8ff0b8}.bad{color:#ffa08f}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px dashed rgba(255,255,255,.25);vertical-align:top}
+td button{padding:5px 12px;margin:0;font-size:.85rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title">Class Quiz</h1>
+<p>Majid Murshadpuri</p>
+<div class="box" id="load">Loading the quiz…</div>
+<form id="form" hidden>
+  <div class="box">
+    <h2>Who are you?</h2>
+    <select id="sec" aria-label="Class and section" required></select>
+    <select id="who" aria-label="Your name" required></select>
+  </div>
+  <div id="qs"></div>
+  <p class="msg" id="msg" role="alert"></p>
+  <button id="send">Submit answers</button>
+</form>
+<div class="box" id="done" hidden></div>
+</main>
+<script>
+/* PASTE your Apps Script web app URL (ends in /exec) between the quotes */
+const SCRIPT_URL = '';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function call(body){
+  if (!SCRIPT_URL) throw new Error('The quiz is not set up yet: SCRIPT_URL is empty.');
+  let r;
+  try { r = await fetch(SCRIPT_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(body) }); r = await r.json(); }
+  catch(e){ throw new Error('Could not reach the server. Check your internet and try again.'); }
+  if (!r.ok) { const e = new Error(r.error); e.already = r.already; throw e; }
+  return r;
+}
+const label = s => 'Class ' + s.cls + '-' + s.sec;
+const byRoll = (a,b) => label(a).localeCompare(label(b), undefined, {numeric:true}) || a.roll.localeCompare(b.roll, undefined, {numeric:true});
+
+let Q, saved = {};
+const store = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+                set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
+const key = () => 'quiz_' + Q.quizId;
+
+function names(){
+  const list = Q.students.filter(s => label(s) === $('sec').value).sort(byRoll);
+  $('who').innerHTML = '<option value="">Choose your name</option>' + list.map(s => '<option value="'+esc(s.sid)+'">'+esc(s.roll+'. '+s.name)+'</option>').join('');
+}
+function finish(text){
+  $('form').hidden = true; $('done').hidden = false; $('done').innerHTML = text;
+}
+function remember(){
+  saved.sec = $('sec').value; saved.sid = $('who').value;
+  saved.a = Q.questions.map((q,i) => { const c = document.querySelector('input[name=q'+i+']:checked'); return c ? +c.value : null; });
+  store.set(key(), saved);
+}
+call({action:'start'}).then(d => {
+  Q = d; saved = store.get(key()) || {};
+  $('title').textContent = d.title;
+  $('load').hidden = true;
+  const secs = [...new Set(d.students.slice().sort(byRoll).map(label))];
+  $('sec').innerHTML = '<option value="">Choose your class</option>' + secs.map(s => '<option>'+esc(s)+'</option>').join('');
+  $('qs').innerHTML = d.questions.map((q,i) => '<fieldset class="box"><legend class="good">Question '+(i+1)+' of '+d.questions.length+'</legend><p>'+esc(q.q)+'</p>' +
+    q.options.map((o,j) => '<label class="opt"><input type="radio" name="q'+i+'" value="'+j+'" required><span>'+esc(o)+'</span></label>').join('') + '</fieldset>').join('');
+  if (saved.sec) $('sec').value = saved.sec;
+  names();
+  if (saved.sid) $('who').value = saved.sid;
+  (saved.a || []).forEach((v,i) => { const el = document.querySelector('input[name=q'+i+'][value="'+v+'"]'); if (el) el.checked = true; });
+  $('sec').onchange = () => { names(); remember(); };
+  $('form').onchange = e => { if (e.target.id !== 'sec') remember(); };
+  $('form').hidden = false;
+}).catch(e => { $('load').innerHTML = '<p class="msg">'+esc(e.message)+'</p>'; });
+
+$('form').onsubmit = async e => {
+  e.preventDefault(); remember();
+  if (!confirm('Submit as ' + $('who').selectedOptions[0].text + '? You cannot change your answers afterwards.')) return;
+  $('send').disabled = true; $('send').textContent = 'Submitting…'; $('msg').textContent = '';
+  try {
+    const r = await call({action:'submit', quizId:Q.quizId, sid:saved.sid, answers:saved.a});
+    finish('<h2>✓ Your answers have been submitted</h2>' + (r.total ? '<p>Your score: '+r.score+' / '+r.total+'</p>' : '<p>Your teacher will see your score.</p>'));
+  } catch(err) {
+    if (err.already) return finish('<h2>✓ Already submitted</h2><p>Your answers for this quiz are already with your teacher.</p>');
+    $('msg').textContent = err.message;
+    $('send').disabled = false; $('send').textContent = 'Submit answers';
+  }
+};
+</script>
+</body>
+</html>

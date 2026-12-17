@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Majid Murshadpuri">
+<title>Quiz Results</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,#1b2350,#35205a 60%,#5a2a4a) fixed;color:#fff6e6;font:17px/1.55 Georgia,'Times New Roman',serif}
+main{width:min(100% - 28px,44rem);margin:0 auto;padding:18px 0 48px}
+h1{color:#ffc857;font-size:1.6rem;margin:6px 0}h2{font-size:1.1rem;margin:0 0 8px;color:#ffc857}
+.box{background:rgba(255,255,255,.08);border:1px solid rgba(255,200,87,.35);border-radius:18px;padding:16px;margin:14px 0}
+select,input[type=password]{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1.5px solid #ffc857;background:#fff6e6;color:#1a2140;font:inherit}
+button{border:0;border-radius:999px;padding:11px 22px;margin:6px 8px 0 0;background:#ffc857;color:#1a2140;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5}
+.opt{display:flex;gap:12px;align-items:center;padding:12px;margin:8px 0;border:1.5px solid rgba(255,255,255,.28);border-radius:14px;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:#ffc857;flex:none}
+.opt:has(input:checked){background:rgba(255,200,87,.22);border-color:#ffc857}
+.msg{font-weight:700;color:#ffb0a0}.good{color:#8ff0b8}.bad{color:#ffa08f}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px dashed rgba(255,255,255,.25);vertical-align:top}
+td button{padding:5px 12px;margin:0;font-size:.85rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Quiz Results</h1>
+<p id="sub">For the teacher only</p>
+<form class="box" id="login">
+  <input type="password" id="pw" placeholder="Teacher password" autocomplete="current-password" required>
+  <button>Show results</button>
+</form>
+<p class="msg" id="msg" role="alert"></p>
+<div id="view" hidden>
+  <div class="box">
+    <select id="sec" aria-label="Class and section"></select>
+    <button type="button" id="ref">Refresh</button><button type="button" id="csv">Download CSV</button>
+  </div>
+  <div class="box"><h2 id="sum"></h2><div class="scroll" id="tbl"></div></div>
+  <div class="box"><h2>Not submitted yet</h2><p id="miss"></p></div>
+  <div class="box"><h2>Question by question</h2><div id="qa"></div></div>
+</div>
+</main>
+<script>
+/* PASTE your Apps Script web app URL (ends in /exec) between the quotes */
+const SCRIPT_URL = '';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function call(body){
+  if (!SCRIPT_URL) throw new Error('The quiz is not set up yet: SCRIPT_URL is empty.');
+  let r;
+  try { r = await fetch(SCRIPT_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(body) }); r = await r.json(); }
+  catch(e){ throw new Error('Could not reach the server. Check your internet and try again.'); }
+  if (!r.ok) { const e = new Error(r.error); e.already = r.already; throw e; }
+  return r;
+}
+const label = s => 'Class ' + s.cls + '-' + s.sec;
+const byRoll = (a,b) => label(a).localeCompare(label(b), undefined, {numeric:true}) || a.roll.localeCompare(b.roll, undefined, {numeric:true});
+
+let D, PW = '';
+const L = i => 'ABCD'[i];
+const inSec = x => !$('sec').value || label(x) === $('sec').value;
+const rows = () => D.results.filter(inSec).sort(byRoll);
+
+function paint(){
+  const R = rows(), ids = new Set(D.results.map(r => r.sid)), n = D.questions.length;
+  const avg = R.length ? (R.reduce((t,r) => t + r.score, 0) / R.length).toFixed(1) : '–';
+  $('sum').textContent = R.length + ' submitted · average ' + avg + ' / ' + n;
+  $('tbl').innerHTML = R.length ? '<table><tr><th>Student</th><th>Score</th><th>' + D.questions.map((q,i) => 'Q'+(i+1)).join('</th><th>') + '</th><th>Time</th><th></th></tr>' +
+    R.map(r => '<tr><td>'+esc(r.name)+'<br><small>'+esc(label(r))+' · roll '+esc(r.roll)+'</small></td><td><b>'+r.score+'/'+r.total+'</b></td>' +
+      D.questions.map((q,i) => { const ok = r.answers[i] === q.answer; return '<td class="'+(ok?'good':'bad')+'">'+L(r.answers[i])+(ok?' ✓':' ✗')+'</td>'; }).join('') +
+      '<td><small>'+esc(new Date(r.time).toLocaleString())+'</small></td><td><button type="button" data-sid="'+esc(r.sid)+'">Allow retry</button></td></tr>').join('') + '</table>' : '<p>No answers yet.</p>';
+  const miss = D.students.filter(s => inSec(s) && !ids.has(s.sid)).sort(byRoll);
+  $('miss').innerHTML = miss.length ? miss.map(s => esc(s.name+' ('+s.cls+'-'+s.sec+', '+s.roll+')')).join(' · ') : 'Everyone has submitted.';
+  $('qa').innerHTML = D.questions.map((q,i) => '<p><b>Q'+(i+1)+'.</b> '+esc(q.q)+'<br><span class="good">Correct: '+L(q.answer)+') '+esc(q.options[q.answer])+'</span><br>' +
+    R.filter(r => r.answers[i] === q.answer).length + ' of ' + R.length + ' got it right</p>').join('');
+}
+async function load(){
+  $('msg').textContent = 'Loading…';
+  try {
+    D = await call({action:'results', key:PW});
+    const keep = $('sec').value;
+    const secs = [...new Set(D.students.slice().sort(byRoll).map(label))];
+    $('sec').innerHTML = '<option value="">All classes</option>' + secs.map(s => '<option>'+esc(s)+'</option>').join('');
+    $('sec').value = secs.includes(keep) ? keep : '';
+    $('sub').textContent = D.title; $('login').hidden = true; $('view').hidden = false; $('msg').textContent = '';
+    paint();
+  } catch(e){ $('msg').textContent = e.message; }
+}
+$('login').onsubmit = e => { e.preventDefault(); PW = $('pw').value; load(); };
+$('ref').onclick = load;
+$('sec').onchange = paint;
+$('tbl').onclick = async e => {
+  const sid = e.target.dataset.sid;
+  if (!sid || !confirm('Delete this submission so the student can attempt again?')) return;
+  try { await call({action:'reset', key:PW, sid:sid}); await load(); } catch(err){ $('msg').textContent = err.message; }
+};
+$('csv').onclick = () => {
+  const cell = v => { v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g,'""') + '"'; };
+  const out = [['Name','Class','Section','Roll','Score','Out of','Time'].concat(D.questions.map((q,i) => 'Q'+(i+1)))]
+    .concat(rows().map(r => [r.name,r.cls,r.sec,r.roll,r.score,r.total,new Date(r.time).toLocaleString()].concat(r.answers.map(L))));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + out.map(r => r.map(cell).join(',')).join('\n')], {type:'text/csv'}));
+  a.download = 'quiz-results.csv'; a.click();
+};
+</script>
+</body>
+</html>
