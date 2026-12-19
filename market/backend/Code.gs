@@ -4,11 +4,11 @@
  * Sellers' own copies (photo + listing file) live in THEIR Google Drive (saved by the seller's browser).
  * See SETUP.md for the 10-minute setup.
  */
-var OWNER_EMAIL = 'PUT-YOUR-GMAIL-HERE@gmail.com';          // only this Google account can approve
-var CLIENT_ID   = 'PUT-YOUR-OAUTH-CLIENT-ID.apps.googleusercontent.com';
+var OWNER_EMAIL = 'sendmailtomajid@gmail.com';          // only this Google account can approve
+var CLIENT_ID   = '649212085073-hc5ihl2poi8h4l6q6r854352jk4l2oip.apps.googleusercontent.com';
 var SITE_URL    = 'https://majidmurshadpuri.github.io';
 var MAX_PENDING_PER_SELLER = 5;
-var OWNER_WA    = '91XXXXXXXXXX';   // YOUR WhatsApp number with country code, digits only (sellers send their verification code here)
+var OWNER_WA    = '919536379468';   // YOUR WhatsApp number with country code, digits only (sellers send their verification code here)
 var TERMS_VERSION = '2026-12-19';  // bump this when you change terms.html / privacy.html; it is saved with every listing as proof of acceptance
 
 var COLS = ['id','status','createdAt','updatedAt','name','price','description','category','newCategory','phone','photoId','sellerEmail','sellerName','listingFileId','note','sellerPhoto','termsVersion','city','phoneVerified'];
