@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head>
+<title>Open Market · Majid Murshadpuri</title>
+<meta name="description" content="A free open market: buy and sell books, electronics, furniture and more. Post your own listing in a minute.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><meta name="theme-color" content="#35205a">
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/market/market.css">
+</head><body>
+<div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="mk">
+ <div class="mk-top"><a class="home" href="/">← Home</a><span class="sp"></span><a class="mkbtn" href="/market/sell.html">＋ Sell something</a></div>
+ <h1>🛍️ Open Market</h1>
+ <p class="lede">Anyone can sell, anyone can buy. Browse the latest listings or pick a category, then message the seller on WhatsApp.</p>
+ <div class="tabs" id="tabs"><button class="on" data-t="latest">Latest</button><button data-t="cats">Categories</button></div>
+ <input class="search" id="q" type="search" placeholder="Search the market…" aria-label="Search">
+ <div class="chips" id="chips" hidden></div>
+ <div id="msg"></div>
+ <div class="grid" id="grid"><p class="empty">Opening the stalls…</p></div>
+ <p class="note">Every seller is shown with their Google name and photo, and their phone number is verified before a listing appears. but deals are strictly between buyer and seller. Meet in a public place, check the item before paying, and never send money in advance to someone you don't know. I don't take part in, or take responsibility for, any transaction. <a href="/market/terms.html">Terms of Use</a> · <a href="/market/privacy.html">Privacy Policy</a> · <a href="mailto:sendmailtomajid@gmail.com?subject=Report%20a%20problem%20on%20Open%20Market">Report a problem</a>.</p>
+</div>
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+<script src="/market/config.js"></script><script src="/market/market.js"></script>
+<script>
+(function(){
+ var E=MM.esc,all=[],cats=[],tab='latest',cat='',grid=document.getElementById('grid'),chips=document.getElementById('chips'),q=document.getElementById('q'),msg=document.getElementById('msg');
+ function card(p){return '<div class="card" data-id="'+E(p.id)+'" tabindex="0"><div class="ph" style="background-image:url(\''+MM.img(p.photoId,480)+'\')"></div><div class="b"><h3>'+E(p.name)+'</h3><span class="pr">'+MM.money(p.price)+'</span><span class="mt">'+E(p.category)+' · '+MM.ago(p.createdAt)+((p.photos&&p.photos.length>1)?' · 📷'+p.photos.length:'')+(p.videoId?' · ▶':'')+'</span></div></div>'}
+ function draw(){
+  var t=q.value.trim().toLowerCase(),L=all.filter(function(p){return(!cat||p.category===cat)&&(!t||(p.name+' '+p.description+' '+p.category).toLowerCase().indexOf(t)>-1)});
+  if(tab==='cats'){var n={};all.forEach(function(p){n[p.category]=(n[p.category]||0)+1});
+   chips.hidden=false;chips.innerHTML='<button data-c="" class="'+(cat?'':'on')+'">All<small>'+all.length+'</small></button>'+cats.filter(function(c){return n[c]}).map(function(c){return '<button data-c="'+E(c)+'" class="'+(cat===c?'on':'')+'">'+E(c)+'<small>'+n[c]+'</small></button>'}).join('')}
+  else chips.hidden=true;
+  grid.innerHTML=L.length?L.map(card).join(''):'<p class="empty">'+(all.length?'Nothing matches that.':'No listings yet — be the first to sell something!')+'</p>';
+ }
+ function load(d){all=d.products||[];cats=d.categories||[];draw()}
+ if(!MM.ready){grid.innerHTML='<p class="empty">The market is being set up — please check back soon.</p>'}
+ else{var c=MM.cached();if(c)load(c);MM.list().then(load).catch(function(e){var off=e instanceof TypeError;if(!c){grid.innerHTML='<p class="empty">'+(off?'Could not load the market. Please check your connection and try again.':E(e.message))+'</p>'}else msg.innerHTML='<div class="msg'+(off?'':' err')+'">'+(off?'Showing saved listings — you appear to be offline.':E(e.message))+'</div>'})}
+ document.getElementById('tabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;tab=b.dataset.t;cat='';[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});draw()};
+ chips.onclick=function(e){var b=e.target.closest('button');if(!b)return;cat=b.dataset.c;draw()};
+ q.oninput=draw;
+ var ov=document.getElementById('ov'),md=document.getElementById('modal');
+ function open(id){var p=all.filter(function(x){return x.id===id})[0];if(!p)return;var ph0=(p.photos&&p.photos.length)?p.photos:[p.photoId];var ph=MM.phone(p.phone),
+  txt=encodeURIComponent('Hi, I saw "'+p.name+'" ('+MM.money(p.price)+') on Majid\'s Open Market. Is it still available?');
+  md.innerHTML='<button class="x" aria-label="Close">✕</button><div id="stage"><img class="hero" src="'+MM.img(ph0[0],900)+'" alt="'+E(p.name)+'"></div>'+(ph0.length>1||p.videoId?'<div class="thumbs">'+ph0.map(function(id,i){return '<button type="button" data-i="'+i+'" class="'+(i?'':'on')+'" aria-label="Photo '+(i+1)+'"><img src="'+MM.img(id,120)+'" alt=""></button>'}).join('')+(p.videoId?'<button type="button" data-v="'+E(p.videoId)+'" aria-label="Play video">▶</button>':'')+'</div>':'')+'<div class="in"><h2>'+E(p.name)+'</h2><div class="pr">'+MM.money(p.price)+'</div><span class="tag">'+E(p.category)+'</span><p>'+E(p.description)+'</p><div class="seller">'+(p.sellerPhoto?'<img class="av" referrerpolicy="no-referrer" src="'+E(p.sellerPhoto)+'" alt="">':'')+'<div><b>'+E(p.sellerName)+'</b><small>'+(p.phoneVerified?'<span class="vok">✔ Phone verified</span> · ':'')+(p.city?E(p.city)+' · ':'')+'posted '+MM.ago(p.createdAt)+'</small></div></div><div class="acts"><a class="mkbtn" target="_blank" rel="noopener" href="https://wa.me/'+ph+'?text='+txt+'">💬 WhatsApp</a><a class="mkbtn ghost" href="tel:+'+ph+'">📞 Call</a></div><p class="note" style="margin:14px 0 0">⚠️ This is a listing by a private individual. I am only the platform and take no part in the deal. Check the item, meet in a public place, and do not pay in advance. <a href="'+MM.reportLink(p)+'">🚩 Report this listing</a></p></div>';
+  md.dataset.id=p.id;ov.classList.add('open')}
+ grid.onclick=function(e){var c=e.target.closest('.card');if(c)open(c.dataset.id)};
+ grid.onkeydown=function(e){if(e.key==='Enter'){var c=e.target.closest('.card');if(c)open(c.dataset.id)}};
+ md.onclick=function(e){var b=e.target.closest('.thumbs button');if(!b)return;var st=document.getElementById('stage');[].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b)});
+  if(b.dataset.v)st.innerHTML='<iframe class="vid" src="https://drive.google.com/file/d/'+encodeURIComponent(b.dataset.v)+'/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+  else{var i=+b.dataset.i,pp=all.filter(function(x){return x.id===md.dataset.id})[0],l=(pp&&pp.photos)||[pp.photoId];st.innerHTML='<img class="hero" src="'+MM.img(l[i],900)+'" alt="">'}};
+ ov.onclick=function(e){if(e.target===ov||e.target.closest('.x'))ov.classList.remove('open')};
+ document.onkeydown=function(e){if(e.key==='Escape')ov.classList.remove('open')};
+})();
+</script></body></html>
