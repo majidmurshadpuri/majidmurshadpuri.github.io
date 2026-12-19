@@ -4,8 +4,8 @@
  * Sellers' own copies (photo + listing file) live in THEIR Google Drive (saved by the seller's browser).
  * See SETUP.md for the 10-minute setup.
  */
-var OWNER_EMAIL = 'PUT-YOUR-GMAIL-HERE@gmail.com';          // only this Google account can approve
-var CLIENT_ID   = 'PUT-YOUR-OAUTH-CLIENT-ID.apps.googleusercontent.com';
+var OWNER_EMAIL = 'sendmailtomajid@gmail.com';          // only this Google account can approve
+var CLIENT_ID   = '649212085073-hc5ihl2poi8h4l6q6r854352jk4l2oip.apps.googleusercontent.com';
 var SITE_URL    = 'https://majidmurshadpuri.github.io';
 var MAX_PENDING_PER_SELLER = 5;
 
