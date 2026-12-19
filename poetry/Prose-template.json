@@ -1,0 +1,27 @@
+{
+  "_help": [
+    "PROSE SECTIONS for printed books (Print… window of My Poetry, Poetry I Love and Collections).",
+    "Save your own version of this file as  poetry/Prose.json  (same folder as Collections.html).",
+    "Every item below then appears in the Print window under 'Contents & order', switched OFF.",
+    "Tick the ones you want, move them with the up/down arrows, and they print as pages of the book.",
+    "title and body may be plain text (printed whatever script you choose),",
+    "or {u, h, r} = Urdu / Hindi / Roman versions (an item with no version for the chosen script is skipped).",
+    "In body, leave ONE BLANK LINE (write \\n\\n) between paragraphs. This line (_help) is ignored."
+  ],
+  "prose": [
+    {
+      "id": "foreword",
+      "title": { "u": "پیش لفظ", "h": "प्राक्कथन", "r": "Foreword" },
+      "body": {
+        "u": "پہلا پیراگراف یہاں لکھیں۔\n\nدوسرا پیراگراف یہاں لکھیں۔",
+        "h": "पहला अनुच्छेद यहाँ लिखें।\n\nदूसरा अनुच्छेद यहाँ लिखें।",
+        "r": "Write the first paragraph here.\n\nWrite the second paragraph here."
+      }
+    },
+    {
+      "id": "about-the-poet",
+      "title": "About the poet",
+      "body": "A section in one script only: write the heading and the text as plain text.\n\nA second paragraph."
+    }
+  ]
+}

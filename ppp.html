@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automated Link Checker (100x)</title>
+  <!-- Tailwind CSS for clean, responsive, modern styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons for crisp UI iconography -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* Custom scrollbar for the execution log table */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
+  </style>
+  <script>
+    // Configure Tailwind dark mode based on system preference
+    tailwind.config = {
+      darkMode: 'media',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+<!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Majid"><meta name="theme-color" content="#35205a"><script src="/pwa.js" defer></script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Main Container -->
+  <div class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 flex-1 flex flex-col gap-6">
+    
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 bg-indigo-600 text-white rounded-xl shadow-sm">
+          <i data-lucide="activity" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight">Automated Link Monitor</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Sequential & concurrent automated URL verification runner</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="statusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-200/80 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+          Idle
+        </span>
+      </div>
+    </header>
+
+    <!-- Configuration Card -->
+    <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <form id="runnerForm" class="flex flex-col gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <!-- URL Input -->
+          <div class="md:col-span-6">
+            <label for="targetUrl" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Target PDF URL (2 digits before .pdf)
+            </label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                <i data-lucide="link" class="w-4 h-4"></i>
+              </div>
+              <input 
+                type="url" 
+                id="targetUrl" 
+                required
+                placeholder="https://example.com/file00.pdf" 
+                class="w-full pl-9 pr-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+              />
+            </div>
+          </div>
+
+          <!-- Total Iterations -->
+          <div class="md:col-span-2">
+            <label for="iterationCount" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Range (00–99)
+            </label>
+            <input 
+              type="number" 
+              id="iterationCount" 
+              value="100" 
+              min="1" 
+              max="100" 
+              required
+              class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
+            />
+          </div>
+
+          <!-- Delay Between Checks -->
+          <div class="md:col-span-2">
+            <label for="delayMs" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Delay (ms)
+            </label>
+            <input 
+              type="number" 
+              id="delayMs" 
+              value="250" 
+              min="0" 
+              max="60000" 
+              step="50"
+              required
+              class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
+            />
+          </div>
+
+          <!-- Fetch Mode -->
+          <div class="md:col-span-2">
+            <label for="fetchMode" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5" title="Use 'No-CORS' if the target website blocks cross-origin browser requests">
+              Request Mode
+            </label>
+            <select 
+              id="fetchMode" 
+              class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
+            >
+              <option value="no-cors" selected>Ping (No-CORS)</option>
+              <option value="cors">Strict (CORS)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Inline Validation / Info Banner -->
+        <div id="infoBanner" class="flex items-start gap-2.5 text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-950/60 p-3 rounded-xl border border-slate-200/70 dark:border-slate-800">
+          <i data-lucide="info" class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5"></i>
+          <span>
+            <strong>PDF Auto-Increment (00–99):</strong> Automatically replaces only the two digits directly before <code>.pdf</code> at the end of the URL (e.g., <code>.../doc00.pdf</code> to <code>.../doc99.pdf</code>). Use <strong>Strict (CORS)</strong> for exact HTTP status codes or <strong>Ping (No-CORS)</strong> for standard webpages.
+          </span>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex items-center gap-2.5">
+            <button 
+              type="submit" 
+              id="startBtn" 
+              class="inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white text-sm font-medium rounded-xl shadow-sm transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <i data-lucide="play" class="w-4 h-4"></i>
+              <span>Start 100 Checks</span>
+            </button>
+
+            <button 
+              type="button" 
+              id="stopBtn" 
+              disabled
+              class="inline-flex items-center gap-2 px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-sm font-medium rounded-xl shadow-sm transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              <i data-lucide="square" class="w-4 h-4"></i>
+              <span>Stop</span>
+            </button>
+
+            <button 
+              type="button" 
+              id="resetBtn" 
+              class="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium rounded-xl transition-all cursor-pointer"
+            >
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span>Clear</span>
+            </button>
+          </div>
+
+          <button 
+            type="button" 
+            id="exportBtn" 
+            disabled
+            class="inline-flex items-center gap-2 px-4 py-2.5 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-medium rounded-xl transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Export CSV</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Progress & Metrics Grid -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <!-- Completed -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Progress</div>
+        <div class="mt-1 flex items-baseline gap-1.5">
+          <span id="statCompleted" class="text-2xl font-bold font-mono">0</span>
+          <span id="statTotal" class="text-sm text-slate-400 font-mono">/ 100</span>
+        </div>
+        <div class="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
+          <div id="progressBar" class="bg-indigo-600 h-full w-0 transition-all duration-200"></div>
+        </div>
+      </div>
+
+      <!-- Successful -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Successful</div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="statSuccess" class="text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400">0</span>
+          <span id="statSuccessRate" class="text-xs font-medium text-emerald-600/80 dark:text-emerald-400/80">0%</span>
+        </div>
+        <div class="text-xs text-slate-400 mt-2">Reachable responses</div>
+      </div>
+
+      <!-- Failed -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Failed / Errors</div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="statFailed" class="text-2xl font-bold font-mono text-rose-600 dark:text-rose-400">0</span>
+        </div>
+        <div class="text-xs text-slate-400 mt-2">Timeouts or HTTP errors</div>
+      </div>
+
+      <!-- Avg Latency -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Avg Response Time</div>
+        <div class="mt-1 flex items-baseline gap-1">
+          <span id="statAvgLatency" class="text-2xl font-bold font-mono">0</span>
+          <span class="text-xs text-slate-400 font-mono">ms</span>
+        </div>
+        <div class="text-xs text-slate-400 mt-2">Round-trip latency</div>
+      </div>
+    </section>
+
+    <!-- Live Execution Log Table -->
+    <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm flex-1 flex flex-col overflow-hidden min-h-[320px]">
+      <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h2 class="text-sm font-semibold flex items-center gap-2">
+          <i data-lucide="terminal" class="w-4 h-4 text-slate-400"></i>
+          Execution Log
+        </h2>
+        <label class="inline-flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 cursor-pointer select-none">
+          <input type="checkbox" id="autoScrollCheck" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+          Auto-scroll to latest
+        </label>
+      </div>
+
+      <div id="logScrollContainer" class="overflow-y-auto flex-1 max-h-[420px]">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-slate-50 dark:bg-slate-950/80 sticky top-0 z-10 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <tr>
+              <th class="py-2.5 px-4 w-16">Code</th>
+              <th class="py-2.5 px-4 w-24">Time</th>
+              <th class="py-2.5 px-4 w-32">Status</th>
+              <th class="py-2.5 px-4 w-24">Latency</th>
+              <th class="py-2.5 px-4">Checked URL & Details</th>
+            </tr>
+          </thead>
+          <tbody id="logTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/60 text-xs font-mono">
+            <!-- Empty state row -->
+            <tr id="emptyStateRow">
+              <td colspan="5" class="py-12 text-center text-slate-400 font-sans text-sm">
+                Enter a URL ending with two digits before <code>.pdf</code> (e.g., <code>.../file00.pdf</code>) and click <strong>Start 100 Checks</strong>.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Application State
+    const state = {
+      isRunning: false,
+      abortController: null,
+      results: [],
+      completed: 0,
+      success: 0,
+      failed: 0,
+      totalLatency: 0
+    };
+
+    // DOM Element References
+    const elements = {
+      form: document.getElementById('runnerForm'),
+      urlInput: document.getElementById('targetUrl'),
+      countInput: document.getElementById('iterationCount'),
+      delayInput: document.getElementById('delayMs'),
+      modeSelect: document.getElementById('fetchMode'),
+      startBtn: document.getElementById('startBtn'),
+      stopBtn: document.getElementById('stopBtn'),
+      resetBtn: document.getElementById('resetBtn'),
+      exportBtn: document.getElementById('exportBtn'),
+      statusBadge: document.getElementById('statusBadge'),
+      statCompleted: document.getElementById('statCompleted'),
+      statTotal: document.getElementById('statTotal'),
+      progressBar: document.getElementById('progressBar'),
+      statSuccess: document.getElementById('statSuccess'),
+      statSuccessRate: document.getElementById('statSuccessRate'),
+      statFailed: document.getElementById('statFailed'),
+      statAvgLatency: document.getElementById('statAvgLatency'),
+      logTableBody: document.getElementById('logTableBody'),
+      logScrollContainer: document.getElementById('logScrollContainer'),
+      autoScrollCheck: document.getElementById('autoScrollCheck'),
+      infoBanner: document.getElementById('infoBanner')
+    };
+
+    // Dynamically update Start button label when iteration count changes
+    elements.countInput.addEventListener('input', () => {
+      const count = parseInt(elements.countInput.value, 10) || 100;
+      elements.startBtn.querySelector('span').textContent = `Start ${count} Checks`;
+      if (!state.isRunning && state.completed === 0) {
+        elements.statTotal.textContent = `/ ${count}`;
+      }
+    });
+
+    /**
+     * Generates the URL for a given 00-99 index by replacing only the two digits directly before .pdf at the end
+     */
+    function buildUrlForIndex(baseUrl, zeroBasedIndex) {
+      const twoDigits = String(zeroBasedIndex).padStart(2, '0');
+      // Match exactly two digits immediately preceding .pdf at the end of the URL (case-insensitive)
+      if (/\d{2}(?=\.pdf$)/i.test(baseUrl)) {
+        return { url: baseUrl.replace(/\d{2}(?=\.pdf$)/i, twoDigits), twoDigits };
+      }
+      return { url: baseUrl, twoDigits };
+    }
+
+    /**
+     * Sleep helper that supports immediate cancellation via AbortSignal
+     */
+    function sleep(ms, signal) {
+      return new Promise((resolve) => {
+        if (ms <= 0) return resolve();
+        const timer = setTimeout(resolve, ms);
+        signal.addEventListener('abort', () => {
+          clearTimeout(timer);
+          resolve();
+        }, { once: true });
+      });
+    }
+
+    /**
+     * Performs a single HTTP check with cache-busting and timeout protection
+     */
+    async function checkUrlOnce(index, baseUrl, mode, signal) {
+      const startTime = performance.now();
+      const timestamp = new Date().toLocaleTimeString([], { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const { url: targetForIteration, twoDigits } = buildUrlForIndex(baseUrl, index - 1);
+
+      // Append a unique cache-busting query param so every check hits the server fresh
+      let requestUrl;
+      try {
+        const parsed = new URL(targetForIteration);
+        parsed.searchParams.set('_cb', `${Date.now()}_${twoDigits}`);
+        requestUrl = parsed.toString();
+      } catch {
+        requestUrl = targetForIteration;
+      }
+
+      // Per-request timeout controller (15 seconds max per check)
+      const timeoutController = new AbortController();
+      const timeoutId = setTimeout(() => timeoutController.abort(), 15000);
+      const onGlobalAbort = () => timeoutController.abort();
+      signal.addEventListener('abort', onGlobalAbort, { once: true });
+
+      try {
+        const response = await fetch(requestUrl, {
+          method: 'GET',
+          mode: mode,
+          cache: 'no-store',
+          signal: timeoutController.signal
+        });
+
+        clearTimeout(timeoutId);
+        signal.removeEventListener('abort', onGlobalAbort);
+
+        const latency = Math.round(performance.now() - startTime);
+
+        // In 'no-cors' mode, response.type is 'opaque' and status is 0 (meaning network connection succeeded)
+        if (response.type === 'opaque') {
+          return {
+            index,
+            twoDigits,
+            checkedUrl: targetForIteration,
+            timestamp,
+            ok: true,
+            statusLabel: '200*',
+            latency,
+            detail: 'Reachable (Opaque)'
+          };
+        }
+
+        return {
+          index,
+          twoDigits,
+          checkedUrl: targetForIteration,
+          timestamp,
+          ok: response.ok,
+          statusLabel: String(response.status),
+          latency,
+          detail: response.statusText || (response.ok ? 'HTTP OK' : 'HTTP Error')
+        };
+      } catch (err) {
+        clearTimeout(timeoutId);
+        signal.removeEventListener('abort', onGlobalAbort);
+        const latency = Math.round(performance.now() - startTime);
+
+        const isAborted = signal.aborted;
+        return {
+          index,
+          twoDigits,
+          checkedUrl: targetForIteration,
+          timestamp,
+          ok: false,
+          statusLabel: isAborted ? 'STOP' : 'ERR',
+          latency,
+          detail: isAborted ? 'Cancelled' : (err.message || 'Network/CORS error')
+        };
+      }
+    }
+
+    /**
+     * Main execution loop for running N automated checks
+     */
+    async function startAutomation(e) {
+      e.preventDefault();
+      if (state.isRunning) return;
+
+      const rawUrl = elements.urlInput.value.trim();
+      const totalChecks = Math.max(1, Math.min(1000, parseInt(elements.countInput.value, 10) || 100));
+      const delayMs = Math.max(0, parseInt(elements.delayInput.value, 10) || 0);
+      const mode = elements.modeSelect.value;
+
+      // Reset previous run state
+      resetState(totalChecks);
+
+      state.isRunning = true;
+      state.abortController = new AbortController();
+      const { signal } = state.abortController;
+
+      // Toggle UI buttons
+      elements.startBtn.disabled = true;
+      elements.urlInput.disabled = true;
+      elements.countInput.disabled = true;
+      elements.delayInput.disabled = true;
+      elements.modeSelect.disabled = true;
+      elements.stopBtn.disabled = false;
+      elements.exportBtn.disabled = true;
+      setRunnerStatus('running');
+
+      for (let i = 1; i <= totalChecks; i++) {
+        if (signal.aborted) break;
+
+        const result = await checkUrlOnce(i, rawUrl, mode, signal);
+
+        // If user clicked Stop mid-request, exit cleanly
+        if (signal.aborted && result.statusLabel === 'STOP') {
+          break;
+        }
+
+        state.results.push(result);
+        state.completed++;
+        state.totalLatency += result.latency;
+        if (result.ok) {
+          state.success++;
+        } else {
+          state.failed++;
+        }
+
+        updateStatsUI(totalChecks);
+        appendLogRow(result);
+
+        // Wait for configured delay before the next check (except after the final check)
+        if (i < totalChecks && !signal.aborted) {
+          await sleep(delayMs, signal);
+        }
+      }
+
+      // Restore UI controls
+      const wasAborted = signal.aborted;
+      state.isRunning = false;
+      elements.startBtn.disabled = false;
+      elements.urlInput.disabled = false;
+      elements.countInput.disabled = false;
+      elements.delayInput.disabled = false;
+      elements.modeSelect.disabled = false;
+      elements.stopBtn.disabled = true;
+      elements.exportBtn.disabled = state.results.length === 0;
+
+      setRunnerStatus(wasAborted ? 'stopped' : 'completed');
+    }
+
+    /**
+     * Resets counters and table logs
+     */
+    function resetState(totalTarget = null) {
+      const target = totalTarget ?? (parseInt(elements.countInput.value, 10) || 100);
+      state.results = [];
+      state.completed = 0;
+      state.success = 0;
+      state.failed = 0;
+      state.totalLatency = 0;
+      updateStatsUI(target);
+
+      elements.logTableBody.innerHTML = `
+        <tr id="emptyStateRow">
+          <td colspan="5" class="py-12 text-center text-slate-400 font-sans text-sm">
+            Ready to execute ${target} automated checks.
+          </td>
+        </tr>
+      `;
+      elements.exportBtn.disabled = true;
+      setRunnerStatus('idle');
+    }
+
+    /**
+     * Exports recorded check logs to a downloadable CSV file
+     */
+    function exportResultsCsv() {
+      if (state.results.length === 0) return;
+
+      const headers = ['Code (00-99)', 'Timestamp', 'Success', 'Status', 'Latency (ms)', 'Details', 'Checked URL'];
+
+      const rows = state.results.map(r => [
+        `"${r.twoDigits}"`,
+        r.timestamp,
+        r.ok ? 'TRUE' : 'FALSE',
+        r.statusLabel,
+        r.latency,
+        `"${r.detail.replace(/"/g, '""')}"`,
+        `"${r.checkedUrl.replace(/"/g, '""')}"`
+      ]);
+
+      const csvContent = [headers.join(','), ...rows.map(row => row.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const downloadUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = downloadUrl;
+      link.download = `link-check-results-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(downloadUrl);
+    }
+
+    // Event Listeners
+    elements.form.addEventListener('submit', startAutomation);
+
+    elements.stopBtn.addEventListener('click', () => {
+      if (state.isRunning && state.abortController) {
+        state.abortController.abort();
+      }
+    });
+
+    elements.resetBtn.addEventListener('click', () => {
+      if (state.isRunning && state.abortController) {
+        state.abortController.abort();
+      }
+      resetState();
+    });
+
+    elements.exportBtn.addEventListener('click', exportResultsCsv);
+  </script>
+</body>
+</html>

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Bookmarks Manager | Majid Murshadpuri</title>
+<meta name="description" content="Keep your links in folders inside folders — search, edit, move and delete many at once. Remembers exactly where you left off. By Majid Murshadpuri.">
+<meta name="author" content="Majid Murshadpuri">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#16244a">
+<link rel="canonical" href="https://majidmurshadpuri.github.io/apps/bookmarks%20Manager/">
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon-192.png" type="image/png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="/site.css?v=6dccdbcf" />
+<style>
+.bm{font-size:16px}
+.bm main{max-width:760px}
+.embed .sky,.embed .top,.embed .drawer,.embed .scrim,.embed .hero,.embed footer{display:none!important}
+.embed .bm main{padding-top:12px}
+.bm .hidden,.bm [hidden]{display:none!important}
+.bm .bm-bar{display:flex;gap:10px;align-items:center;margin:18px 0 10px}
+.bm .bm-search{position:relative;flex:1;min-width:0}
+.bm input,.bm select,.bm textarea{width:100%;padding:.75em .9em;border-radius:14px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.09);font:inherit;font-size:1em;outline:none;color:var(--ink)}
+.bm input::placeholder{color:rgba(242,233,214,.5)}
+.bm input:focus,.bm select:focus{border-color:var(--saffron);box-shadow:0 0 0 3px rgba(217,180,90,.22)}
+.bm select option,.bm select optgroup{background:#1d2a52;color:#f2e9d6}
+.bm .bm-search input{padding-right:2.4em;-webkit-appearance:none;appearance:none}
+.bm .bm-search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.bm .bm-x{position:absolute;right:.35em;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--ink-soft);font-size:1em;padding:.5em .6em;cursor:pointer;border-radius:10px}
+.bm .hbtn{background:var(--paper);border:1px solid var(--gold-line);color:var(--ink);height:46px;padding:0 1.1em;border-radius:23px;font:700 .85em var(--sans);cursor:pointer;box-shadow:0 4px 12px var(--shadow);white-space:nowrap}
+.bm .hbtn:active{transform:scale(.96)}
+.bm .path{display:flex;flex-wrap:wrap;align-items:center;gap:.3em .15em;margin:4px 0 6px;font:700 .8em var(--sans)}
+.bm .path button{border:0;background:rgba(255,255,255,.09);color:var(--ink);padding:.45em .85em;border-radius:999px;font:inherit;cursor:pointer}
+.bm .path button.here{background:var(--saffron);color:#1a2140}
+.bm .path .sep{color:var(--ink-soft);padding:0 .1em}
+.bm .info{color:var(--ink-soft);font-size:.9em;margin:2px 4px 12px;min-height:1.2em}
+.bm .list{display:flex;flex-direction:column;gap:.6em;font-family:var(--serif)}
+.bm .card{display:flex;align-items:stretch;gap:.2em;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;box-shadow:0 6px 16px var(--shadow);transition:border-color .15s,background .15s}
+.bm .card:hover{border-color:var(--gold-line)}
+.bm .card.picked{border-color:var(--saffron);background:rgba(217,180,90,.16)}
+.bm .card .main{flex:1;min-width:0;display:flex;align-items:center;gap:.75em;padding:.85em .6em .85em .95em;color:inherit;text-decoration:none;cursor:pointer;border-radius:18px;-webkit-tap-highlight-color:transparent}
+.bm .card .ico{font-size:1.5em;flex:none;width:1.4em;text-align:center}
+.bm .card .t{min-width:0;display:flex;flex-direction:column;gap:.15em}
+.bm .card .t b{font-weight:700;font-size:1.05em;line-height:1.3;word-break:break-word;color:var(--ink)}
+.bm .card .t small{font:.8em var(--sans);color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bm .card .t small.where{color:var(--glow);white-space:normal}
+.bm .acts{display:flex;align-items:center;gap:.25em;padding:0 .6em 0 0;flex:none}
+.bm .ib{border:0;background:rgba(255,255,255,.1);color:var(--ink);width:2.3em;height:2.3em;border-radius:50%;font-size:.95em;cursor:pointer;display:grid;place-items:center}
+.bm .ib:active{transform:scale(.9)}
+.bm .ib.del{color:#ff9a86}
+.bm .ck{width:1.35em;height:1.35em;border-radius:50%;border:2px solid rgba(255,255,255,.45);flex:none;display:none;margin-left:.9em;align-self:center}
+.bm.selmode .ck{display:block}
+.bm.selmode .acts{display:none}
+.bm.selmode .card .main{padding-left:.7em}
+.bm .card.picked .ck{background:var(--saffron);border-color:var(--saffron);box-shadow:inset 0 0 0 3px #1d2a52}
+.bm .bm-empty{text-align:center;padding:2.4em 1em;color:var(--ink-soft);background:rgba(255,255,255,.05);border:1px dashed var(--gold-line);border-radius:18px;line-height:1.6}
+.bm .selbar{position:fixed;left:0;right:0;bottom:0;z-index:900;background:var(--paper);border-top:1px solid var(--gold-line);padding:.7em .8em calc(.7em + env(safe-area-inset-bottom));display:flex;gap:.5em;align-items:center;flex-wrap:wrap;box-shadow:0 -8px 24px var(--shadow)}
+.bm .selbar .n{flex:1 1 100%;font:700 .82em var(--sans);color:var(--ink)}
+.bm .selbar .btn{flex:1;padding:.55em .5em;white-space:nowrap}
+.bm.selmode main{padding-bottom:110px}
+.bm .btn{border:1.5px solid var(--gold-line);background:transparent;color:var(--saffron);padding:.55em 1.05em;border-radius:999px;font:700 .85em var(--sans);cursor:pointer}
+.bm .btn:active{transform:scale(.97)}
+.bm .btn.primary{background:var(--saffron);border-color:var(--saffron);color:#1a2140}
+.bm .btn.danger{color:#ff9a86;border-color:rgba(255,138,118,.5)}
+.bm .btn:disabled{opacity:.4;pointer-events:none}
+.bm .overlay{position:fixed;inset:0;background:rgba(8,12,30,.72);display:flex;align-items:flex-end;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .2s}
+.bm .overlay.on{opacity:1;pointer-events:auto}
+.bm .sheet{background:var(--paper);color:var(--ink);border:1px solid var(--gold-line);border-bottom:0;width:100%;max-width:540px;border-radius:24px 24px 0 0;padding:1.3em;padding-bottom:max(1.3em,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:.9em;max-height:90vh;overflow-y:auto;font-family:var(--serif)}
+.bm .sheet h3{text-align:center;font-family:var(--hand);font-size:1.5em;font-weight:700}
+.bm #sheetBody{display:flex;flex-direction:column;gap:.85em}
+.bm .sheet .row{display:flex;gap:.65em}
+.bm .sheet .row button{flex:1;padding:.8em;border-radius:999px;border:none;font:700 .95em var(--sans);cursor:pointer}
+.bm .sc{background:rgba(255,255,255,.14);color:var(--ink)}.bm .sp{background:var(--saffron);color:#1a2140}.bm .sd{background:#d9604b;color:#fff}
+.bm .field{display:flex;flex-direction:column;gap:.35em}
+.bm .field label{font:700 .72em var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.bm .chk{display:flex;align-items:center;gap:.7em;padding:.7em .85em;border-radius:14px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);cursor:pointer;font-size:.97em;line-height:1.35}
+.bm .chk input{width:1.3em;height:1.3em;flex:none;accent-color:var(--saffron);padding:0}
+.bm .muted{color:var(--ink-soft);font-size:.92em;line-height:1.5}
+.bm .menu{display:flex;flex-direction:column;gap:.55em}
+.bm .menu button{display:flex;align-items:center;gap:.7em;width:100%;text-align:left;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:var(--ink);padding:.85em 1em;border-radius:16px;font:inherit;font-size:1em;cursor:pointer}
+.bm .menu button:active{transform:scale(.98)}
+.bm .menu button.dng{color:#ff9a86}
+.bm .menu .e{font-size:1.25em;width:1.5em;text-align:center}
+.bm .pick{display:flex;align-items:center;gap:.6em;padding:.7em .85em;border:1.5px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.06);cursor:pointer}
+.bm .pick.sel{border-color:var(--saffron);background:rgba(217,180,90,.15)}
+.bm .pick .dot{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.4);flex:none}
+.bm .pick.sel .dot{background:var(--saffron);border-color:var(--saffron)}
+.bm .toast{position:fixed;bottom:1.2em;left:50%;transform:translateX(-50%) translateY(100px);background:var(--saffron);color:#1a2140;font:700 .85em var(--sans);padding:.7em 1.3em;border-radius:999px;z-index:2000;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center;box-shadow:0 8px 22px var(--shadow)}
+.bm .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.bm.selmode .toast{bottom:6.5em}
+</style>
+</head>
+<body>
+<script>try{if(window.parent!==window)document.documentElement.classList.add('embed')}catch(e){document.documentElement.classList.add('embed')}</script>
+
+<div class="sky" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="stars" id="stars"></div>
+</div>
+
+<header class="top">
+  <div class="mark-wrap"><a class="mark" href="/">Majid Murshadpuri ✿</a></div>
+  <div class="top-actions">
+    <button class="round burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <button class="round d-close" id="drawerClose" type="button" aria-label="Close menu">✕</button>
+  <h3>Come on in 🚪</h3>
+  <p class="small">The little doors of this website.</p>
+  <a class="d-link d-home" href="/"><span class="e">🏡</span> Home</a><a class="d-link d-about" href="/MyResume.html"><span class="e">🌻</span> About Me</a><details class="d-more" open><summary><span class="e">🚪</span> More rooms</summary><a class="d-link d-poetry" href="/poetry/PoetrySection.html"><span class="e">🪶</span> Poetry Section</a><a class="d-link d-maths" href="/math/MathsPracticeLibrary.html"><span class="e">🧮</span> Maths Practice Library</a><a class="d-link d-eng" href="/english/English%20Study%20Material.html"><span class="e">📝</span> English Study Material</a><a class="d-link d-apps cur" href="/apps/apps.html"><span class="e">🧰</span> Tools &amp; Apps Studio</a></details>
+  <div class="foot">made with curiosity ✿</div>
+</aside>
+
+<div class="bm" id="bm">
+<main>
+  <section class="hero">
+    <nav class="crumbs" aria-label="You are here"><a href="/">Home</a><span class="sep">›</span><a href="/apps/apps.html">Tools &amp; Apps Studio</a><span class="sep">›</span><span aria-current="page">Bookmarks</span></nav>
+    <p class="hi">My bookmarks <span class="wave">🔖</span></p>
+    <span class="pill">Bookmarks Manager</span>
+    <p class="lede">Your links, tidied into folders — and folders inside folders. Everything stays in this browser, and the page remembers exactly where you left off.</p>
+  </section>
+
+  <div class="bm-bar">
+    <div class="bm-search"><input type="search" id="bmq" placeholder="🔍 Search bookmarks…" aria-label="Search bookmarks" autocomplete="off"><button class="bm-x" id="bmqx" type="button" aria-label="Clear search" hidden>✕</button></div>
+    <button class="hbtn" id="bmManage" type="button" aria-haspopup="dialog">⚙ Manage</button>
+  </div>
+  <nav class="path" id="bmPath" aria-label="Folders"></nav>
+  <div class="info" id="bmInfo"></div>
+  <div class="list" id="bmList" role="list"></div>
+</main>
+
+<footer>
+  <div class="hearts">✿ ✿ ✿</div>
+  <small>Majid Murshadpuri · Hapur, Uttar Pradesh, India.</small>
+</footer>
+
+<div class="selbar hidden" id="selbar">
+  <span class="n" id="selN"></span>
+  <button class="btn" id="selAll" type="button">All</button>
+  <button class="btn" id="selMove" type="button">📁 Move</button>
+  <button class="btn danger" id="selDel" type="button">🗑 Delete</button>
+  <button class="btn primary" id="selDone" type="button">Done</button>
+</div>
+
+<div class="overlay" id="overlay"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="impFile" accept="application/json,.json" hidden>
+</div>
+
+<script src="/site.js?v=390fabdf" defer></script>
+<script>
+(function(){
+'use strict';
+
+/* ---------- storage keys ---------- */
+var K_DATA='mm_bm_v3', K_UI='mm_bm_ui';
+var OLD2='bookmark_manager_data_v2', OLD1='bookmark_manager_data', OLDF='bookmark_manager_folders';   // the earlier versions of this app
+function lsGet(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var seq=0;function uid(){return Date.now().toString(36)+(seq++).toString(36)+Math.random().toString(36).slice(2,5)}
+function plural(n,w){return n+' '+w+(n===1?'':'s')}
+
+/* ---------- data: folders (nested) + bookmarks (each lives in a folder) ---------- */
+var D={folders:[],bookmarks:[]};
+var UI={cur:null,q:'',sel:false,picked:[],scroll:{}};
+
+function fmap(){var m={};D.folders.forEach(function(f){m[f.id]=f});return m}
+function fpath(id){var m=fmap(),p=[],g=0;while(id&&m[id]&&g++<60){p.unshift(m[id]);id=m[id].parent}return p}
+function pathName(id){return fpath(id).map(function(f){return f.name}).join(' › ')}
+function descIds(id){var out={};out[id]=1;var ch=true;while(ch){ch=false;D.folders.forEach(function(f){if(f.parent&&out[f.parent]&&!out[f.id]){out[f.id]=1;ch=true}})}return out}
+function countIn(id){var d=descIds(id),n=0;D.bookmarks.forEach(function(b){if(d[b.folder])n++});return n}
+function subs(id){return D.folders.filter(function(f){return f.parent===id})}
+function findFolder(parent,name){name=name.toLowerCase();return D.folders.filter(function(f){return f.parent===parent&&f.name.toLowerCase()===name})[0]}
+function ensurePath(names){var parent=null;names.forEach(function(nm){var f=findFolder(parent,nm);if(!f){f={id:uid(),name:nm,parent:parent};D.folders.push(f)}parent=f.id});return parent}
+function normUrl(v){var u=String(v==null?'':v).trim();if(!u)return null;if(!/^[a-z][a-z0-9+.\-]*:/i.test(u))u='https://'+u;try{new URL(u);return u}catch(e){return null}}
+function sanitize(){
+  var m=fmap();
+  D.folders=D.folders.filter(function(f){return f&&f.id&&String(f.name||'').trim()});
+  m=fmap();
+  D.folders.forEach(function(f){if(f.parent&&!m[f.parent])f.parent=null;if(f.parent===f.id)f.parent=null});
+  var un=null;
+  D.bookmarks=D.bookmarks.filter(function(b){return b&&b.id&&b.url});
+  D.bookmarks.forEach(function(b){if(!m[b.folder]){if(!un)un=ensurePath(['Unsorted']);b.folder=un}if(b.newTab===undefined)b.newTab=true});
+}
+
+/* ---------- import / migrate: any old or new shape -> entries ---------- */
+function splitPath(s){return String(s||'').split('/').map(function(x){return x.trim()}).filter(Boolean)}
+function toEntries(data){
+  var arr=Array.isArray(data)?data:(data&&Array.isArray(data.bookmarks)?data.bookmarks:null);
+  if(!arr)return null;
+  var paths=[],items=[],fm={};
+  if(data&&!Array.isArray(data)&&Array.isArray(data.folders)){
+    data.folders.forEach(function(f){if(f&&typeof f==='object'&&f.id)fm[f.id]=f});
+    data.folders.forEach(function(f){
+      if(typeof f==='string'){var p=splitPath(f);if(p.length)paths.push(p)}
+      else if(f&&typeof f==='object'&&f.id){var p=[],x=f,g=0;while(x&&g++<60){p.unshift(String(x.name||'').trim());x=x.parent?fm[x.parent]:null}p=p.filter(Boolean);if(p.length)paths.push(p)}
+    });
+  }
+  arr.forEach(function(b){
+    if(!b||typeof b!=='object')return;
+    var heading=String(b.heading!=null?b.heading:(b.title!=null?b.title:'')).trim()||'Untitled';
+    var url=normUrl(b.url!=null?b.url:b.link);if(!url)return;
+    var path=[];
+    if(typeof b.folder==='string'&&b.folder){path=fm[b.folder]?(function(){var p=[],x=fm[b.folder],g=0;while(x&&g++<60){p.unshift(String(x.name||'').trim());x=x.parent?fm[x.parent]:null}return p.filter(Boolean)})():splitPath(b.folder)}
+    items.push({heading:heading,url:url,path:path,newTab:b.newTab!==false});
+  });
+  return {paths:paths,items:items};
+}
+function applyEntries(e,replace){
+  if(replace){D.folders=[];D.bookmarks=[]}
+  e.paths.forEach(function(p){ensurePath(p)});
+  var added=0,skipped=0;
+  e.items.forEach(function(it){
+    var fid=ensurePath(it.path.length?it.path:['Unsorted']);
+    var dup=D.bookmarks.some(function(b){return b.folder===fid&&b.url===it.url&&b.heading===it.heading});
+    if(dup){skipped++;return}
+    D.bookmarks.push({id:uid(),heading:it.heading,url:it.url,folder:fid,newTab:it.newTab});added++;
+  });
+  return {added:added,skipped:skipped};
+}
+
+/* ---------- persistence ---------- */
+var _chg=null;
+function save(){lsSet(K_DATA,D);clearTimeout(_chg);_chg=setTimeout(function(){try{if(window.parent!==window)window.parent.postMessage({type:'STATE_CHANGED',file:'bookmarks',at:Date.now()},'*')}catch(e){}},400)}
+function saveUi(){UI.scroll[UI.cur||'root']=window.pageYOffset||0;lsSet(K_UI,UI)}
+function load(){
+  var d=lsGet(K_DATA);
+  if(d&&Array.isArray(d.folders)&&Array.isArray(d.bookmarks)){D={folders:d.folders,bookmarks:d.bookmarks}}
+  else{
+    var old=lsGet(OLD2);if(!Array.isArray(old))old=lsGet(OLD1);
+    var of=lsGet(OLDF);
+    if(Array.isArray(old)){var e=toEntries({bookmarks:old,folders:Array.isArray(of)?of:[]});if(e)applyEntries(e,true)}
+    else if(Array.isArray(of)){var e2=toEntries({bookmarks:[],folders:of});if(e2)applyEntries(e2,true)}
+  }
+  sanitize();save();
+  var u=lsGet(K_UI);
+  if(u&&typeof u==='object'){UI.cur=u.cur||null;UI.q=String(u.q||'');UI.sel=!!u.sel;UI.picked=Array.isArray(u.picked)?u.picked:[];UI.scroll=u.scroll&&typeof u.scroll==='object'?u.scroll:{}}
+  if(UI.cur&&!fmap()[UI.cur])UI.cur=null;
+}
+
+/* ---------- navigation (browser Back goes up a folder) ---------- */
+function go(id,push){
+  UI.scroll[UI.cur||'root']=window.pageYOffset||0;
+  UI.cur=id||null;UI.q='';UI.picked=[];
+  $('bmq').value='';
+  if(push!==false)try{history.pushState({f:UI.cur},'','#'+(UI.cur||''))}catch(e){}
+  render();window.scrollTo(0,0);saveUi();
+}
+window.addEventListener('popstate',function(e){
+  var id=(e.state&&e.state.f)||(location.hash||'').slice(1)||null;
+  if(id&&!fmap()[id])id=null;
+  UI.scroll[UI.cur||'root']=window.pageYOffset||0;
+  UI.cur=id;UI.q='';UI.picked=[];$('bmq').value='';render();
+  setTimeout(function(){window.scrollTo(0,UI.scroll[UI.cur||'root']||0)},30);saveUi();
+});
+
+/* ---------- render ---------- */
+function keyOf(t,id){return t+':'+id}
+function isPicked(k){return UI.picked.indexOf(k)>-1}
+function render(){
+  var q=UI.q.trim().toLowerCase();
+  document.body.classList.toggle('x',false);
+  $('bm').classList.toggle('selmode',UI.sel);
+  $('bmqx').hidden=!UI.q;
+  var path=$('bmPath');
+  if(q){path.innerHTML='<button class="here" type="button" disabled>Search results</button>'}
+  else{
+    var h='<button type="button" data-p=""'+(UI.cur?'':' class="here"')+'>🔖 All folders</button>';
+    var p=fpath(UI.cur);
+    p.forEach(function(f,i){h+='<span class="sep">›</span><button type="button" data-p="'+esc(f.id)+'"'+(i===p.length-1?' class="here"':'')+'>'+esc(f.name)+'</button>'});
+    path.innerHTML=h;
+  }
+  var fs,bs;
+  if(q){
+    fs=D.folders.filter(function(f){return (f.name+' '+pathName(f.id)).toLowerCase().indexOf(q)>-1});
+    bs=D.bookmarks.filter(function(b){return (b.heading+' '+b.url+' '+pathName(b.folder)).toLowerCase().indexOf(q)>-1});
+  }else{
+    fs=subs(UI.cur);
+    bs=UI.cur?D.bookmarks.filter(function(b){return b.folder===UI.cur}):[];
+  }
+  $('bmInfo').textContent=(q?'Found ':'')+plural(fs.length,'folder')+' · '+plural(bs.length,'bookmark')+(q?'':(UI.cur?' here':''));
+  var html='';
+  fs.forEach(function(f){
+    var k=keyOf('f',f.id),n=countIn(f.id),sc=subs(f.id).length;
+    html+='<div class="card'+(isPicked(k)?' picked':'')+'" data-k="'+k+'" role="listitem"><span class="ck"></span>'+
+      '<div class="main" role="button" tabindex="0"><span class="ico">📁</span><div class="t"><b>'+esc(f.name)+'</b>'+
+      '<small>'+plural(n,'bookmark')+(sc?' · '+plural(sc,'folder'):'')+'</small>'+(q&&f.parent?'<small class="where">in '+esc(pathName(f.parent))+'</small>':'')+'</div></div>'+
+      '<div class="acts"><button class="ib" data-a="edit" type="button" aria-label="Edit folder">✎</button><button class="ib del" data-a="del" type="button" aria-label="Delete folder">🗑</button></div></div>';
+  });
+  bs.forEach(function(b){
+    var k=keyOf('b',b.id);
+    html+='<div class="card'+(isPicked(k)?' picked':'')+'" data-k="'+k+'" role="listitem"><span class="ck"></span>'+
+      '<a class="main" href="'+esc(b.url)+'"'+(b.newTab!==false?' target="_blank" rel="noopener noreferrer"':'')+'><span class="ico">🔗</span><div class="t"><b>'+esc(b.heading)+'</b>'+
+      '<small>'+esc(b.url)+'</small>'+(q?'<small class="where">in '+esc(pathName(b.folder))+'</small>':'')+'</div></a>'+
+      '<div class="acts"><button class="ib" data-a="edit" type="button" aria-label="Edit bookmark">✎</button><button class="ib del" data-a="del" type="button" aria-label="Delete bookmark">🗑</button></div></div>';
+  });
+  if(!html){
+    html='<div class="bm-empty">'+(q?'Nothing matches “'+esc(UI.q)+'”.':
+      (!D.folders.length?'No folders yet.<br>Tap <b>⚙ Manage</b> to make your first folder or add a bookmark.':
+       (UI.cur?'This folder is empty.<br>Tap <b>⚙ Manage</b> to add a bookmark or a folder here.':'No folders yet.')))+'</div>';
+  }
+  $('bmList').innerHTML=html;
+  var sb=$('selbar');sb.classList.toggle('hidden',!UI.sel);
+  $('selN').textContent=UI.picked.length?plural(UI.picked.length,'item')+' selected':'Tap items to select';
+  $('selMove').disabled=$('selDel').disabled=!UI.picked.length;
+}
+
+/* ---------- sheets & toast ---------- */
+var onClose=null;
+function openSheet(title,body,okLabel,onOk,danger){
+  var sh=$('sheet');
+  sh.innerHTML='<h3>'+esc(title)+'</h3><div id="sheetBody">'+body+'</div><div class="row"><button class="sc" id="shNo" type="button">'+(okLabel?'Cancel':'Close')+'</button>'+(okLabel?'<button class="'+(danger?'sd':'sp')+'" id="shOk" type="button">'+esc(okLabel)+'</button>':'')+'</div>';
+  $('overlay').classList.add('on');
+  $('shNo').onclick=closeSheet;
+  if(okLabel)$('shOk').onclick=function(){if(onOk()!==false)closeSheet()};
+  var f=sh.querySelector('input[type=text],input[type=url]');if(f&&okLabel&&window.innerWidth>700)setTimeout(function(){f.focus()},60);
+}
+function closeSheet(){$('overlay').classList.remove('on')}
+$('overlay').addEventListener('click',function(e){if(e.target===$('overlay'))closeSheet()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
+var tt;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},2400)}
+
+/* folder <select> with the whole tree, indented */
+function treeOptions(selected,exclude,rootLabel){
+  var h=rootLabel?'<option value="">'+esc(rootLabel)+'</option>':'';
+  (function walk(parent,depth){
+    subs(parent).forEach(function(f){
+      if(!(exclude&&exclude[f.id])){h+='<option value="'+esc(f.id)+'"'+(f.id===selected?' selected':'')+'>'+new Array(depth+1).join(' ')+(depth?'↳ ':'')+esc(f.name)+'</option>';walk(f.id,depth+1)}
+    });
+  })(null,0);
+  return h;
+}
+
+/* ---------- bookmark add / edit ---------- */
+function bookmarkSheet(b){
+  var editing=!!b;
+  var def=editing?b.folder:(UI.cur||(D.folders[0]&&D.folders[0].id)||'__new');
+  var h='<div class="field"><label>Title</label><input type="text" id="fT" placeholder="e.g. My favourite site" value="'+esc(editing?b.heading:'')+'"></div>'+
+    '<div class="field"><label>Link</label><input type="url" id="fU" inputmode="url" autocapitalize="off" placeholder="https://example.com" value="'+esc(editing?b.url:'')+'"></div>'+
+    '<div class="field"><label>Folder</label><select id="fF">'+treeOptions(def,null,null)+'<option value="__new"'+(def==='__new'?' selected':'')+'>＋ New folder…</option></select></div>'+
+    '<div class="field" id="fNW" hidden><label>New folder name</label><input type="text" id="fN" placeholder="Folder name"></div>'+
+    '<label class="chk"><input type="checkbox" id="fTab"'+((editing?b.newTab!==false:true)?' checked':'')+'><span>Open this link in a new tab</span></label>';
+  openSheet(editing?'Edit bookmark':'Add bookmark',h,editing?'Save':'Add',function(){
+    var t=$('fT').value.trim(),u=normUrl($('fU').value),fid=$('fF').value;
+    if(!u){toast('Please enter a valid link');return false}
+    if(!t)t=u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/.*$/,'');
+    if(fid==='__new'){var nm=$('fN').value.trim();if(!nm){toast('Please name the new folder');return false}fid=ensurePath([nm])}
+    var nt=$('fTab').checked;
+    if(editing){b.heading=t;b.url=u;b.folder=fid;b.newTab=nt}
+    else D.bookmarks.push({id:uid(),heading:t,url:u,folder:fid,newTab:nt});
+    save();render();toast(editing?'Bookmark updated':'Bookmark added');
+  });
+  var sel=$('fF'),nw=$('fNW');function sync(){nw.hidden=sel.value!=='__new'}sel.onchange=sync;sync();
+}
+
+/* ---------- folder add / rename / move ---------- */
+function folderSheet(f){
+  var editing=!!f;
+  var ex=editing?descIds(f.id):null;
+  var h='<div class="field"><label>Folder name</label><input type="text" id="gN" placeholder="e.g. Recruitment" value="'+esc(editing?f.name:'')+'"></div>'+
+    '<div class="field"><label>Inside</label><select id="gP">'+treeOptions(editing?f.parent:UI.cur,ex,'Top level (All folders)')+'</select></div>';
+  openSheet(editing?'Edit folder':'New folder',h,editing?'Save':'Create',function(){
+    var nm=$('gN').value.trim().replace(/\s+/g,' '),par=$('gP').value||null;
+    if(!nm){toast('Please enter a name');return false}
+    var clash=findFolder(par,nm);
+    if(clash&&(!editing||clash.id!==f.id)){toast('A folder with this name is already there');return false}
+    if(editing){f.name=nm;f.parent=par}else D.folders.push({id:uid(),name:nm,parent:par});
+    save();render();toast(editing?'Folder updated':'Folder created');
+  });
+}
+
+/* ---------- delete (one or many) & move many ---------- */
+function expand(keys){
+  var fids={},bids={};
+  keys.forEach(function(k){var id=k.slice(2);if(k[0]==='f'){var d=descIds(id);for(var x in d)fids[x]=1}else bids[id]=1});
+  D.bookmarks.forEach(function(b){if(fids[b.folder])bids[b.id]=1});
+  return {f:Object.keys(fids),b:Object.keys(bids)};
+}
+function deleteKeys(keys){
+  var e=expand(keys);
+  var fs={},bs={};e.f.forEach(function(x){fs[x]=1});e.b.forEach(function(x){bs[x]=1});
+  D.folders=D.folders.filter(function(f){return !fs[f.id]});
+  D.bookmarks=D.bookmarks.filter(function(b){return !bs[b.id]});
+  if(UI.cur&&!fmap()[UI.cur])UI.cur=null;
+  UI.picked=[];save();render();saveUi();
+}
+function labelFor(k){var id=k.slice(2);if(k[0]==='f'){var f=fmap()[id];return f?'📁 '+f.name:''}var b=D.bookmarks.filter(function(x){return x.id===id})[0];return b?'🔗 '+b.heading:''}
+function confirmDelete(keys){
+  var e=expand(keys),nf=e.f.length,nb=e.b.length;
+  var what=keys.length===1?'“'+esc(labelFor(keys[0]).replace(/^\S+\s/,''))+'”':plural(keys.length,'selected item');
+  var extra=(nf||nb)&&keys.some(function(k){return k[0]==='f'})?'<p class="muted" style="text-align:center">This removes '+(nf?plural(nf,'folder'):'')+(nf&&nb?' and ':'')+(nb?plural(nb,'bookmark'):'')+' in total, including everything inside the folders.</p>':'';
+  openSheet('Delete?','<p style="text-align:center;line-height:1.5">Delete '+what+'?</p>'+extra+'<p class="muted" style="text-align:center">This cannot be undone.</p>','Delete',function(){deleteKeys(keys);toast('Deleted')},true);
+}
+function moveKeys(keys){
+  var ex={},hasB=keys.some(function(k){return k[0]==='b'});
+  keys.forEach(function(k){if(k[0]==='f'){var d=descIds(k.slice(2));for(var x in d)ex[x]=1}});
+  var h='<p class="muted" style="text-align:center">Move '+plural(keys.length,'item')+' to:</p><div class="field"><select id="mvT">'+treeOptions(UI.cur,ex,hasB?null:'Top level (All folders)')+'</select></div>';
+  if(!treeOptions(null,ex,null)){toast('Make a folder first');return}
+  openSheet('Move to folder',h,'Move',function(){
+    var to=$('mvT').value||null;
+    if(hasB&&!to){toast('Choose a folder');return false}
+    keys.forEach(function(k){var id=k.slice(2);
+      if(k[0]==='f'){var f=fmap()[id];if(f)f.parent=to}
+      else{var b=D.bookmarks.filter(function(x){return x.id===id})[0];if(b)b.folder=to}});
+    UI.picked=[];save();render();saveUi();toast('Moved');
+  });
+}
+
+/* ---------- selection ---------- */
+function toggle(k){var i=UI.picked.indexOf(k);if(i>-1)UI.picked.splice(i,1);else UI.picked.push(k);render();saveUi()}
+function setSel(on){UI.sel=on;if(!on)UI.picked=[];render();saveUi()}
+function visibleKeys(){return [].map.call($('bmList').querySelectorAll('.card'),function(c){return c.dataset.k})}
+$('selAll').onclick=function(){var v=visibleKeys();UI.picked=UI.picked.length===v.length?[]:v.slice();render();saveUi()};
+$('selDone').onclick=function(){setSel(false)};
+$('selDel').onclick=function(){if(UI.picked.length)confirmDelete(UI.picked.slice())};
+$('selMove').onclick=function(){if(UI.picked.length)moveKeys(UI.picked.slice())};
+
+/* ---------- list interaction ---------- */
+$('bmList').addEventListener('click',function(e){
+  var card=e.target.closest('.card');if(!card)return;
+  var k=card.dataset.k,ab=e.target.closest('[data-a]');
+  if(ab){
+    e.preventDefault();
+    var id=k.slice(2);
+    if(ab.dataset.a==='edit'){if(k[0]==='f')folderSheet(fmap()[id]);else bookmarkSheet(D.bookmarks.filter(function(b){return b.id===id})[0])}
+    else confirmDelete([k]);
+    return;
+  }
+  if(UI.sel){e.preventDefault();toggle(k);return}
+  if(k[0]==='f'){e.preventDefault();go(k.slice(2),true)}
+  /* a bookmark is a real link: the browser opens it (new tab or same tab, as set for that bookmark) */
+});
+$('bmList').addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var m=e.target.closest('.main');if(m&&m.getAttribute('role')==='button'){e.preventDefault();m.click()}});
+$('bmPath').addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(b)go(b.dataset.p||null,true)});
+var qt;$('bmq').addEventListener('input',function(){UI.q=this.value;render();clearTimeout(qt);qt=setTimeout(saveUi,300)});
+$('bmqx').onclick=function(){UI.q='';$('bmq').value='';render();saveUi();$('bmq').focus()};
+
+/* ---------- Manage menu (everything that changes or moves your whole collection lives here, off the main page) ---------- */
+$('bmManage').onclick=function(){
+  openSheet('Manage',
+    '<div class="menu">'+
+    '<button type="button" data-m="addb"><span class="e">➕</span>Add a bookmark</button>'+
+    '<button type="button" data-m="addf"><span class="e">📁</span>New folder'+(UI.cur?' (inside this one)':'')+'</button>'+
+    '<button type="button" data-m="sel"><span class="e">☑️</span>Select many (move or delete)</button>'+
+    '<button type="button" data-m="copy"><span class="e">📋</span>Copy all as text</button>'+
+    '<button type="button" data-m="exp"><span class="e">📤</span>Export backup (JSON)</button>'+
+    '<button type="button" data-m="imp"><span class="e">📥</span>Import backup (JSON)</button>'+
+    '<button type="button" class="dng" data-m="clr"><span class="e">🗑️</span>Clear everything</button>'+
+    '</div>',null);
+  $('sheetBody').onclick=function(e){
+    var b=e.target.closest('[data-m]');if(!b)return;var m=b.dataset.m;closeSheet();
+    setTimeout(function(){
+      if(m==='addb')bookmarkSheet(null);
+      else if(m==='addf')folderSheet(null);
+      else if(m==='sel')setSel(true);
+      else if(m==='copy')copyAll();
+      else if(m==='exp')exportJson();
+      else if(m==='imp')$('impFile').click();
+      else if(m==='clr')clearAll();
+    },60);
+  };
+};
+
+function copyAll(){
+  if(!D.bookmarks.length){toast('Nothing to copy');return}
+  var out=[];
+  (function walk(parent,depth){
+    subs(parent).forEach(function(f){
+      out.push(new Array(depth+1).join('  ')+'📁 '+f.name);
+      D.bookmarks.filter(function(b){return b.folder===f.id}).forEach(function(b){out.push(new Array(depth+2).join('  ')+b.heading+': '+b.url)});
+      walk(f.id,depth+1);
+    });
+  })(null,0);
+  var text=out.join('\n');
+  function fb(){var t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(t);try{t.select();document.execCommand('copy');toast('Copied')}catch(e){toast('Could not copy')}document.body.removeChild(t)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){toast('Copied')}).catch(fb);else fb();
+}
+function exportJson(){
+  if(!D.bookmarks.length&&!D.folders.length){toast('Nothing to export');return}
+  var out={version:3,savedAt:new Date().toISOString(),folders:D.folders,bookmarks:D.bookmarks};
+  var blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='bookmarks-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url)},1500);toast('Backup downloaded');
+}
+function clearAll(){
+  if(!D.folders.length&&!D.bookmarks.length){toast('Already empty');return}
+  openSheet('Clear everything?','<p style="text-align:center;line-height:1.5">This removes all '+plural(D.folders.length,'folder')+' and '+plural(D.bookmarks.length,'bookmark')+' from this browser.</p><p class="muted" style="text-align:center">Tip: export a backup first.</p>','Clear everything',function(){D={folders:[],bookmarks:[]};UI.cur=null;UI.picked=[];UI.q='';$('bmq').value='';save();render();saveUi();toast('Cleared')},true);
+}
+$('impFile').addEventListener('change',function(e){
+  var f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    var data;try{data=JSON.parse(r.result)}catch(x){toast('That is not a valid JSON file');return}
+    var en=toEntries(data);
+    if(!en||(!en.items.length&&!en.paths.length)){toast('No bookmarks found in that file');return}
+    var mode='merge';
+    var nf={};en.items.forEach(function(i){nf[i.path.join('/')]=1});en.paths.forEach(function(p){nf[p.join('/')]=1});
+    var h='<p class="muted" style="text-align:center">Found '+plural(en.items.length,'bookmark')+' in '+plural(Object.keys(nf).length,'folder')+'.</p>'+
+      '<div class="pick sel" data-mode="merge"><span class="dot"></span><span><b>Add to what I have</b><br><small class="muted">Keeps your current bookmarks; skips duplicates.</small></span></div>'+
+      '<div class="pick" data-mode="replace"><span class="dot"></span><span><b>Replace everything</b><br><small class="muted">Your current folders and bookmarks are removed first.</small></span></div>';
+    openSheet('Import backup',h,'Import',function(){
+      var res=applyEntries(en,mode==='replace');sanitize();
+      if(UI.cur&&!fmap()[UI.cur])UI.cur=null;UI.picked=[];save();render();saveUi();
+      toast('Imported '+plural(res.added,'bookmark')+(res.skipped?' ('+res.skipped+' already there)':''));
+    });
+    $('sheetBody').onclick=function(ev){var p=ev.target.closest('[data-mode]');if(!p)return;mode=p.dataset.mode;[].forEach.call($('sheetBody').querySelectorAll('.pick'),function(x){x.classList.toggle('sel',x===p)})};
+  };
+  r.onerror=function(){toast('Could not read that file')};
+  r.readAsText(f);
+});
+
+/* ---------- remember where the visitor was ---------- */
+var st;window.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(saveUi,250)},{passive:true});
+window.addEventListener('pagehide',saveUi);
+document.addEventListener('visibilitychange',function(){if(document.hidden)saveUi()});
+window.addEventListener('storage',function(e){if(e.key===K_DATA){var d=lsGet(K_DATA);if(d&&Array.isArray(d.folders)){D={folders:d.folders,bookmarks:d.bookmarks};sanitize();if(UI.cur&&!fmap()[UI.cur])UI.cur=null;render()}}});
+
+/* ---------- optional bridge for a parent page (Drive sync) ---------- */
+window.addEventListener('message',function(e){
+  var msg=e.data;if(!msg||!msg.type)return;
+  if(msg.type==='GET_STATE'){e.source.postMessage({type:'STATE_REPLY',reqId:msg.reqId,file:'bookmarks',state:{version:3,folders:D.folders,bookmarks:D.bookmarks}},e.origin)}
+  if(msg.type==='SET_STATE'){
+    try{var en=toEntries(msg.state||{});if(en){applyEntries(en,true);sanitize();if(UI.cur&&!fmap()[UI.cur])UI.cur=null;UI.picked=[];lsSet(K_DATA,D);render()}}catch(err){console.error('[bookmarks] setState failed',err)}
+    e.source.postMessage({type:'STATE_APPLIED',reqId:msg.reqId,file:'bookmarks'},e.origin);
+  }
+});
+
+/* ---------- start ---------- */
+load();
+(function(){
+  var h=(location.hash||'').slice(1);
+  if(h&&fmap()[h])UI.cur=h;
+  $('bmq').value=UI.q;
+  try{history.replaceState({f:UI.cur},'','#'+(UI.cur||''))}catch(e){}
+  render();
+  setTimeout(function(){window.scrollTo(0,UI.scroll[UI.cur||'root']||0)},60);
+})();
+
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
+})();
+</script>
+</body>
+</html>

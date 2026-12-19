@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Quiz Studio (Private)</title>
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #121524;
+    --bg-elev: #1b2038;
+    --bg-soft: #232a47;
+    --ink: #f3ecdd;
+    --ink-muted: #b8b2a6;
+    --accent: #e5b85c;
+    --accent-ink: #161a2d;
+    --ok: #3ea375;
+    --bad: #e06b5c;
+    --border: rgba(229, 184, 92, 0.28);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  .card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    padding: 1.4rem;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.3);
+  }
+  .pill-btn {
+    border-radius: 9999px;
+    font-weight: 700;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: 0;
+    transition: transform 0.12s ease;
+    display: inline-block;
+    text-decoration: none;
+  }
+  .pill-btn:active { transform: scale(0.97); }
+  .btn-on { background: var(--accent); color: var(--accent-ink); }
+  .btn-off { background: var(--bad); color: #fff; }
+  .btn-link { background: var(--bg-soft); color: var(--ink); border: 1px solid var(--border); }
+  .state-badge {
+    display: inline-block;
+    padding: 0.25rem 0.85rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .state-on { background: var(--ok); color: #fff; }
+  .state-off { background: rgba(255,255,255,0.14); color: var(--ink-muted); }
+  pre.code-box {
+    background: rgba(0,0,0,0.38);
+    border: 1px solid var(--border);
+    border-radius: 0.9rem;
+    padding: 1rem;
+    font-size: 0.78rem;
+    overflow-x: auto;
+    white-space: pre;
+    color: #f3ecdd;
+  }
+</style>
+<!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Majid"><meta name="theme-color" content="#35205a"><script src="/pwa.js" defer></script>
+</head>
+<body class="py-10 px-4">
+
+<main class="max-w-2xl mx-auto space-y-5">
+  <header class="space-y-1">
+    <p class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">Private Control Panel</p>
+    <h1 class="text-2xl font-extrabold">MCQ Quiz Studio</h1>
+    <p class="text-sm" style="color: var(--ink-muted);">Keep this file private and unlinked from <code>quiz-app.html</code>. Only you know this address.</p>
+  </header>
+
+  <!-- Card 1: Teacher Mode Switch -->
+  <section class="card space-y-3">
+    <h2 class="text-lg font-bold">1 · Teacher tools on this device</h2>
+    <p class="text-sm">Status: <span id="statusBadge" class="state-badge state-off">checking…</span></p>
+    <p class="text-sm" style="color: var(--ink-muted);">
+      When <strong>ON</strong>, <code>quiz-app.html</code> displays an <em>Owner</em> pill and Dashboard toggle in this browser only.
+      When <strong>OFF</strong>, you see the exact same student-only view as everyone else.
+    </p>
+    <div class="flex flex-wrap gap-2 pt-1">
+      <button id="btnTurnOn" type="button" class="pill-btn btn-on">Turn ON here</button>
+      <button id="btnTurnOff" type="button" class="pill-btn btn-off">Turn OFF here</button>
+      <a href="quiz-app.html" class="pill-btn btn-link">Open quiz-app.html →</a>
+    </div>
+  </section>
+
+  <!-- Card 2: Google Apps Script Sync Setup -->
+  <section class="card space-y-3">
+    <h2 class="text-lg font-bold">2 · Google Apps Script Setup (Optional Sync)</h2>
+    <p class="text-sm" style="color: var(--ink-muted);">
+      Use this free Google Apps Script to collect all student submissions into a single <code>mcq-results.json</code> file in your Google Drive.
+    </p>
+    <ol class="text-sm space-y-1.5 list-decimal pl-5" style="color: var(--ink-muted);">
+      <li>Open <strong>script.google.com</strong> signed in to your Google account → <strong>New project</strong>.</li>
+      <li>Replace the editor content with the script below. Change <code>CHANGE-THIS-KEY</code> to your own password.</li>
+      <li>Click <strong>Deploy → New deployment</strong> → type <strong>Web app</strong> → Execute as: <strong>Me</strong> → Who has access: <strong>Anyone</strong> → Deploy.</li>
+      <li>Copy the <strong>Web app URL</strong> (ending in <code>/exec</code>).</li>
+      <li>Open <code>quiz-app.html</code> (with teacher tools ON) → <strong>Dashboard → Sync Settings</strong> → paste the URL and your <code>READ_KEY</code> → <strong>Save &amp; Test Connection</strong>.</li>
+    </ol>
+    <div class="pt-1">
+      <button id="btnCopyScript" type="button" class="pill-btn btn-on">Copy the script</button>
+    </div>
+    <pre class="code-box" id="gasScript">// MCQ Quiz results collector — paste into Google Apps Script
+var READ_KEY = 'CHANGE-THIS-KEY';
+var FILE_NAME = 'mcq-results.json';
+
+function store_() {
+  var it = DriveApp.getFilesByName(FILE_NAME);
+  return it.hasNext()
+    ? it.next()
+    : DriveApp.createFile(FILE_NAME, '{"submissions":[]}', 'application/json');
+}
+
+function out_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var inc = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    if (!inc || !inc.name || !Array.isArray(inc.answers)) {
+      return out_({ ok: false, error: 'Invalid submission payload' });
+    }
+    var f = store_();
+    var db = JSON.parse(f.getBlob().getDataAsString() || '{"submissions":[]}');
+    db.submissions = db.submissions || [];
+    db.submissions.push(inc);
+    f.setContent(JSON.stringify(db));
+    return out_({ ok: true });
+  } catch (err) {
+    return out_({ ok: false, error: String(err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function doGet(e) {
+  if (!e || !e.parameter || e.parameter.k !== READ_KEY) {
+    return out_({ ok: false, error: 'Wrong or missing READ_KEY' });
+  }
+  var db = JSON.parse(store_().getBlob().getDataAsString() || '{"submissions":[]}');
+  db.ok = true;
+  return out_(db);
+}</pre>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'mcq_owner';
+  function isOn() {
+    try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+  }
+  function paint() {
+    var on = isOn();
+    var el = document.getElementById('statusBadge');
+    el.textContent = on ? 'ON — teacher view enabled here' : 'OFF — student view only';
+    el.className = 'state-badge ' + (on ? 'state-on' : 'state-off');
+  }
+  document.getElementById('btnTurnOn').onclick = function () {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    paint();
+  };
+  document.getElementById('btnTurnOff').onclick = function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    paint();
+  };
+  document.getElementById('btnCopyScript').onclick = function () {
+    var btn = this;
+    var text = document.getElementById('gasScript').textContent;
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      btn.textContent = 'Copied ✓';
+      setTimeout(function () { btn.textContent = 'Copy the script'; }, 1800);
+    } catch (e) {}
+    document.body.removeChild(ta);
+  };
+  paint();
+})();
+</script>
+</body>
+</html>
