@@ -1,11 +1,12 @@
 /* Keeps what a visitor opens inside their own browser, so the site loads fast and still opens offline.
    Pages & data (html/json): fresh from the network first, saved copy if the network is slow or gone.
    Styles, scripts, fonts, images: saved copy instantly, refreshed quietly in the background. */
-var V='mm-site-v2';
-var CORE=['/','/','/site.css','/site.js','/poetry/poetry.css','/poetry/poetry.js','/site-index.json','/updates.json','/poetry/PoetryConfig.json',
+var V='mm-site-v3';
+var CORE=['/','/offline.html','/manifest.webmanifest','/pwa.js','/feed.js','/icons/icon-192.png','/icons/icon-512.png','/icons/apple-touch-icon.png','/site.css','/site.js','/poetry/poetry.css','/poetry/poetry.js','/site-index.json','/updates.json','/poetry/PoetryConfig.json',
   '/fonts/cormorant-garamond-latin-600-normal.woff2','/fonts/cormorant-garamond-latin-700-normal.woff2','/fonts/cormorant-garamond-latin-600-italic.woff2',
   '/fonts/newsreader-latin-400-normal.woff2','/fonts/newsreader-latin-400-italic.woff2','/fonts/newsreader-latin-700-normal.woff2',
-  '/fonts/inter-latin-600-normal.woff2','/fonts/inter-latin-700-normal.woff2'];
+  '/fonts/inter-latin-600-normal.woff2','/fonts/inter-latin-700-normal.woff2',
+  '/poetry/PoetrySection.html','/math/MathsPracticeLibrary.html','/english/English%20Study%20Material.html','/apps/apps.html','/MyResume.html'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(V).then(function(c){return Promise.all(CORE.map(function(u){return c.add(u).catch(function(){})}))}).then(function(){return self.skipWaiting()}));
 });
@@ -21,7 +22,7 @@ function networkFirst(req){
       if(!done){done=true;resolve(res)}
     }).catch(function(){
       clearTimeout(timer);
-      caches.match(req).then(function(m){if(!done){done=true;resolve(m||new Response('You are offline, and this page has not been opened before.',{status:503,headers:{'Content-Type':'text/plain'}}))}});
+      caches.match(req).then(function(m){if(!done){done=true;if(m||req.mode!=='navigate'){resolve(m||new Response('You are offline, and this page has not been opened before.',{status:503,headers:{'Content-Type':'text/plain'}}))}else{caches.match('/offline.html').then(function(o){resolve(o||new Response('You are offline, and this page has not been opened before.',{status:503,headers:{'Content-Type':'text/plain'}}))})}}});
     });
   });
 }

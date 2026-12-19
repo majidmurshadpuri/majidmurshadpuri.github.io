@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#35205a">
+<meta name="robots" content="noindex">
+<title>You're offline | Majid Murshadpuri</title>
+<style>
+html,body{margin:0;height:100%}
+body{display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#35205a,#1d2a52);color:#f3ecd9;font-family:Georgia,'Times New Roman',serif;text-align:center}
+.card{max-width:30rem}
+.mark{font-size:3rem;color:#d9b45a;margin-bottom:6px}
+h1{font-size:clamp(1.8rem,6vw,2.4rem);margin:0 0 12px}
+p{font-size:1.1rem;line-height:1.7;margin:0 0 10px;color:#e6dcc2}
+a,button{display:inline-block;margin-top:14px;font:700 .95rem system-ui,sans-serif;color:#1a2140;background:#d9b45a;border:0;border-radius:999px;padding:12px 26px;text-decoration:none;cursor:pointer}
+</style>
+<!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Majid"><script src="/pwa.js" defer></script>
+</head>
+<body>
+<div class="card">
+  <div class="mark">✿</div>
+  <h1>You're offline</h1>
+  <p>This page hasn't been opened on this device before, so it isn't saved yet. Pages you have visited still open without internet.</p>
+  <a href="/">Go to the home page</a>
+  <button type="button" onclick="location.reload()">Try again</button>
+</div>
+</body>
+</html>
