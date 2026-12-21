@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>My Progress Page | Majid Murshadpuri</title>
+<meta name="description" content="Sign in with your ID and password, take the quizzes your teacher has set, and see your score — Maths Practice Library by Majid Murshadpuri.">
+<meta name="author" content="Majid Murshadpuri">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#35205a">
+<link rel="canonical" href="https://majidmurshadpuri.github.io/math/myprogress/my_progress_page.html">
+<link rel="stylesheet" href="/site.css?v=6dccdbcf" />
+<style>
+.cm{font-size:16px}
+.cm main{max-width:900px}
+.cm .cm-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.cm .cm-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cm .cm-pill{font-family:var(--sans);font-size:.7em;font-weight:700;padding:.3em .9em;border-radius:999px;background:var(--saffron);color:#1a2140;text-transform:uppercase;letter-spacing:.06em}
+.cm .cm-pill.owner{background:#4fae83;color:#fff}
+.cm .hbtn{background:var(--paper);border:1px solid var(--gold-line);color:var(--ink);min-width:40px;height:40px;padding:0 .9em;border-radius:20px;font:700 .85em var(--sans);cursor:pointer;box-shadow:0 4px 12px var(--shadow)}
+.cm .hbtn:active{transform:scale(.95)}
+.cm .hidden{display:none!important}
+.cm #app{display:flex;flex-direction:column;gap:.9em;margin-top:12px;font-family:var(--serif)}
+.cm .card{background:rgba(255,255,255,.07);border:1px solid var(--gold-line);border-radius:20px;padding:1.1em;box-shadow:0 8px 22px var(--shadow);display:flex;flex-direction:column;gap:.9em}
+.cm .card h2{font-family:var(--hand);font-weight:700;font-size:1.5em;color:var(--ink);line-height:1.2}
+.cm .muted{color:var(--ink-soft);font-size:.92em;line-height:1.5}
+.cm .banner{background:rgba(217,180,90,.14);border:1px solid var(--gold-line);color:var(--ink);border-radius:14px;padding:.75em 1em;font-size:.92em;line-height:1.5}
+.cm .banner code,.cm code{background:rgba(0,0,0,.3);padding:1px 6px;border-radius:6px;color:var(--glow);font-size:.9em}
+.cm .field{display:flex;flex-direction:column;gap:.35em}
+.cm .field label{font:700 .72em var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.cm input,.cm select,.cm textarea{width:100%;padding:.75em .9em;border-radius:14px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.09);font:inherit;font-size:1em;outline:none;color:var(--ink)}
+.cm input::placeholder,.cm textarea::placeholder{color:rgba(242,233,214,.45)}
+.cm input:focus,.cm select:focus,.cm textarea:focus{border-color:var(--saffron);box-shadow:0 0 0 3px rgba(217,180,90,.22)}
+.cm select option,.cm select optgroup{background:#1d2a52;color:#f2e9d6}
+.cm .row2{display:grid;grid-template-columns:1fr 1fr;gap:.7em}
+.cm .btn{border:1.5px solid var(--gold-line);background:transparent;color:var(--saffron);padding:.6em 1.2em;border-radius:999px;font:700 .9em var(--sans);cursor:pointer;margin:0;display:inline-block;width:auto;text-decoration:none}
+.cm .btn:active{transform:scale(.97)}
+.cm .btn.primary{background:var(--saffron);border-color:var(--saffron);color:#1a2140}
+.cm .btn.danger{color:#ff8a76;border-color:rgba(255,138,118,.5)}
+.cm .btn.small{padding:.4em .9em;font-size:.78em}
+.cm .btn:disabled{opacity:.4;pointer-events:none}
+.cm .bar{display:flex;gap:.5em;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cm .bar.nowrap{flex-wrap:nowrap}
+.cm .chip{display:inline-block;background:rgba(255,255,255,.13);color:var(--ink-soft);padding:.15em .55em;border-radius:7px;font:700 .68em var(--sans);letter-spacing:.03em}
+.cm .list{display:flex;flex-direction:column;gap:.6em}
+.cm .item{display:flex;align-items:center;justify-content:space-between;gap:.5em;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:.7em .9em;flex-wrap:wrap}
+.cm .item.clickable{cursor:pointer}
+.cm .item.clickable:hover{border-color:var(--gold-line)}
+.cm .item.active{border-color:var(--saffron);background:rgba(217,180,90,.14)}
+.cm .item .t{flex:1 1 11em;min-width:0;font-size:1em;display:flex;align-items:center;flex-wrap:wrap;gap:.4em;word-break:break-word}
+.cm .donebtn{background:rgba(255,255,255,.13);border:none;padding:.45em .9em;border-radius:999px;font:700 .78em var(--sans);color:var(--ink-soft);cursor:pointer;white-space:nowrap}
+.cm .donebtn.done{background:#2f8a62;color:#fff}
+.cm .bar-bg{height:8px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden;width:100%;margin-bottom:.35em}
+.cm .bar-fill{height:100%;background:linear-gradient(90deg,var(--saffron),var(--glow));transition:width .3s}
+.cm .tabs{display:flex;gap:.45em}
+.cm .tab{flex:1;padding:.65em;border:1px solid var(--gold-line);border-radius:14px;background:rgba(255,255,255,.07);color:var(--ink-soft);font:700 .9em var(--sans);cursor:pointer}
+.cm .tab.on{background:var(--saffron);color:#1a2140;border-color:var(--saffron)}
+.cm .frame-wrap{background:#fff;border:1px solid var(--gold-line);border-radius:20px;overflow:hidden;color:#1e293b;box-shadow:0 8px 22px var(--shadow)}
+.cm .frame-head{display:flex;justify-content:space-between;align-items:center;padding:.65em 1em;border-bottom:1px solid #e2e8f0;gap:.5em;font:700 .92em var(--sans);background:#f8fafc}
+.cm .frame-head .btn{color:#2563eb;border-color:#cbd5e1;background:#fff}
+.cm .frame-wrap iframe{width:100%;height:560px;border:none;display:block;background:#fff}
+.cm .overlay{position:fixed;inset:0;background:rgba(8,12,30,.72);display:flex;align-items:flex-end;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .2s}
+.cm .overlay.on{opacity:1;pointer-events:auto}
+.cm .sheet{background:var(--paper);color:var(--ink);border:1px solid var(--gold-line);border-bottom:0;width:100%;max-width:540px;border-radius:24px 24px 0 0;padding:1.3em;padding-bottom:max(1.3em,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:.9em;max-height:88vh;overflow-y:auto}
+.cm .sheet h3{text-align:center;font-family:var(--hand);font-size:1.5em;font-weight:700}
+.cm .sheet .acts{display:flex;gap:.65em}
+.cm .sheet .acts button{flex:1;padding:.8em;border-radius:999px;border:none;font:700 .95em var(--sans);cursor:pointer}
+.cm .sc{background:rgba(255,255,255,.14);color:var(--ink)}.cm .sp{background:var(--saffron);color:#1a2140}.cm .sd{background:#d9604b;color:#fff}
+.cm .pick{display:flex;align-items:center;gap:.6em;padding:.65em .85em;border:1.5px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.06);cursor:pointer;font-size:.95em}
+.cm .pick.sel{border-color:var(--saffron);background:rgba(217,180,90,.15)}
+.cm .pick .ck{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.4);flex-shrink:0}
+.cm .pick.sel .ck{background:var(--saffron);border-color:var(--saffron)}
+.cm .toast{position:fixed;bottom:1.2em;left:50%;transform:translateX(-50%) translateY(100px);background:var(--saffron);color:#1a2140;font:700 .85em var(--sans);padding:.7em 1.3em;border-radius:999px;z-index:2000;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;box-shadow:0 8px 22px var(--shadow)}
+.cm .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.cm .sel-wrap{flex:1;min-width:0}
+.cm .pbar{flex:1 1 100%;height:7px;background:rgba(255,255,255,.14);border-radius:4px;overflow:hidden}
+.cm .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--saffron),var(--glow));border-radius:4px}
+.cm .pbar.full i{background:#4fae83}
+.cm .st{display:inline-block;font:700 .66em var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:.2em .6em;border-radius:7px}
+.cm .st.all{background:#2f8a62;color:#fff}.cm .st.partial{background:#d9b45a;color:#1a2140}.cm .st.notstarted{background:rgba(255,255,255,.16);color:var(--ink-soft)}.cm .st.none{background:rgba(255,255,255,.08);color:var(--ink-soft)}
+.cm .sumrow{display:flex;gap:.45em;flex-wrap:wrap}
+.cm .sumrow .chipb{border:1px solid var(--gold-line);background:rgba(255,255,255,.07);color:var(--ink);border-radius:999px;padding:.35em .85em;font:700 .78em var(--sans);cursor:pointer}
+.cm .sumrow .chipb.on{background:var(--saffron);color:#1a2140;border-color:var(--saffron)}
+.cm details.sub{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em .8em;background:rgba(255,255,255,.04)}
+.cm details.sub summary{cursor:pointer;font:700 .9em var(--sans);color:var(--saffron)}
+.cm .wrow{padding:.55em 0;border-bottom:1px dashed rgba(255,255,255,.14);display:flex;flex-direction:column;gap:.3em}
+.cm .tagrow{display:flex;gap:.35em;flex-wrap:wrap}
+.cm .tagbtn{border:1.5px solid rgba(255,255,255,.28);background:transparent;color:var(--ink-soft);border-radius:999px;padding:.35em .85em;font:700 .78em var(--sans);cursor:pointer}
+.cm .tagbtn.fast.on{background:#2f8a62;border-color:#2f8a62;color:#fff}.cm .tagbtn.avg.on{background:#d9b45a;border-color:#d9b45a;color:#1a2140}.cm .tagbtn.slow.on{background:#d9604b;border-color:#d9604b;color:#fff}
+.cm .lrn{flex-direction:column;align-items:stretch;gap:.45em}
+.cm .small{font-size:.82em}
+
+.cm #sheetBody{display:flex;flex-direction:column;gap:.9em}
+.cm .sheet .acts button:disabled{opacity:.4;cursor:not-allowed}
+.cm .rules{list-style:none;display:flex;flex-direction:column;gap:.6em;padding:0;font-size:.95em;line-height:1.5}
+.cm .rules li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.6em .8em}
+.cm #mpFloat{position:fixed;left:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:900;background:#1a2140;color:#fff;border:1.5px solid var(--saffron);border-radius:999px;padding:.5em 1.1em;font:800 1em var(--sans);box-shadow:0 8px 22px var(--shadow);font-variant-numeric:tabular-nums}
+.cm #mpFloat.low{background:#b42318;border-color:#ff8a76}
+</style>
+<!-- pwa --><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Majid"><script src="/pwa.js" defer></script>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="stars" id="stars"></div>
+</div>
+
+<header class="top">
+  <div class="mark-wrap"><a class="mark" href="/">Majid Murshadpuri ✿</a></div>
+  <div class="top-actions">
+    <button class="round burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <button class="round d-close" id="drawerClose" type="button" aria-label="Close menu">✕</button>
+  <h3>Come on in 🚪</h3>
+  <p class="small">The little doors of this website.</p>
+  <a class="d-link d-home" href="/"><span class="e">🏡</span> Home</a><a class="d-link d-about" href="/MyResume.html"><span class="e">🌻</span> About Me</a><details class="d-more" open><summary><span class="e">🚪</span> More rooms</summary><a class="d-link d-poetry" href="/poetry/PoetrySection.html"><span class="e">🪶</span> Poetry Section</a><a class="d-link d-maths cur" href="/math/MathsPracticeLibrary.html"><span class="e">🧮</span> Maths Practice Library</a><a class="d-link d-eng" href="/english/English%20Study%20Material.html"><span class="e">📝</span> English Study Material</a><a class="d-link d-apps" href="/apps/apps.html"><span class="e">🧰</span> Tools &amp; Apps Studio</a></details>
+  <div class="foot">made with curiosity ✿</div>
+</aside>
+
+<div class="cm" id="cm">
+<main>
+  <section class="hero">
+    <nav class="crumbs" aria-label="You are here"><a href="/">Home</a><span class="sep">›</span><a href="/math/MathsPracticeLibrary.html">Maths Practice Library</a><span class="sep">›</span><span aria-current="page">My Progress Page</span></nav>
+    <p class="hi">My progress page <span class="wave">📈</span></p>
+    <span class="pill">Quizzes</span>
+    <p class="lede">Sign in with the ID and password your teacher gave you. Take the quizzes set for you and see your score. Some quizzes are timed, and your teacher decides whether you can try again.</p>
+  </section>
+
+  <div class="cm-bar">
+    <span class="cm-pill" id="modePill">Student</span>
+    <div class="cm-tools">
+      <button class="hbtn" id="fontDec" type="button" aria-label="Smaller text">A-</button>
+      <button class="hbtn" id="fontInc" type="button" aria-label="Larger text">A+</button>
+      <button class="hbtn hidden" id="setupBtn" type="button" title="Setup">⚙ Setup</button>
+      <button class="hbtn hidden" id="syncBtn" type="button" title="Reload from Google">⟳</button>
+      <button class="hbtn hidden" id="switchBtn" type="button">👤 Switch</button>
+      <button class="hbtn hidden" id="outBtn" type="button">Sign out</button>
+    </div>
+  </div>
+  <div id="app"></div>
+</main>
+
+<footer>
+  <div class="hearts">✿ ✿ ✿</div>
+  <small>Majid Murshadpuri · Hapur, Uttar Pradesh, India.</small>
+</footer>
+
+<div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
+<div id="mpFloat" class="hidden" aria-hidden="true"></div>
+<div class="toast" id="toast"></div>
+</div>
+
+<script src="/site.js?v=390fabdf" defer></script>
+<script>
+(function(){
+'use strict';
+const CONFIG_URL = '/math/myprogress/my-progress-config.json';
+const SERVER_TXT = '/math/myprogress/my-progress-server.gs.txt';
+const DEFAULT_QUIZ = '/math/myprogress/subtraction-quiz.html';
+const isOwner = (function(){ try { return localStorage.getItem('cm_owner') === '1'; } catch(e){ return false; } })();
+
+function lsGet(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
+function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+const $ = id => document.getElementById(id);
+const app = $('app');
+function esc(s){ const d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+let toastT; function toast(m){ const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2800); }
+const nid = s => String(s || '').trim().toLowerCase();
+function when(t){ return t ? new Date(t).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''; }
+function pct(a, b){ return b ? Math.round(a / b * 100) : 0; }
+
+/* font */
+let font = lsGet('mp_font', 100);
+function applyFont(){ $('cm').style.fontSize = (font / 100 * 16) + 'px'; }
+$('fontDec').onclick = () => { if (font > 70) { font -= 10; lsSet('mp_font', font); applyFont(); } };
+$('fontInc').onclick = () => { if (font < 200) { font += 10; lsSet('mp_font', font); applyFont(); } };
+applyFont();
+
+/* sheet */
+function openSheet(title, body, okLabel, onOk, danger){
+  $('sheet').innerHTML = '<h3>' + esc(title) + '</h3><div id="sheetBody">' + body + '</div><div class="acts"><button class="sc" id="shCancel">' + (okLabel ? 'Cancel' : 'Close') + '</button>' + (okLabel ? '<button class="' + (danger ? 'sd' : 'sp') + '" id="shOk">' + esc(okLabel) + '</button>' : '') + '</div>';
+  $('overlay').classList.add('on'); $('shCancel').onclick = closeSheet;
+  if (okLabel) $('shOk').onclick = () => { if (onOk() !== false) closeSheet(); };
+}
+function closeSheet(){ $('overlay').classList.remove('on'); }
+$('overlay').addEventListener('click', e => { if (e.target === $('overlay')) closeSheet(); });
+
+/* ---------- talking to the Google script ---------- */
+let SERVER = '';
+async function loadServerUrl(){
+  let u = '';
+  try { const r = await fetch(CONFIG_URL + '?cb=' + Date.now(), { cache: 'no-store' }); if (r.ok) u = ((await r.json()).scriptUrl || '').trim(); } catch (e) {}
+  if (!u && isOwner) u = (lsGet('mp_url', '') || '').trim();
+  SERVER = u; return u;
+}
+async function api(body){
+  if (!SERVER) throw new Error('The progress service is not connected yet');
+  const r = await fetch(SERVER, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(body), redirect: 'follow' });
+  let j; try { j = JSON.parse(await r.text()); } catch (e) { throw new Error('Could not read the reply from Google (is the script deployed for “Anyone”?)'); }
+  if (!j || !j.ok) throw new Error((j && j.error) || 'Request failed');
+  return j;
+}
+
+/* =====================================================================
+   STUDENT
+   ===================================================================== */
+const sess = { cred: lsGet('mp_cred', null), name: '', quizzes: [], offline: false, frameQ: null, seed: 0, tuAt: 0 };
+const LS_Q = 'mp_queue';
+const ck = () => 'mp_cache_' + nid(sess.cred && sess.cred.id);
+const profiles = () => lsGet('mp_profiles', []);
+function addProfile(c, name){ const l = profiles().filter(x => nid(x.id) !== nid(c.id)); l.push({ id: c.id, pass: c.pass, name: name || c.id }); lsSet('mp_profiles', l); }
+function dropProfile(id){ lsSet('mp_profiles', profiles().filter(x => nid(x.id) !== nid(id))); lsDel('mp_cache_' + nid(id)); }
+function switchTo(p){ closeSheet(); sess.cred = { id: p.id, pass: p.pass }; lsSet('mp_cred', sess.cred); sess.frameQ = null; sess.name = p.name || ''; sess.quizzes = []; sess.offline = false;
+  const c = lsGet(ck(), null); if (c) { sess.name = c.name; sess.quizzes = c.quizzes; } renderHome(); resumeActive(); refreshStudent(false).then(resumeActive); }
+function sendQueued(){
+  const q = lsGet(LS_Q, []); if (!q.length || !sess.cred) return Promise.resolve();
+  const item = q[0];
+  return api({ a: 'submit', id: item.id, pass: item.pass, qid: item.qid, attempt: item.attempt }).then(j => {
+    const rest = lsGet(LS_Q, []).filter(x => x.attempt.aid !== item.attempt.aid); lsSet(LS_Q, rest);
+    if (sess.cred && item.id === sess.cred.id) { sess.quizzes = j.quizzes; lsSet(ck(), { name: j.name, quizzes: j.quizzes }); }
+    return sendQueued();
+  }).catch(() => {});
+}
+async function studentStart(){
+  $('modePill').textContent = 'Student';
+  await loadServerUrl();
+  if (!sess.cred) return renderLogin();
+  if (!profiles().some(x => nid(x.id) === nid(sess.cred.id))) addProfile(sess.cred, (lsGet('mp_cache', null) || {}).name);
+  const c = lsGet(ck(), null) || lsGet('mp_cache', null);
+  if (c) { sess.name = c.name; sess.quizzes = c.quizzes; }
+  renderHome(true);
+  startWatching();
+  resumeActive();
+  await refreshStudent(false);
+  resumeActive();
+}
+async function refreshStudent(announce){
+  try {
+    await sendQueued();
+    const j = await api({ a: 'login', id: sess.cred.id, pass: sess.cred.pass });
+    sess.name = j.name; sess.quizzes = j.quizzes; sess.offline = false; lsSet(ck(), { name: j.name, quizzes: j.quizzes });
+    if (announce) toast('Updated');
+  } catch (e) {
+    if (/Wrong ID/.test(e.message)) { dropProfile(sess.cred.id); lsDel('mp_cred'); sess.cred = null; toast('Please sign in again'); return renderLogin(); }
+    sess.offline = true;
+  }
+  if (!sess.frameQ) renderHome();
+}
+function renderLogin(msg){
+  $('outBtn').classList.add('hidden'); $('switchBtn').classList.toggle('hidden', !profiles().length);
+  app.innerHTML = '<div class="card"><h2>👋 Sign in</h2><p class="muted">Use the ID and password your teacher gave you. This phone will remember you.</p>' +
+    (msg ? '<div class="banner">' + esc(msg) + '</div>' : '') +
+    '<div class="field"><label>Your ID</label><input id="lgId" autocomplete="username" autocapitalize="none" spellcheck="false"></div>' +
+    '<div class="field"><label>Password</label><input id="lgPw" type="password" autocomplete="current-password"></div>' +
+    '<button class="btn primary" id="lgGo">Sign in</button>' + (sess.cred ? '<button class="btn" id="lgBack">← Back</button>' : '') + (SERVER ? '' : '<div class="banner">The progress service has not been connected yet. Please tell your teacher.</div>') + '</div>';
+  const go = async () => {
+    const id = $('lgId').value, pw = $('lgPw').value; if (!id.trim() || !pw) { toast('Enter your ID and password'); return; }
+    $('lgGo').disabled = true; $('lgGo').textContent = 'Signing in…';
+    try {
+      const j = await api({ a: 'login', id: id, pass: pw });
+      sess.cred = { id: id.trim(), pass: pw }; lsSet('mp_cred', sess.cred); addProfile(sess.cred, j.name); sess.frameQ = null;
+      sess.name = j.name; sess.quizzes = j.quizzes; lsSet(ck(), { name: j.name, quizzes: j.quizzes });
+      renderHome(); resumeActive();
+    } catch (e) { renderLogin(e.message); }
+  };
+  if ($('lgBack')) $('lgBack').onclick = () => renderHome();
+  $('lgGo').onclick = go; $('lgPw').onkeydown = e => { if (e.key === 'Enter') go(); };
+}
+function renderHome(){
+  $('outBtn').classList.remove('hidden'); $('syncBtn').classList.remove('hidden'); $('switchBtn').classList.remove('hidden');
+  const qs = sess.quizzes;
+  app.innerHTML = '<div class="card"><div class="bar"><div><h2>' + esc(sess.name) + '</h2><span class="muted">' + qs.length + ' quiz' + (qs.length === 1 ? '' : 'zes') + ' set for you</span></div></div>' +
+    (sess.offline ? '<div class="banner">You are offline. Showing what this phone last saw. Any quiz you finish will be sent when you are back online.</div>' : '') +
+    (lsGet(LS_Q, []).length ? '<div class="banner">Some of your results are saved on this phone and will be sent to your teacher automatically.</div>' : '') +
+    '<div class="list">' + (qs.length ? qs.map(z => {
+      const at = z.attempts || [], best = at.reduce((m, x) => Math.max(m, pct(x.score, x.total)), 0), last = at[at.length - 1];
+      const run = getRun(z.id), lim = zLimit(z), ok = canStart(z), live = !!run || ok;
+      return '<div class="item' + (live ? ' clickable' : '') + '"' + (live ? ' data-start="' + esc(z.id) + '"' : '') + '><span class="t">' + esc(z.title) +
+        (run ? ' <span class="chip">⏳ In progress</span>' + (run.deadline ? ' <span class="chip" data-left="' + esc(z.id) + '"></span>' : '') : (at.length ? ' <span class="chip">' + at.length + ' attempt' + (at.length > 1 ? 's' : '') + '</span>' : ' <span class="chip">new</span>')) +
+        (lim && !(run && run.deadline) ? ' <span class="chip">⏱ ' + lim + ' min</span>' : '') + (!zCanRetry(z) ? ' <span class="chip">🔒 one try</span>' : '') + '</span>' +
+        (last ? '<span class="muted small">Last: ' + last.score + ' / ' + last.total + ' · Best: ' + best + '%</span>' : '') +
+        (live ? '<button class="btn small primary" data-start="' + esc(z.id) + '">' + (run ? '▶ Resume' : at.length ? '🔁 Try again' : '▶ Start') + '</button>'
+              : '<span class="muted small" style="flex:1 1 100%">✓ Done. Retry is not allowed — ask your teacher if you need another try.</span>') + '</div>';
+    }).join('') : '<div class="item" style="justify-content:center"><span class="muted">No quiz has been set for you yet.</span></div>') + '</div></div>';
+  app.onclick = e => { const b = e.target.closest('[data-start]'); if (b) clickQuiz(b.dataset.start); };
+  paintTimer();
+}
+$('outBtn').onclick = () => openSheet('Sign out ' + esc(sess.name || '') + '?', '<p class="muted" style="text-align:center">You will need this ID and password to sign in again on this phone.</p>', 'Sign out', () => {
+  dropProfile(sess.cred.id); lsDel('mp_cred'); sess.cred = null; sess.quizzes = []; sess.frameQ = null; $('syncBtn').classList.add('hidden');
+  const rest = profiles(); if (rest.length) { switchTo(rest[0]); toast('Signed out. Now showing ' + rest[0].name); } else renderLogin();
+}, true);
+function openSwitch(){
+  const cur = sess.cred && nid(sess.cred.id), l = profiles();
+  openSheet('Switch student', '<div class="list">' + l.map(p => '<div class="item clickable' + (nid(p.id) === cur ? ' active' : '') + '" data-sw="' + esc(p.id) + '"><span class="t">' + esc(p.name) + ' <span class="chip">' + esc(p.id) + '</span>' + (nid(p.id) === cur ? ' <span class="chip">current</span>' : '') + '</span></div>').join('') +
+    '</div><button class="btn primary" id="swAdd" style="width:100%">＋ Sign in as another student</button>', null);
+  $('sheetBody').onclick = e => {
+    if (e.target.closest('#swAdd')) { closeSheet(); sess.frameQ = null; renderLogin(); return; }
+    const it = e.target.closest('[data-sw]'); if (!it) return; const p = l.find(x => x.id === it.dataset.sw); if (p && nid(p.id) !== cur) switchTo(p); else closeSheet();
+  };
+}
+$('switchBtn').onclick = openSwitch;
+$('syncBtn').onclick = () => { if (isOwner) ownerLoad(true); else refreshStudent(true); };
+
+/* ---------- timed quizzes: one "run" per quiz is kept on this phone, so the clock keeps going even if the page is closed ---------- */
+const runKey = qid => 'mp_run_' + nid(sess.cred && sess.cred.id) + '_' + qid;
+const getRun = qid => sess.cred ? lsGet(runKey(qid), null) : null;
+const setRun = (qid, r) => { if (sess.cred) lsSet(runKey(qid), r); };
+const delRun = qid => { if (sess.cred) lsDel(runKey(qid)); };
+const newSeed = () => ((Math.random() * 4294967296) >>> 0) || 1;
+const newAid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const zLimit = z => Math.max(0, Math.round(Number(z && z.limit) || 0));
+const zCanRetry = z => !z || z.retry !== false;
+const canStart = z => !(z.attempts || []).length || zCanRetry(z);
+function fmt(ms){ const t = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); }
+function paintTimer(){
+  const f = $('mpFloat'); if (!f) return;
+  const run = sess.frameQ ? getRun(sess.frameQ) : null;
+  if (run && run.deadline) { const left = run.deadline - Date.now(); f.textContent = '⏱ ' + fmt(left); f.classList.toggle('low', left <= 60000); f.classList.remove('hidden'); }
+  else f.classList.add('hidden');
+  document.querySelectorAll('[data-left]').forEach(el => { const r = getRun(el.dataset.left); if (r && r.deadline) el.textContent = '⏱ ' + fmt(r.deadline - Date.now()) + ' left'; });
+}
+function frameUrl(z, seed){ return z.url + (z.url.indexOf('?') >= 0 ? '&' : '?') + 'studentId=' + encodeURIComponent(sess.cred.id) + '&seed=' + seed; }
+
+/* tapping a quiz: resume a running one, otherwise ask the student to confirm the rules first */
+function clickQuiz(qid){
+  const z = sess.quizzes.find(x => x.id === qid); if (!z) return;
+  if (getRun(qid)) return resumeRun(z);
+  if (!canStart(z)) { toast('Your teacher has not allowed another try for this quiz'); return; }
+  showRules(z);
+}
+function showRules(z){
+  const lim = zLimit(z), n = (z.attempts || []).length, li = [];
+  li.push(lim ? '⏱ You have <b>' + lim + ' minute' + (lim === 1 ? '' : 's') + '</b>. The clock starts when you tap Start, and it does <b>not</b> stop if you close the page or leave the app.' : '⏱ This quiz has no time limit.');
+  li.push('🔄 If you close the page, switch tabs or leave the app and then come back, <b>your questions will change</b> and your earlier answers are lost.');
+  li.push('✅ Answer every question, then tap Submit.' + (lim ? ' When the time is over, the quiz is submitted by itself and any unanswered question counts as wrong.' : ''));
+  li.push('📤 Your score and answers are sent to your teacher.');
+  li.push(zCanRetry(z) ? '🔁 You may try this quiz again after you finish.' : '🔒 You can take this quiz <b>only once</b>. Your teacher can allow another try.');
+  openSheet('Before you start', '<p class="muted" style="text-align:center"><b>' + esc(z.title) + '</b>' + (n ? ' · attempt ' + (n + 1) : '') + '</p><ul class="rules">' + li.map(x => '<li>' + x + '</li>').join('') + '</ul>' +
+    '<div class="pick" id="rdy"><span class="ck"></span><span>I have read the rules and I am ready to start.</span></div>', '▶ Start now', () => {
+      if (!$('rdy').classList.contains('sel')) { toast('Please tick the box first'); return false; }
+      beginRun(z);
+    });
+  $('shOk').disabled = true;
+  $('rdy').onclick = () => { $('rdy').classList.toggle('sel'); $('shOk').disabled = !$('rdy').classList.contains('sel'); };
+}
+function beginRun(z){
+  const lim = zLimit(z), now = Date.now();
+  const run = { start: now, deadline: lim ? now + lim * 60000 : 0, limit: lim, seed: newSeed(), total: 0, n: 0, away: false };
+  setRun(z.id, run); openFrame(z, run, false);
+}
+/* coming back to a quiz that was started: same clock, brand-new questions */
+function resumeRun(z){
+  const run = getRun(z.id); if (!run) return;
+  if (run.deadline && Date.now() >= run.deadline) return finalizeTimedOut(z, run);
+  run.seed = newSeed(); run.n = (run.n || 0) + 1; run.away = false; setRun(z.id, run);
+  openFrame(z, run, true);
+}
+function resumeActive(){
+  if (isOwner || !sess.cred || sess.frameQ) return;
+  for (const z of sess.quizzes) { if (getRun(z.id)) return resumeRun(z); }
+}
+function openFrame(z, run, resumed){
+  sess.frameQ = z.id; sess.seed = run.seed; sess.tuAt = 0; closeSheet();
+  app.innerHTML = (resumed ? '<div class="banner">👋 Welcome back. You left the quiz, so <b>your questions have been changed</b>' + (run.deadline ? '. The clock did not stop.' : '.') + '</div>' : '') +
+    '<div class="frame-wrap" id="frameWrap"><div class="frame-head"><span>' + esc(z.title) + '</span><button class="btn small" id="frameClose">✕ Leave</button></div><iframe id="probFrame" sandbox="allow-scripts allow-same-origin"></iframe></div>';
+  const fr = $('probFrame'); fr.style.height = '640px';
+  $('frameClose').onclick = leaveQuiz;
+  fr.addEventListener('load', () => hookQuiz(fr, z, run.seed));
+  fr.src = frameUrl(z, run.seed);
+  paintTimer(); window.scrollTo(0, 0);
+}
+function leaveQuiz(){
+  const z = sess.quizzes.find(x => x.id === sess.frameQ), run = z && getRun(z.id);
+  openSheet('Leave this quiz?', '<p class="muted" style="text-align:center">' + (run && run.deadline ? 'The clock keeps running. ' : '') + 'When you come back, your questions will be different and your answers so far are lost.</p>', 'Leave', () => {
+    if (run) { run.away = true; setRun(z.id, run); }
+    sess.frameQ = null; renderHome(); paintTimer();
+  }, true);
+}
+function markAway(){ if (!sess.cred || !sess.frameQ) return; const run = getRun(sess.frameQ); if (run) { run.away = true; setRun(sess.frameQ, run); } }
+function onReturn(){
+  if (isOwner || !sess.cred || !sess.frameQ) return;
+  const z = sess.quizzes.find(x => x.id === sess.frameQ), run = z && getRun(z.id); if (!z || !run || !run.away) return;
+  if (run.deadline && Date.now() >= run.deadline) return finalizeTimedOut(z, run);
+  resumeRun(z);
+}
+/* time is over while the student is on the page: submit what is there */
+function timeUp(z, run){
+  if (!sess.tuAt) sess.tuAt = Date.now();
+  else { if (Date.now() - sess.tuAt > 6000) { sess.tuAt = 0; finalizeTimedOut(z, run); } return; }
+  let d; try { d = $('probFrame').contentDocument; } catch (e) {}
+  const sb = d && d.getElementById('submitBtn');
+  if (!sb || sb.dataset.sent) { sess.tuAt = 0; return finalizeTimedOut(z, run); }
+  d.__tu = 1; d.__forced = [];
+  const n = d.querySelectorAll('.problem-row').length;
+  for (let i = 0; i < n; i++) {
+    const r = d.querySelectorAll('.problem-row')[i];
+    if (r && !r.querySelector('.option-btn.selected')) { d.__forced.push(i); const b = r.querySelector('.option-btn'); if (b) b.click(); }
+  }
+  sb.click();
+}
+/* time ran out while the student was away or not looking: the attempt is recorded as timed out */
+function finalizeTimedOut(z, run){
+  finishAttempt(z, { aid: newAid(), seed: run.seed, score: 0, total: run.total || 0, items: [], timedOut: true });
+}
+function tick(){
+  if (isOwner) return;
+  if (sess.cred) {
+    const now = Date.now();
+    sess.quizzes.forEach(z => {
+      const run = getRun(z.id); if (!run || !run.deadline || now < run.deadline) return;
+      if (sess.frameQ === z.id && !document.hidden && !run.away) timeUp(z, run); else finalizeTimedOut(z, run);
+    });
+  }
+  paintTimer();
+}
+let tickT = 0;
+function startWatching(){
+  if (tickT) return; tickT = setInterval(tick, 1000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) markAway(); else { onReturn(); tick(); } });
+  window.addEventListener('pagehide', markAway);
+  window.addEventListener('pageshow', e => { if (e.persisted) { onReturn(); tick(); } });
+}
+window.addEventListener('message', e => { const fr = $('probFrame'); if (fr && e.source === fr.contentWindow && e.data && e.data.height) fr.style.height = Math.max(300, e.data.height) + 'px'; });
+
+/* Reads the quiz page the student is using, sends the result to the teacher, and shows only the score. */
+function hookQuiz(fr, z, seed){
+  let d; try { d = fr.contentDocument; } catch (e) { return; }
+  if (!d || !d.body || /^about:/.test(d.location.href) || d.__mp) return; d.__mp = 1;
+  const st = d.createElement('style'); st.textContent = '#regenerateBtn{display:none!important}'; d.head.appendChild(st);
+  const rows = () => [].slice.call(d.querySelectorAll('.problem-row'));
+  const txt = n => n ? (n.textContent || '').trim() : '';
+  const run0 = getRun(z.id); if (run0 && rows().length && run0.total !== rows().length) { run0.total = rows().length; setRun(z.id, run0); }
+  d.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('#submitBtn'); if (!b) return;
+    const rs = rows(); if (!rs.length || rs.some(r => !r.querySelector('.option-btn.selected'))) return;   /* page will ask to answer all */
+    if (d.getElementById('submitBtn').dataset.sent) return;
+    const items = rs.map(r => ({ q: txt(r.querySelector('.sub-expression')) || txt(r.querySelector('.equation-inline')).replace(/=.*$/, '').trim(),
+      opts: [].slice.call(r.querySelectorAll('.option-btn .option-text')).map(txt), chosen: txt(r.querySelector('.option-btn.selected .option-text')), correct: '' }));
+    d.body.classList.add('mp-done');
+    const hide = d.createElement('style'); hide.textContent = '.problem-list-wrapper,#scoreBanner,.quiz-footer,.inline-notice{display:none!important}'; d.head.appendChild(hide);
+    let tries = 0;
+    (function read(){
+      const r2 = rows(); const ok = r2.length && r2.every(r => r.querySelector('.option-btn.correct'));
+      if (!ok && tries++ < 40) return setTimeout(read, 60);
+      if (!ok) { toast('Could not read the result — please try again'); return; }
+      d.getElementById('submitBtn').dataset.sent = 1;
+      r2.forEach((r, i) => { items[i].correct = txt(r.querySelector('.option-btn.correct .option-text')); });
+      (d.__forced || []).forEach(i => { if (items[i]) items[i].chosen = ''; });   /* questions left blank when time ended */
+      const score = items.filter(x => x.chosen && x.chosen === x.correct).length;
+      finishAttempt(z, { aid: newAid(), seed: seed, score: score, total: items.length, items: items, timedOut: !!d.__tu });
+    })();
+  }, true);
+}
+async function finishAttempt(z, attempt){
+  const run = getRun(z.id); if (!run) return;   /* already finished once */
+  attempt.limit = run.limit || 0;
+  attempt.secs = Math.max(0, Math.round((Math.min(Date.now(), run.deadline || Infinity) - run.start) / 1000));
+  delRun(z.id); sess.tuAt = 0;
+  const item = { id: sess.cred.id, pass: sess.cred.pass, qid: z.id, attempt: attempt };
+  let sent = true;
+  try {
+    const j = await api({ a: 'submit', id: item.id, pass: item.pass, qid: item.qid, attempt: attempt });
+    sess.quizzes = j.quizzes; lsSet(ck(), { name: j.name, quizzes: j.quizzes });
+  } catch (e) {
+    sent = false; const q = lsGet(LS_Q, []); q.push(item); lsSet(LS_Q, q);
+    const zz = sess.quizzes.find(x => x.id === z.id); if (zz) (zz.attempts = zz.attempts || []).push({ ts: Date.now(), score: attempt.score, total: attempt.total });
+    lsSet(ck(), { name: sess.name, quizzes: sess.quizzes });
+  }
+  sess.frameQ = null; paintTimer();
+  const p = pct(attempt.score, attempt.total), zz = sess.quizzes.find(x => x.id === z.id) || z, again = canStart(zz);
+  const msg = attempt.timedOut ? '⏰ Time is up!' : p === 100 ? 'Perfect score! 🎉' : p >= 80 ? 'Very good work! 💪' : p >= 50 ? 'Good try — practise once more and you will improve. ✏️' : 'Keep practising — try again and see how much better you do. ✏️';
+  app.innerHTML = '<div class="card" style="text-align:center"><h2>Your score</h2><div style="font:800 3.2em var(--sans);color:var(--saffron);line-height:1.1">' + attempt.score + ' / ' + attempt.total + '</div>' +
+    '<div class="muted" style="font-size:1.2em"><b>' + p + '%</b></div>' + (attempt.secs ? '<div class="muted small">Time used: ' + fmt(attempt.secs * 1000) + '</div>' : '') + '<p>' + msg + '</p>' +
+    '<div class="banner">' + (sent ? 'Your answers have been sent to your teacher.' : 'No internet right now. Your result is saved on this phone and will be sent automatically.') + '</div>' +
+    (again ? '' : '<div class="banner">Your teacher has set this quiz to be taken once. Ask your teacher if you need another try.</div>') +
+    '<div style="display:flex;gap:.6em;justify-content:center;flex-wrap:wrap">' + (again ? '<button class="btn primary" id="again">🔁 Try again</button>' : '') + '<button class="btn" id="home">← My quizzes</button></div></div>';
+  if ($('again')) $('again').onclick = () => clickQuiz(z.id); $('home').onclick = () => renderHome();
+  window.scrollTo(0, 0);
+}
+
+/* =====================================================================
+   OWNER
+   ===================================================================== */
+const O = { db: { users: {}, quizzes: {}, assign: {}, results: {} }, tab: lsGet('mp_tab', 'users'), loaded: false, err: '', rq: '', rf: 'all', q: '', saving: 0, saved: 0 };
+const okey = () => { try { return localStorage.getItem('mp_okey') || ''; } catch (e) { return ''; } };
+function saveUi(){ lsSet('mp_tab', O.tab); }
+
+async function ownerLoad(announce){
+  try {
+    const j = await api({ a: 'ownerGet', key: okey() });
+    O.db = { users: j.users, quizzes: j.quizzes, assign: j.assign, results: j.results }; O.loaded = true; O.err = '';
+    if (announce) toast('Updated');
+  } catch (e) { O.err = e.message || 'failed'; if (announce) toast(O.err); }
+  renderOwner();
+}
+let saveT;
+function ownerChanged(){ clearTimeout(saveT); O.saving = 1; paintSave(); saveT = setTimeout(ownerSaveNow, 700); }
+async function ownerSaveNow(){
+  try { await api({ a: 'ownerSave', key: okey(), users: O.db.users, quizzes: O.db.quizzes, assign: O.db.assign }); O.saving = 0; O.saved = Date.now(); O.err = ''; }
+  catch (e) { O.saving = 2; O.err = e.message; toast('Not saved: ' + e.message); }
+  paintSave();
+}
+function paintSave(){ const el = $('saveInfo'); if (el) el.textContent = O.saving === 1 ? 'Saving…' : O.saving === 2 ? '⚠ Not saved — tap to retry' : (O.saved ? '✓ Saved to Google' : ''); }
+window.addEventListener('beforeunload', () => { if (O.saving === 1) ownerSaveNow(); });
+
+async function ownerStart(){
+  $('modePill').textContent = 'Owner'; $('modePill').classList.add('owner');
+  $('setupBtn').classList.remove('hidden'); $('syncBtn').classList.remove('hidden');
+  $('setupBtn').onclick = openSetup;
+  await loadServerUrl();
+  if (!SERVER || !okey()) { renderSetupScreen(); return; }
+  app.innerHTML = '<div class="card"><p class="muted">Loading from Google…</p></div>';
+  await ownerLoad(false);
+  setInterval(() => { if (!document.hidden && O.tab === 'results' && !$('overlay').classList.contains('on') && O.loaded) ownerLoad(false); }, 90000);
+}
+function renderSetupScreen(){
+  app.innerHTML = '<div class="card"><h2>One-time setup</h2><p class="muted">This page needs a small free Google script to store users, quizzes and results. It takes about five minutes.</p><button class="btn primary" id="goSetup">Open setup steps</button></div>';
+  $('goSetup').onclick = openSetup;
+}
+async function openSetup(){
+  let script = '';
+  try { script = await (await fetch(SERVER_TXT + '?cb=' + Date.now(), { cache: 'no-store' })).text(); } catch (e) {}
+  openSheet('Setup — Google script',
+    '<ol class="muted" style="padding-left:1.2em;line-height:1.7"><li>Go to <b>script.google.com</b> → <b>New project</b>. Delete everything in it.</li><li>Tap <b>Copy the script</b> below, paste it, and change <code>CHANGE-THIS-OWNER-PASSWORD</code> to your own password. Save.</li><li><b>Deploy → New deployment → Web app</b>. <i>Execute as:</i> Me. <i>Who has access:</i> Anyone. Deploy and allow access.</li><li>Paste the <b>Web app URL</b> and your owner password here, then tap Test.</li><li>So students’ phones know the URL, put the same URL in <code>my-progress-config.json</code> on your website (<code>{ "scriptUrl": "…" }</code>) and upload it.</li></ol>' +
+    '<button class="btn small" id="gsCopy" type="button">Copy the script</button>' +
+    '<div class="field"><label>Web app URL</label><input id="suUrl" value="' + esc(SERVER) + '" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></div>' +
+    '<div class="field"><label>Owner password (the one in the script)</label><input id="suKey" type="password" value="' + esc(okey()) + '" autocomplete="off"></div>' +
+    '<button class="btn small" id="suTest" type="button">Test connection</button><p class="muted" id="suRes"></p>',
+    'Save', () => {
+      const u = $('suUrl').value.trim();
+      if (u && !/^https:\/\/script\.google\.com\//i.test(u)) { toast('That does not look like a Google Apps Script link'); return false; }
+      lsSet('mp_url', u); try { localStorage.setItem('mp_okey', $('suKey').value); } catch (e) {}
+      SERVER = u; ownerLoad(true);
+    });
+  $('gsCopy').onclick = function(){
+    const b = this; if (!script) { toast('Script file not found on the site — upload my-progress-server.gs.txt'); return; }
+    const ok = () => { b.textContent = 'Copied ✓'; setTimeout(() => b.textContent = 'Copy the script', 1800); };
+    const fb = () => { const t = document.createElement('textarea'); t.value = script; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(script).then(ok, fb); else fb();
+  };
+  $('suTest').onclick = async () => {
+    const r = $('suRes'); r.textContent = 'Testing…'; const keep = SERVER; SERVER = $('suUrl').value.trim();
+    try { const j = await api({ a: 'ownerGet', key: $('suKey').value }); r.innerHTML = '<span style="color:#7be0a8;font-weight:700">✓ Connected.</span> ' + Object.keys(j.users).length + ' user(s), ' + Object.keys(j.quizzes).length + ' quiz(zes).'; }
+    catch (e) { r.innerHTML = '<span style="color:#ff8a76;font-weight:700">✗ ' + esc(e.message) + '</span>'; }
+    SERVER = keep;
+  };
+}
+
+/* ---- helpers on the data ---- */
+const usersArr = () => Object.keys(O.db.users).map(k => Object.assign({ uid: k }, O.db.users[k])).sort((a, b) => a.name.localeCompare(b.name));
+const quizzesArr = () => Object.keys(O.db.quizzes).map(k => Object.assign({ qid: k }, O.db.quizzes[k])).sort((a, b) => a.title.localeCompare(b.title));
+const attemptsOf = (uid, qid) => ((O.db.results[uid] || {})[qid] || []);
+function genPw(){ const c = 'abcdefghjkmnpqrstuvwxyz23456789'; let s = ''; for (let i = 0; i < 6; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
+function assignedTo(qid){ return Object.keys(O.db.assign).filter(u => O.db.users[u] && O.db.assign[u][qid]); }
+
+function renderOwner(){
+  if (O.err && !O.loaded) { app.innerHTML = '<div class="card"><h2>Could not connect</h2><div class="banner">' + esc(O.err) + '</div><button class="btn primary" id="retry">Try again</button> <button class="btn" id="goSetup">Setup</button></div>'; $('retry').onclick = () => ownerLoad(true); $('goSetup').onclick = openSetup; return; }
+  app.innerHTML = '<div class="tabs"><button class="tab ' + (O.tab === 'users' ? 'on' : '') + '" data-tab="users">Users</button><button class="tab ' + (O.tab === 'quizzes' ? 'on' : '') + '" data-tab="quizzes">Quizzes</button><button class="tab ' + (O.tab === 'results' ? 'on' : '') + '" data-tab="results">Results</button></div>' +
+    '<div class="muted small" id="saveInfo" style="text-align:right;cursor:pointer"></div><div id="ownerBody"></div>';
+  paintSave();
+  $('saveInfo').onclick = () => { if (O.saving === 2) ownerSaveNow(); };
+  app.querySelector('.tabs').onclick = e => { const t = e.target.closest('[data-tab]'); if (t) { O.tab = t.dataset.tab; saveUi(); renderOwner(); } };
+  ({ users: renderUsers, quizzes: renderQuizzes, results: renderResults })[O.tab]();
+}
+
+/* ---- Users ---- */
+function renderUsers(){
+  const all = usersArr(), q = O.q.toLowerCase(), list = q ? all.filter(u => (u.name + ' ' + u.id).toLowerCase().indexOf(q) >= 0) : all;
+  $('ownerBody').innerHTML = '<div class="card"><div class="bar"><h2>Users (' + all.length + ')</h2><span style="display:flex;gap:.4em;flex-wrap:wrap"><button class="btn small primary" id="uAdd">＋ Add user</button><button class="btn small" id="uBulk">Add many</button></span></div>' +
+    (all.length > 6 ? '<input id="uSearch" placeholder="Search name or ID" value="' + esc(O.q) + '">' : '') +
+    '<div class="list">' + (list.length ? list.map(u => {
+      const n = Object.keys(O.db.assign[u.uid] || {}).filter(z => O.db.quizzes[z]).length;
+      return '<div class="item" data-u="' + esc(u.uid) + '"><span class="t"><b>' + esc(u.name) + '</b> <span class="chip">ID: ' + esc(u.id) + '</span> <span class="chip">Password: ' + esc(u.pass) + '</span> <span class="chip">' + n + ' quiz' + (n === 1 ? '' : 'zes').replace('zes', 'zes') + '</span></span>' +
+        '<span style="display:flex;gap:.35em;flex-wrap:wrap"><button class="btn small" data-act="assign">Assign</button><button class="btn small" data-act="edit">Edit</button><button class="btn small danger" data-act="del">Delete</button></span></div>';
+    }).join('') : '<div class="item" style="justify-content:center"><span class="muted">' + (all.length ? 'No match.' : 'No users yet. Tap “Add user”.') + '</span></div>') + '</div></div>';
+  $('uAdd').onclick = () => userSheet(); $('uBulk').onclick = bulkSheet;
+  if ($('uSearch')) $('uSearch').oninput = e => { O.q = e.target.value; const p = e.target.selectionStart; renderUsers(); $('uSearch').focus(); try { $('uSearch').setSelectionRange(p, p); } catch (x) {} };
+  $('ownerBody').onclick = e => {
+    const b = e.target.closest('[data-act]'); if (!b) return; const uid = b.closest('[data-u]').dataset.u;
+    if (b.dataset.act === 'edit') userSheet(uid);
+    else if (b.dataset.act === 'assign') assignUserSheet(uid);
+    else openSheet('Delete ' + O.db.users[uid].name + '?', '<p class="muted" style="text-align:center">This also deletes all of their results.</p>', 'Delete', () => { delete O.db.users[uid]; delete O.db.assign[uid]; delete O.db.results[uid]; ownerChanged(); renderOwner(); }, true);
+  };
+}
+function userSheet(uid){
+  const u = uid ? O.db.users[uid] : { name: '', id: '', pass: genPw() };
+  openSheet(uid ? 'Edit user' : 'Add user',
+    '<div class="field"><label>Name</label><input id="fName" value="' + esc(u.name) + '"></div><div class="row2"><div class="field"><label>ID (login)</label><input id="fId" value="' + esc(u.id) + '" autocapitalize="none" spellcheck="false"></div><div class="field"><label>Password</label><input id="fPw" value="' + esc(u.pass) + '" autocapitalize="none" spellcheck="false"></div></div><button class="btn small" id="fGen" type="button">🎲 New password</button>',
+    'Save', () => {
+      const name = $('fName').value.trim(), id = $('fId').value.trim().replace(/\s+/g, ''), pass = $('fPw').value.trim();
+      if (!name || !id || !pass) { toast('Name, ID and password are all needed'); return false; }
+      const k = nid(id); if (k !== uid && O.db.users[k]) { toast('That ID is already used'); return false; }
+      if (uid && k !== uid) { O.db.assign[k] = O.db.assign[uid]; delete O.db.assign[uid]; if (O.db.results[uid]) { O.db.results[k] = O.db.results[uid]; delete O.db.results[uid]; } delete O.db.users[uid]; }
+      O.db.users[k] = { name: name, id: id, pass: pass, ts: Date.now() }; ownerChanged(); renderOwner();
+    });
+  $('fGen').onclick = () => { $('fPw').value = genPw(); };
+}
+function bulkSheet(){
+  openSheet('Add many users', '<p class="muted">One person per line: <code>Name, ID, Password</code>. Leave the password out to make one automatically.</p><textarea id="bulk" rows="8" placeholder="Asha Khan, asha6, k3p9xa&#10;Bilal Ahmed, bilal6"></textarea>', 'Add', () => {
+    const lines = $('bulk').value.split('\n').map(s => s.trim()).filter(Boolean); let n = 0, skip = [];
+    lines.forEach(l => { const p = l.split(/[,\t]/).map(s => s.trim()); const name = p[0], id = (p[1] || '').replace(/\s+/g, ''), pass = p[2] || genPw();
+      if (!name || !id || O.db.users[nid(id)]) { skip.push(l); return; } O.db.users[nid(id)] = { name: name, id: id, pass: pass, ts: Date.now() }; n++; });
+    if (n) ownerChanged(); renderOwner(); toast(n + ' added' + (skip.length ? ', ' + skip.length + ' skipped (missing or repeated ID)' : ''));
+  });
+}
+function assignUserSheet(uid){
+  const qs = quizzesArr(); if (!qs.length) { toast('Add a quiz first (Quizzes tab)'); return; }
+  const cur = O.db.assign[uid] || {};
+  openSheet('Quizzes for ' + O.db.users[uid].name, '<div class="list">' + qs.map(z => '<div class="pick' + (cur[z.qid] ? ' sel' : '') + '" data-q="' + z.qid + '"><span class="ck"></span><span>' + esc(z.title) + '</span></div>').join('') + '</div>', 'Save', () => {
+    const next = {}; $('sheetBody').querySelectorAll('.pick.sel').forEach(p => { const q = p.dataset.q; next[q] = cur[q] || { at: Date.now() }; });
+    O.db.assign[uid] = next; ownerChanged(); renderOwner();
+  });
+  $('sheetBody').onclick = e => { const p = e.target.closest('.pick'); if (p) p.classList.toggle('sel'); };
+}
+
+/* ---- Quizzes ---- */
+const ownerLimit = (uid, qid) => { const a = (O.db.assign[uid] || {})[qid] || {}, z = O.db.quizzes[qid] || {}; return (a.limit !== undefined && a.limit !== null && a.limit !== '') ? Math.max(0, Number(a.limit) || 0) : Math.max(0, Number(z.limit) || 0); };
+const ownerRetry = (uid, qid) => { const a = (O.db.assign[uid] || {})[qid] || {}, z = O.db.quizzes[qid] || {}; return typeof a.retry === 'boolean' ? a.retry : z.retry !== false; };
+function renderQuizzes(){
+  const qs = quizzesArr();
+  $('ownerBody').innerHTML = '<div class="card"><div class="bar"><h2>Quizzes (' + qs.length + ')</h2><button class="btn small primary" id="zAdd">＋ Add quiz</button></div><div class="list">' + (qs.length ? qs.map(z => {
+    const n = assignedTo(z.qid).length, a = assignedTo(z.qid).reduce((s, u) => s + attemptsOf(u, z.qid).length, 0), lim = Math.max(0, Number(z.limit) || 0);
+    return '<div class="item" data-z="' + z.qid + '"><span class="t"><b>' + esc(z.title) + '</b> <span class="chip">' + n + ' user' + (n === 1 ? '' : 's') + '</span> <span class="chip">' + a + ' attempt' + (a === 1 ? '' : 's') + '</span> <span class="chip">' + (lim ? '⏱ ' + lim + ' min' : 'No time limit') + '</span> <span class="chip">' + (z.retry === false ? '🔒 No retry' : '🔁 Retry allowed') + '</span><span class="muted small" style="flex:1 1 100%">' + esc(z.url) + '</span></span>' +
+      '<span style="display:flex;gap:.35em;flex-wrap:wrap"><button class="btn small primary" data-act="assign">Assign to…</button><a class="btn small" target="_blank" rel="noopener" href="' + esc(z.url) + '">Preview</a><button class="btn small" data-act="edit">Edit</button><button class="btn small danger" data-act="del">Delete</button></span></div>';
+  }).join('') : '<div class="item" style="justify-content:center"><span class="muted">No quizzes yet.</span></div>') + '</div></div>';
+  $('zAdd').onclick = () => quizSheet();
+  $('ownerBody').onclick = e => {
+    const b = e.target.closest('[data-act]'); if (!b) return; const qid = b.closest('[data-z]').dataset.z;
+    if (b.dataset.act === 'edit') quizSheet(qid);
+    else if (b.dataset.act === 'assign') assignQuizSheet(qid);
+    else openSheet('Delete “' + O.db.quizzes[qid].title + '”?', '<p class="muted" style="text-align:center">It is removed from every student, with all its results.</p>', 'Delete', () => {
+      delete O.db.quizzes[qid]; Object.keys(O.db.assign).forEach(u => delete O.db.assign[u][qid]); Object.keys(O.db.results).forEach(u => delete O.db.results[u][qid]); ownerChanged(); renderOwner(); }, true);
+  };
+}
+function quizSheet(qid){
+  const z = qid ? O.db.quizzes[qid] : { title: '', url: DEFAULT_QUIZ, retry: true, limit: 0 };
+  openSheet(qid ? 'Edit quiz' : 'Add quiz', '<div class="field"><label>Title (students see this)</label><input id="zTitle" value="' + esc(z.title) + '" placeholder="Subtraction Quiz"></div><div class="field"><label>Quiz page on your website</label><input id="zUrl" value="' + esc(z.url) + '" autocapitalize="none" spellcheck="false"></div><p class="muted small">Starts with <code>/</code>, for example <code>/math/myprogress/subtraction-quiz.html</code>. The page must be a multiple-choice quiz made like the Subtraction Quiz.</p>' +
+    '<div class="row2"><div class="field"><label>Time limit (minutes)</label><input id="zLimit" type="number" min="0" step="1" inputmode="numeric" value="' + (Number(z.limit) || 0) + '"></div><div class="field"><label>Retry</label><select id="zRetry"><option value="yes"' + (z.retry === false ? '' : ' selected') + '>Allowed</option><option value="no"' + (z.retry === false ? ' selected' : '') + '>Not allowed</option></select></div></div>' +
+    '<p class="muted small">Time limit <b>0</b> means no limit. It applies to everyone this quiz is assigned to; you can change it for one student from the Results tab. “Not allowed” lets each student take the quiz once, unless you allow a retry for that student.</p>', 'Save', () => {
+    const t = $('zTitle').value.trim(), u = $('zUrl').value.trim(), lim = Math.max(0, Math.round(Number($('zLimit').value) || 0));
+    if (!t || !u) { toast('Title and page are needed'); return false; }
+    if (u.charAt(0) !== '/' && !/^https?:\/\//.test(u)) { toast('The page must start with /'); return false; }
+    const id = qid || ('q' + Date.now().toString(36)); O.db.quizzes[id] = Object.assign({}, O.db.quizzes[id] || {}, { title: t, url: u, limit: lim, retry: $('zRetry').value === 'yes' }); ownerChanged(); renderOwner();
+  });
+}
+function assignQuizSheet(qid){
+  const us = usersArr(); if (!us.length) { toast('Add users first'); return; }
+  const has = {}; assignedTo(qid).forEach(u => has[u] = 1);
+  openSheet('Assign “' + O.db.quizzes[qid].title + '”', '<div class="bar"><button class="btn small" id="aAll">Select all</button><button class="btn small" id="aNone">Clear</button></div><div class="list">' + us.map(u => '<div class="pick' + (has[u.uid] ? ' sel' : '') + '" data-u="' + esc(u.uid) + '"><span class="ck"></span><span>' + esc(u.name) + ' <span class="muted small">(' + esc(u.id) + ')</span></span></div>').join('') + '</div>', 'Save', () => {
+    const sel = {}; $('sheetBody').querySelectorAll('.pick.sel').forEach(p => sel[p.dataset.u] = 1);
+    us.forEach(u => { const a = O.db.assign[u.uid] = O.db.assign[u.uid] || {}; if (sel[u.uid]) { if (!a[qid]) a[qid] = { at: Date.now() }; } else delete a[qid]; });
+    ownerChanged(); renderOwner();
+  });
+  $('sheetBody').onclick = e => { const p = e.target.closest('.pick'); if (p) p.classList.toggle('sel'); };
+  $('aAll').onclick = () => $('sheetBody').querySelectorAll('.pick').forEach(p => p.classList.add('sel'));
+  $('aNone').onclick = () => $('sheetBody').querySelectorAll('.pick').forEach(p => p.classList.remove('sel'));
+}
+
+/* ---- Results ---- */
+function renderResults(){
+  const qs = quizzesArr(); if (!qs.length) { $('ownerBody').innerHTML = '<div class="card"><p class="muted">No quizzes yet.</p></div>'; return; }
+  if (!O.db.quizzes[O.rq]) O.rq = qs[0].qid;
+  const us = assignedTo(O.rq).map(u => Object.assign({ uid: u }, O.db.users[u])).sort((a, b) => a.name.localeCompare(b.name));
+  const rows = us.map(u => { const at = attemptsOf(u.uid, O.rq), last = at[at.length - 1]; let best = null; at.forEach(x => { if (!best || pct(x.score, x.total) > pct(best.score, best.total)) best = x; });
+    return { u: u, at: at, last: last, best: best }; });
+  const done = rows.filter(r => r.at.length), avg = done.length ? Math.round(done.reduce((s, r) => s + pct(r.last.score, r.last.total), 0) / done.length) : 0;
+  const shown = rows.filter(r => O.rf === 'all' || (O.rf === 'done' ? r.at.length : !r.at.length));
+  const setChips = uid => { const a = (O.db.assign[uid] || {})[O.rq] || {}; let s = '';
+    if (a.limit !== undefined && a.limit !== null && a.limit !== '') s += ' <span class="chip">⏱ ' + (Number(a.limit) ? a.limit + ' min' : 'no limit') + ' (set)</span>';
+    if (typeof a.retry === 'boolean') s += ' <span class="chip">' + (a.retry ? '🔁 retry allowed' : '🚫 no retry') + ' (set)</span>'; return s; };
+  $('ownerBody').innerHTML = '<div class="card"><div class="bar"><h2>Results</h2><button class="btn small" id="rRef">⟳ Refresh</button></div>' +
+    '<select id="rSel">' + qs.map(z => '<option value="' + z.qid + '"' + (z.qid === O.rq ? ' selected' : '') + '>' + esc(z.title) + '</option>').join('') + '</select>' +
+    '<div class="muted">' + done.length + ' of ' + rows.length + ' attempted' + (done.length ? ' · class average of latest scores: <b>' + avg + '%</b>' : '') + '</div>' +
+    '<div class="sumrow"><button class="chipb' + (O.rf === 'all' ? ' on' : '') + '" data-rf="all">All (' + rows.length + ')</button><button class="chipb' + (O.rf === 'done' ? ' on' : '') + '" data-rf="done">Attempted (' + done.length + ')</button><button class="chipb' + (O.rf === 'none' ? ' on' : '') + '" data-rf="none">Not attempted (' + (rows.length - done.length) + ')</button></div>' +
+    '<div class="list">' + (shown.length ? shown.map(r => '<div class="item clickable" data-r="' + esc(r.u.uid) + '"><span class="t"><b>' + esc(r.u.name) + '</b> ' +
+      (r.at.length ? '<span class="st all" style="background:' + (pct(r.last.score, r.last.total) >= 60 ? '#2f8a62' : '#d9604b') + '">Latest ' + r.last.score + '/' + r.last.total + '</span> <span class="chip">Best ' + pct(r.best.score, r.best.total) + '%</span> <span class="chip">' + r.at.length + ' attempt' + (r.at.length > 1 ? 's' : '') + '</span>' + (r.last.timedOut ? ' <span class="chip">⏰ timed out</span>' : '') + (!ownerRetry(r.u.uid, O.rq) ? ' <span class="chip">🔒 locked</span>' : '') : '<span class="st notstarted">Not attempted</span>') + setChips(r.u.uid) +
+      '</span>' + (r.last ? '<span class="muted small">' + when(r.last.ts) + '</span>' : '') + '</div>').join('') : '<div class="item" style="justify-content:center"><span class="muted">' + (rows.length ? 'Nobody in this group.' : 'This quiz is not assigned to anyone yet.') + '</span></div>') + '</div></div>';
+  $('rRef').onclick = () => ownerLoad(true);
+  $('rSel').onchange = e => { O.rq = e.target.value; renderResults(); };
+  $('ownerBody').onclick = e => {
+    const f = e.target.closest('[data-rf]'); if (f) { O.rf = f.dataset.rf; return renderResults(); }
+    const r = e.target.closest('[data-r]'); if (r) detailSheet(r.dataset.r, O.rq);
+  };
+}
+function detailSheet(uid, qid){
+  const u = O.db.users[uid], z = O.db.quizzes[qid], at = attemptsOf(uid, qid).slice().reverse();
+  const a0 = (O.db.assign[uid] || {})[qid] || {}, hasL = !(a0.limit === undefined || a0.limit === null || a0.limit === ''), qLim = Math.max(0, Number(z.limit) || 0);
+  const settings = '<details class="sub" open><summary>⚙ Time and retry for ' + esc(u.name) + '</summary><div style="display:flex;flex-direction:column;gap:.7em;margin-top:.6em">' +
+    '<div class="field"><label>Retry</label><select id="dsRetry"><option value="def">Quiz default (' + (z.retry === false ? 'not allowed' : 'allowed') + ')</option><option value="yes">Allow this student to retry</option><option value="no">Do not allow this student to retry</option></select></div>' +
+    '<div class="field"><label>Time limit (minutes)</label><input id="dsLimit" type="number" min="0" step="1" inputmode="numeric" value="' + (hasL ? esc(a0.limit) : '') + '" placeholder="Quiz default: ' + (qLim ? qLim + ' min' : 'no limit') + '"></div>' +
+    '<p class="muted small">Leave the time empty to use the quiz’s limit; <b>0</b> means no limit. Changes apply the next time this student starts the quiz.</p><button class="btn small primary" id="dsSave" type="button">Save</button></div></details>';
+  const html = at.length ? at.map((a, i) => '<details class="sub"' + (i === 0 ? ' open' : '') + '><summary>' + when(a.ts) + ' — <b>' + a.score + ' / ' + a.total + '</b> (' + pct(a.score, a.total) + '%)' + (a.timedOut ? ' ⏰ timed out' : '') + (a.secs ? ' · ' + Math.floor(a.secs / 60) + ':' + String(a.secs % 60).padStart(2, '0') + (a.limit ? ' of ' + a.limit + ' min' : '') : '') + '</summary>' +
+    ((a.items && a.items.length) ? a.items.map((x, k) => { const ok = x.chosen && x.chosen === x.correct;
+      return '<div class="wrow"><span><b>' + (k + 1) + '.</b> ' + esc(x.q) + ' = ?</span><span style="color:' + (ok ? '#7be0a8' : '#ff8a76') + ';font-weight:700">' + (ok ? '✓ ' : '✗ ') + (x.chosen ? 'Chose ' + esc(x.chosen) : 'No answer') + '</span>' + (ok ? '' : '<span class="muted small">Correct answer: ' + esc(x.correct) + '</span>') + '</div>'; }).join('') : '<p class="muted small">' + (a.timedOut ? 'Time ran out while the student was away, so no answers were recorded.' : 'No answers recorded.') + '</p>') + '</details>').join('') : '<p class="muted">No attempts yet.</p>';
+  openSheet(u.name + ' — ' + z.title, settings + html + (at.length ? '<button class="btn small danger" id="clr">Clear this student’s attempts</button>' : ''), null);
+  $('dsRetry').value = typeof a0.retry === 'boolean' ? (a0.retry ? 'yes' : 'no') : 'def';
+  $('dsSave').onclick = () => {
+    const asg = O.db.assign[uid] = O.db.assign[uid] || {}, cur = asg[qid] = asg[qid] || { at: Date.now() };
+    const rv = $('dsRetry').value, lv = $('dsLimit').value.trim();
+    if (rv === 'def') delete cur.retry; else cur.retry = rv === 'yes';
+    if (lv === '') delete cur.limit; else cur.limit = Math.max(0, Math.round(Number(lv) || 0));
+    ownerChanged(); closeSheet(); toast('Saved'); renderOwner();
+  };
+  if ($('clr')) $('clr').onclick = () => openSheet('Clear attempts?', '<p class="muted" style="text-align:center">Deletes all of ' + esc(u.name) + '’s attempts for this quiz.</p>', 'Clear', async () => {
+    try { await api({ a: 'ownerClear', key: okey(), uid: uid, qid: qid }); if (O.db.results[uid]) delete O.db.results[uid][qid]; toast('Cleared'); renderOwner(); } catch (e) { toast(e.message); } }, true);
+}
+
+/* ---- go ---- */
+if (isOwner) ownerStart(); else studentStart();
+})();
+</script>
+</body>
+</html>
