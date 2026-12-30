@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Install Sample Marksheet Generator</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2c3e50">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#e9ece9;--fg:#1f2d3a;--btn:#2c3e50;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#17202a;--fg:#e8edf0;--btn:#9fc3e0;--on:#10202e}}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;box-sizing:border-box;background:var(--bg);color:var(--fg);font:18px/1.6 system-ui,sans-serif;text-align:center}
+img{width:96px;height:96px;border-radius:20px}
+h1{font-size:1.4rem;margin:0}
+p{margin:0;max-width:22em}
+a,button{font:700 1.1rem system-ui,sans-serif;background:var(--btn);color:var(--on);border:0;border-radius:40px;padding:14px 34px;text-decoration:none}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<img src="icon-192.png" alt="">
+<h1>Sample Marksheet Generator</h1>
+<p id="msg">Preparing the installer…</p>
+<button id="btn" hidden>Install app</button>
+<a id="chrome" hidden>Open in Chrome</a>
+<script>
+(function(){
+  const $ = id => document.getElementById(id), say = t => $('msg').textContent = t;
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const inApp = /FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)/.test(ua);
+  let ask = null;
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return location.replace('./');
+  /* Android: anything that is not Google Chrome gets sent to Chrome */
+  const chrome = /Chrome\//.test(ua) && !inApp && !navigator.brave &&
+    !/SamsungBrowser|EdgA|OPR|UCBrowser|MiuiBrowser|HeyTapBrowser|VivoBrowser|HuaweiBrowser|YaBrowser|Silk|GSA\//.test(ua);
+  if (/Android/.test(ua) && !chrome) {
+    const store = 'https://play.google.com/store/apps/details?id=com.android.chrome';
+    const url = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
+    say('This app installs through Google Chrome. Tap the button to continue.');
+    $('chrome').href = url; $('chrome').hidden = false;
+    document.addEventListener('click', e => { if (e.target !== $('chrome')) location.href = url; });
+    location.href = url;  /* try at once; some browsers wait for a tap */
+    return;
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault(); ask = e;
+    say('Tap anywhere to install the app.'); $('btn').hidden = false; $('chrome').hidden = true;
+  });
+  window.addEventListener('appinstalled', () => { $('btn').hidden = true; say('Installed. Open “Sample Marks” from your home screen or apps list.'); });
+  document.addEventListener('click', async () => {
+    if (!ask) return;
+    const p = ask; ask = null; p.prompt();
+    const r = await p.userChoice;
+    $('btn').hidden = true;
+    say(r.outcome === 'accepted' ? 'Installing…' : 'The app needs to be installed to continue. Reload this page to try again.');
+  });
+  if (ios) return say('In Safari, tap the Share button, then “Add to Home Screen”, then “Add”.');
+  setTimeout(() => {
+    if (ask || !$('btn').hidden || $('msg').textContent !== 'Preparing the installer…') return;
+    if (/Android/.test(ua)) {
+      $('chrome').href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
+      $('chrome').hidden = false;
+    }
+    say(inApp ? 'Installing doesn’t work inside this app. Open this page in your browser.' : 'If this app is already installed, open it from your home screen. Otherwise open the Chrome menu (⋮) and choose “Add to Home screen”, then “Install”. If you installed the main Majid Murshadpuri app, Chrome may not show the automatic prompt.');
+  }, 3500);
+})();
+</script>
+</body>
+</html>
