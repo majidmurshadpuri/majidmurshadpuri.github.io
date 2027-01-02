@@ -1,0 +1,342 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aristotle MCQ Practice</title>
+<meta name="claude:search" content="A multiple-choice practice app on Aristotle and the Poetics for literature exams. Answer, mark, edit and delete questions on a soft dim screen.">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#26302e;--card:#2f3b38;--ink:#d3d1c3;--dim:#a2aa9d;--line:#46554f;--gold:#c4a670;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif}
+main{max-width:680px;margin:auto;padding:14px}h1{font-size:1.5rem;color:var(--gold);margin:6px 0}
+button,input,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+button{cursor:pointer}button.on{border-color:var(--gold);color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}input,textarea{width:100%;box-sizing:border-box;margin:3px 0}
+article{background:var(--card);border-left:4px solid var(--gold);border-radius:4px 12px 12px 4px;padding:14px;margin:14px 0}
+.o{display:block;width:100%;text-align:left;margin:6px 0;background:var(--bg)}.o.r{background:#3d5c47;border-color:#86a986}.o.w{background:#644543;border-color:#b58a84}
+small{color:var(--dim)}.t button{font-size:.85rem}
+</style></head><body><main>
+<h1>Aristotle and the Poetics</h1><small id="st"></small>
+<nav id="tabs"></nav><details id="sync"><summary>Export or import my changes</summary>
+<nav><button id="ex">Export JSON file</button><button id="show">Show JSON to copy</button></nav>
+<label>Import a JSON file <input type="file" id="file" accept=".json,application/json"></label>
+<textarea id="box" rows="4" placeholder="Or paste exported JSON here" aria-label="Exported JSON"></textarea>
+<nav><button id="load">Import pasted JSON</button></nav><p id="msg" role="status"></p></details>
+<input id="q" placeholder="Search questions" aria-label="Search questions"><div id="list"></div>
+</main><script>
+const D=`Who succeeded Plato as head of the Academy?|Speusippus|Aristotle|Alexander|Andronicus
+Speusippus was the nephew of|Plato|Aristotle|Philip II|Socrates
+Who left Athens, where he was a foreigner, after Plato's death?|Aristotle|Speusippus|Socrates|Empedocles
+Which institution did Speusippus inherit?|The Academy|The Lyceum|The Peripatos|The Chicago School
+Which king invited Aristotle to teach his son?|Philip II|Creon|Agamemnon|Ixion
+Aristotle tutored which thirteen-year-old?|Alexander|Orestes|Haemon|Speusippus
+Philip II ruled which kingdom?|Macedon|Sparta|Argos|Thebes
+Who was murdered by one of his own bodyguards?|Philip II|Alexander|Hermias|Mitys
+Alexander defeated which empire?|Persian|Macedonian|Athenian|Spartan
+Alexander's conquests reached as far as|India|Venice|Tauris|France
+Which work did Alexander reportedly keep under his pillow?|Iliad|Odyssey|Margites|Poetics
+Whose poetry did Alexander reportedly love?|Homer|Hegemon|Sophocles|Cleophon
+Aristotle's own school in Athens was the|Lyceum|Academy|Chicago School|Symposium
+Members of Aristotle's school were called|Peripatetics|New Critics|Neo-Aristotelians|Dorians
+Which collected constitution survives?|Constitution of the Athenians|Politics|Republic|Rhetoric
+Athens rose against Macedon on whose death?|Alexander|Philip II|Socrates|Plato
+Aristotle's hymn praising which dead friend fed the impiety charge?|Hermias|Mitys|Speusippus|Nicomachus
+"Sin twice against philosophy" alludes to the death of|Socrates|Plato|Hermias|Alexander
+Who praised Aristotle's "river of gold" style?|Cicero|Horace|Boileau|Averroes
+Who collected and edited Aristotle's treatises?|Andronicus of Rhodes|Immanuel Bekker|Giorgio Valla|Alessandro Pazzi
+Which ethical work is named after a Nicomachus?|Nicomachean Ethics|Politics|Rhetoric|Poetics
+Nicomachus was the name of Aristotle's father and his|Son|Nephew|Pupil|Uncle
+Which of Aristotle's works treats persuasive speech?|Rhetoric|Poetics|Politics|Nicomachean Ethics
+In which Platonic work is rhetoric called flattery?|Gorgias|Republic|Symposium|Politics
+Plato's distinction of narration and imitation appears in the|Republic|Gorgias|Symposium|Rhetoric
+Whose Berlin edition is used to quote Aristotle?|Immanuel Bekker|Jacob Bernays|Gerald Else|Leon Golden
+Who wrote in Homer's metre but was a natural philosopher, not a poet?|Empedocles|Xenophanes|Agathon|Carcinus
+Which poet showed men as they are?|Cleophon|Homer|Hegemon|Nicochares
+Which writer of parodies showed men as worse?|Hegemon|Cleophon|Sthenelus|Agathon
+Along with Hegemon, who showed men as worse?|Nicochares|Sthenelus|Carcinus|Sosistratus
+Sophocles resembles Aristophanes in|Manner|Object|Metre only|Diction only
+Which poet does Sophocles resemble in the object of imitation?|Homer|Aristophanes|Hegemon|Nicochares
+Which dialect speakers claimed to have invented tragedy and comedy?|Dorian|Athenian|Persian|Arabic
+The Dorian dialect was the speech of|Sparta|Athens|Argos|Venice
+Homer's lost comic poem about a fool is the|Margites|Phorcides|Phthiotides|Lynceus
+The Margites stands to comedy as the Iliad and which work stand to tragedy?|Odyssey|Oedipus the King|Medea|Antigone
+The dithyramb honoured which god?|Dionysus|Ares|Artemis|Apollo
+Who raised the number of actors from one to two?|Aeschylus|Sophocles|Euripides|Agathon
+Who added the third actor and painted scenery?|Sophocles|Aeschylus|Aristophanes|Carcinus
+Whose statue fell on the man who caused his death?|Mitys|Hermias|Ajax|Peleus
+In which city did the statue of Mitys stand?|Argos|Thebes|Sparta|Tauris
+In Lynceus, who is killed instead of the hero?|Danaus|Creon|Orestes|Menelaus
+In which play is the condemned hero saved and Danaus killed?|Lynceus|Peleus|Philoctetes|Orestes
+Which play shows the best recognition combined with reversal?|Oedipus|Medea|Antigone|Lynceus
+The people of which city ask Oedipus to save them from plague?|Thebes|Argos|Athens|Troy
+Oedipus's brother-in-law is|Creon|Haemon|Danaus|Orestes
+Whom does Haemon draw his sword on?|Creon|Oedipus|Jason|Agamemnon
+Haemon is betrothed to|Antigone|Electra|Iphigenia|Melanippe
+Haemon is Creon's|Son|Brother|Nephew|Servant
+Antigone was written by|Sophocles|Euripides|Aeschylus|Aristophanes
+Who kills her own children?|Medea|Electra|Antigone|Melanippe
+Medea kills her children to punish|Jason|Creon|Menelaus|Peleus
+Who is Iphigenia's brother?|Orestes|Haemon|Lynceus|Achilles
+Iphigenia is the daughter of|Agamemnon|Creon|Danaus|Odysseus
+Which goddess carried Iphigenia to Tauris?|Artemis|Athena|Hera|Aphrodite
+Iphigenia serves as priestess in|Tauris|Aulis|Argos|Thebes
+Iphigenia was thought sacrificed at the start of which war?|Trojan|Persian|Peloponnesian|Theban
+The most tragic of poets, says Aristotle, is|Euripides|Sophocles|Aeschylus|Homer
+Which character is needlessly bad in Euripides' Orestes?|Menelaus|Jason|Creon|Agamemnon
+Whose lament in a play about Scylla is unsuitable?|Odysseus|Achilles|Hector|Orestes
+Scylla is described as a|Monster|Goddess|Priestess|Queen
+Whose clever speech is cited as unsuitable for a woman?|Melanippe|Medea|Electra|Antigone
+Which play shows an inconsistent heroine?|Iphigenia in Aulis|Iphigenia in Tauris|Medea|Antigone
+Who escapes in a chariot sent by the sun?|Medea|Iphigenia|Electra|Melanippe
+Which epic's departure of ships illustrates a faulty machine resolution?|Iliad|Odyssey|Margites|Aeneid
+Who is recognised by a scar on the leg?|Odysseus|Orestes|Oedipus|Achilles
+Odysseus weeps at a singer's song at the court of the|Phaeacians|Dorians|Persians|Macedonians
+Who reasons from a lock of hair and footprints?|Electra|Iphigenia|Antigone|Medea
+Electra's recognition scene occurs in Aeschylus'|Libation Bearers|Philoctetes|Prometheus|Phorcides
+Who sends a character from a temple unseen, offending the audience?|Carcinus|Agathon|Sthenelus|Cleophon
+Which two figures exemplify pathetic tragedy?|Ajax and Ixion|Peleus and Lynceus|Hector and Achilles|Jason and Creon
+Ixion is described as a|King|Critic|Singer|God
+Which is an example of ethical tragedy?|Peleus|Prometheus|Phorcides|Oedipus
+Along with Peleus, an ethical tragedy is the|Phthiotides|Phorcides|Lynceus|Margites
+Which group illustrates the spectacle (simple) kind?|Phorcides|Phthiotides|Peripatetics|Phaeacians
+Whose chorus handling should be followed?|Sophocles|Euripides|Agathon|Aristophanes
+Who began choral interludes (embolima)?|Agathon|Carcinus|Aeschylus|Sthenelus
+Plato set the Symposium at whose house?|Agathon|Socrates|Hermias|Speusippus
+Ares is the god of|War|Wine|Poetry|The sea
+"The cup of Ares" metaphorically means a|Shield|Spear|Helmet|Bow
+The cup belongs, by analogy, to|Dionysus|Ares|Artemis|Achilles
+Who wrote "feasts on" in place of "feeds on"?|Euripides|Aeschylus|Sophocles|Carcinus
+The Philoctetes line is about a sore on the hero's|Foot|Leg|Hand|Side
+Whom does Achilles pursue?|Hector|Ajax|Odysseus|Orestes
+Which singer is cited for over-acting in recitation?|Sosistratus|Sthenelus|Nicochares|Hegemon
+Which philosopher had attacked poets' stories about gods?|Xenophanes|Empedocles|Averroes|Socrates
+Who said he drew men as they ought to be?|Sophocles|Euripides|Homer|Aeschylus
+Who made purgation the leading modern reading?|Jacob Bernays|Gerald Else|Leon Golden|Martha Nussbaum
+Which Greek scholar proposed clarification?|Leon Golden|Gerald Else|Elder Olson|R. S. Crane
+Which philosopher also supports the clarification reading?|Martha Nussbaum|Xenophanes|Averroes|Empedocles
+Who located catharsis in the plot itself?|Gerald Else|Jacob Bernays|Leon Golden|Thomas Rymer
+Which Arab philosopher read tragedy and comedy as praise and blame?|Averroes|Xenophanes|Cicero|Andronicus
+The Arabic translation of the Poetics was made from|Syriac|Latin|Greek|Italian
+Who published a Latin translation before the Greek text was printed?|Giorgio Valla|Alessandro Pazzi|Francesco Robortello|Julius Caesar Scaliger
+In which city was the Greek text printed?|Venice|Berlin|Athens|Hamburg
+Whose new Latin translation spread the work widely?|Alessandro Pazzi|Giorgio Valla|Lodovico Castelvetro|Immanuel Bekker
+Who wrote the first full commentary?|Francesco Robortello|Julius Caesar Scaliger|Lodovico Castelvetro|Giorgio Valla
+Who treated ancient practice as binding law?|Julius Caesar Scaliger|Alessandro Pazzi|Nicolas Boileau|Samuel Johnson
+Who first demanded the three unities?|Lodovico Castelvetro|Aristotle|Pierre Corneille|Francesco Robortello
+Which pair are the French dramatists who enforced the unities?|Corneille and Racine|Dryden and Johnson|Crane and Olson|Lessing and Brecht
+Who wrote The Art of Poetry on the unities?|Nicolas Boileau|Pierre Corneille|Jean Racine|John Dryden
+Which English critic argued for balance on the rules?|Dryden|Johnson|Rymer|Boileau
+Who rejected unity of time and place but kept action?|Johnson|Dryden|Castelvetro|Scaliger
+Who wrote the Hamburg Dramaturgy?|Lessing|Brecht|Bernays|Boileau
+Lessing preferred which dramatist to the French?|Shakespeare|Racine|Corneille|Euripides
+Who opposed "Aristotelian" theatre with epic theatre?|Bertolt Brecht|Lessing|R. S. Crane|Elder Olson
+The Chicago School was led by R. S. Crane and|Elder Olson|Leon Golden|Gerald Else|Thomas Rymer
+Neo-Aristotelians belonged to which university?|Chicago|Hamburg|Venice|Berlin
+The Chicago School opposed the|New Critics|Peripatetics|Italian critics|Neoclassicists
+Who named "poetic justice"?|Thomas Rymer|Dryden|Johnson|Horace
+Teaching and delight is associated with|Horace|Cicero|Brecht|Averroes
+Comedy imitates the ridiculous, which is a kind of|Ugliness|Vice causing harm|Suffering|Fear
+Which is ranked first among the six parts?|Plot|Character|Spectacle|Song
+"The greatest of the embellishments" is|Song|Spectacle|Diction|Thought
+A choral song sung in position, dividing episodes, is the|Stasimon|Parodos|Exodos|Kommos
+A lament shared by chorus and actors is the|Kommos|Stasimon|Prologue|Parodos
+The part before the chorus enters is the|Prologue|Parodos|Episode|Exodos
+Desis means|Complication|Unravelling|Recognition|Reversal
+Pathos in plot means|Suffering|Reversal|Pride|Learning
+The most untragic plot is|A bad man rising to good fortune|A good man falling|A very bad man falling|A man falling through error
+The best way of doing a terrible deed is|Recognising in time and not doing it|Acting knowingly|Acting in ignorance, then discovering|Intending knowingly but not doing it
+The least artistic recognition is by|Signs|Memory|Reasoning|Incidents
+The epic metre is|Heroic hexameter|Iambic trimeter|Trochaic tetrameter|Elegiac
+The metre that replaced trochaic tetrameter is|Iambic trimeter|Heroic hexameter|Dithyrambic metre|Elegiac
+Poetics belongs to which kind of knowledge?|Productive|Theoretical|Practical|Logical
+An acorn, in relation to an oak, shows|Potentiality|Actuality|Final cause only|Differentia
+In "rational animal", "rational" is the|Differentia|Genus|Matter|Efficient cause
+"Here stands my ship" is a transfer from|Genus to species|Species to genus|Species to species|Analogy
+Compound words best suit the|Dithyramb|Epic|Iambic verse|Comedy
+"A probable impossibility" is preferred to|An improbable possibility|A probable possibility|A historical fact|A marvel
+During his years on an island, Aristotle mainly studied|Animals and sea creatures|Stars|Constitutions|Metres
+Those island years produced much of his writing on|Biology|Rhetoric|Politics|Poetry
+Philip II defeated the combined army of|Athens and its allies|Persia and India|Sparta and Persia|Macedon and Thebes
+Alexander became king at the age of|Twenty|Thirteen|Sixteen|Thirty
+Aristotle taught Alexander for about|Three years|Twelve years|One year|Seven years
+Alexander's conquests ended the age of the|Self-governing city-state|Great kings|Greek language|Persian theatre
+Peripatetic comes from the Greek for|Walking about|Thinking aloud|Seeking truth|Reading together
+The Lyceum's students collected the constitutions of how many city-states?|158|26|12|200
+Aristotle taught at the Lyceum for about|Twelve years|Three years|Twenty years|Thirty years
+The charge against Aristotle was|Impiety|Treason|Theft|Corrupting the youth
+His hymn was held to honour a mortal as only|Gods should be honoured|Kings should be honoured|Poets should be honoured|Heroes should be buried
+Aristotle's polished dialogues are|Mostly lost, with fragments left|Fully preserved|Preserved in Arabic|Never written
+His surviving works are mainly|Lecture notes and treatises|Polished dialogues|Poems|Letters
+For Aristotle, the form of a thing is|In the thing itself|In a separate world|In the mind of gods|In language only
+Form, for Aristotle, corresponds to|Actuality|Potentiality|Matter|Accident
+The purpose of a thing is its|Final cause|Efficient cause|Formal cause|Material cause
+The sculptor of a statue is its|Efficient cause|Final cause|Material cause|Formal cause
+In Aristotle's application to tragedy, words and music are its|Matter|Form|Maker|End
+Explaining things by their purpose is called|Teleology|Ontology|Logic|Mimesis
+A definition names first the|Genus|Differentia|Purpose|Matter
+In the definition of tragedy, the genus is|Imitation|Suffering|Catharsis|Drama
+Physics and mathematics are|Theoretical knowledge|Practical knowledge|Productive knowledge|Rhetorical knowledge
+Ethics and politics are|Practical knowledge|Theoretical knowledge|Productive knowledge|Poetic knowledge
+The study of reasoning itself is|Logic|Rhetoric|Physics|Ethics
+'Man is by nature a political animal' occurs in|Politics|Rhetoric|Poetics|Nicomachean Ethics
+The state exists ultimately for the sake of|The good life|Safety|Trade|Conquest
+Aristotle prefers a state where the balance is held by|The middle class|Philosopher-kings|The very rich|The very poor
+Which is NOT a purpose of music named by Aristotle?|Military training|Education|Worthy leisure enjoyment|Catharsis-related relief
+The more exciting harmonies are suited to|Hearing others perform|Educating the young|Being banned|Private study
+Aristotle defines rhetoric as the faculty of observing|The available means of persuasion|The rules of flattery|The causes of things|The forms of imitation
+Which is NOT one of the four defences of rhetoric?|It always produces virtue|Truth needs good defenders|Some audiences need common beliefs|We must be able to argue both sides
+The surviving Poetics has how many chapters?|Twenty-six|Twelve|Twenty|Thirty
+The lost second part of the Poetics dealt with|Comedy|Epic|Tragedy|Lyric
+Chapter 6 deals with|The definition and parts of tragedy|Poetry and history|Epic|Diction
+Poetry is compared with history in chapter|9|6|12|22
+Objections against poets and their answers are in chapter|25|16|23|26
+The three tools of imitation are|Rhythm, language, melody|Plot, character, thought|Song, spectacle, diction|Metre, metaphor, rhyme
+Which form uses all three tools at the same time?|Dithyramb|Tragedy|Comedy|Epic
+What makes a poet, according to Aristotle?|Imitation|Verse|Metre|Inspiration
+The objects of imitation are|People in action|Natural scenery|Abstract ideas|The gods alone
+Encomia are|Praise poems for famous men|Abusive poems|Laments|Choral interludes
+Lampoons are poems that|Ridicule individuals|Praise heroes|Honour gods|Narrate wars
+Tragedy began from the leaders of the|Dithyramb|Phallic dance|Epic recital|Encomium
+The satyr play had a chorus of|Half-man, half-goat creatures|Theban elders|Captive women|Half-man, half-horse kings
+The earlier tragic metre was|Trochaic tetrameter|Iambic trimeter|Heroic hexameter|Anapaest
+The verse rhythm closest to speech is|Iambic|Trochaic|Dactylic|Lyric
+The ridiculous is a mistake or deformity that|Causes no pain or harm|Arouses pity|Causes great suffering|Shows great vice
+The least artistic of the six parts is|Spectacle|Song|Thought|Diction
+A beginning is that which|Need not follow anything else|Follows and is followed|Has nothing after it|Follows by necessity
+That which follows something and is followed by something is the|Middle|Beginning|End|Episode
+Unity of action is modelled on|A living organism|A building|A chain of kings|A painting
+A part whose removal makes no visible difference is|Not an organic part|An episode of value|A reversal|A kommos
+A proper plot length allows|A change of fortune by probable steps|Exactly twelve hours|Many unrelated actions|Five equal acts
+The poet relates|What may happen|What has happened|Only marvels|Only the particular
+Poetry is more philosophical than history because it expresses the|Universal|Particular|Factual|Marvellous
+The worst simple plot is the|Episodic|Complex|Pathetic|Ethical
+Pity and fear are strongest when events are|Surprising yet causally linked|Wholly accidental|Fully expected|Shown by machinery
+A simple plot lacks|Reversal and recognition|Suffering|A beginning|Characters
+Reversal is a change by which action|Veers round to its opposite|Ends in song|Moves to another place|Repeats itself
+Recognition is a change from|Ignorance to knowledge|Good to bad|Love to hate only|Tying to untying
+Death on stage and bodily agony are examples of|Suffering|Reversal|Recognition|Spectacle only
+Chapter 12 lists the ___ parts of tragedy|Quantitative|Qualitative|Causal|Moral
+The first song of the whole chorus is the|Parodos|Stasimon|Exodos|Prologue
+The part between two complete choral songs is the|Episode|Prologue|Exodos|Kommos
+No choral song follows the|Exodos|Parodos|Episode|Prologue
+The fall of a good man into misery is|Shocking, not pitiable or fearful|The best plot|Most just|Comic
+The fall of a very bad man|Satisfies justice without pity or fear|Is the best tragedy|Is most pitiable|Is most untragic
+The best tragic hero falls through|A great error|Vice|Chance alone|Wickedness
+The single issue of the best plot moves from|Good to bad fortune|Bad to good fortune|Bad to bad|Ignorance to joy
+The better way to arouse pity and fear is through|Structure of incidents|Spectacle|Costume|Music
+Spectacle that produces only the monstrous|Has nothing to do with tragedy|Is the highest art|Ensures catharsis|Suits the best poet
+The most pitiable deeds occur between|Those near and dear|Enemies|Strangers|Rival nations
+The worst way of doing the deed lacks|Suffering|Knowledge|Intention|Kinship
+The first aim in drawing character is|Goodness|Likeness|Consistency|Appropriateness
+Character is revealed by|The choice a person makes|Costume|Birth|Metre
+Making a character true to life is called|Likeness|Goodness|Appropriateness|Consistency
+An inconsistent character must be|Consistently inconsistent|Removed|Made good|Given a machine ending
+The deus ex machina may be used for|Events outside the play|Untying every plot|The central reversal|Recognition scenes
+An irrational element, if unavoidable, should be|Outside the tragedy|In the climax|Shown on stage|Sung by the chorus
+Recognition where a character simply says who he is, is|Contrived by the poet|By signs|By memory|By reasoning
+The best recognition arises from|The incidents themselves|Birthmarks|Reasoning|Memory
+Before filling in episodes, the poet should|Sketch the general outline|Write the songs|Choose the masks|Fix the metre
+To notice contradictions, the poet should|Keep the scene before his eyes|Consult historians|Write in prose|Avoid gestures
+The most convincing poets|Feel the emotions of characters|Stay wholly detached|Use machinery|Copy older plays
+The complication extends up to|Just before the change of fortune|The final song|The first chorus|The end
+Lusis means|Unravelling|Tying|Suffering|Recognition
+A tragedy fails if made from material that is|Fit for an epic|Too short|Drawn from history|About one family
+The chorus should be treated as|One of the actors|An interval|Spectators only|The narrator
+Aristotle defines metaphor as applying to one thing|A name belonging to another|A comparison using like|An invented word|A lengthened word
+'Ten thousand noble deeds' is a transfer from|Species to genus|Genus to species|Species to species|Analogy
+Using 'drawing' and 'cutting' for each other is|Species to species|Analogy|Genus to species|Species to genus
+'The evening of life' is a metaphor by|Analogy|Genus to species|Species to species|Species to genus
+'Sowing around a god-created flame' shows analogy where|One term has no name|Two words are foreign|A riddle results|No likeness exists
+The virtue of diction is to be|Clear without being mean|Strange without being clear|Ornate above all|Plain and low
+Which poets exemplify clear but mean diction?|Cleophon and Sthenelus|Aeschylus and Euripides|Homer and Empedocles|Ajax and Ixion
+Diction made wholly of metaphors becomes|A riddle|A barbarism|Mean|A lampoon
+Diction made wholly of strange words becomes|A barbarism|A riddle|A parody|An encomium
+Strange words best suit|Epic|Dithyramb|Iambic drama|Comedy
+Metaphors best suit|Iambic verse|Dithyramb|Epic|Hymns
+Mastery of metaphor is a sign of|Genius|Training|Imitative weakness|Memory
+A good metaphor perceives|Similarity in dissimilars|Difference in similars|Causes of things|Rules of metre
+Epic lacks which two parts of tragedy?|Song and spectacle|Plot and character|Thought and diction|Reversal and recognition
+Epic can gain grandeur because it|Narrates simultaneous events|Uses many metres|Has more music|Has a larger chorus
+The length of epic has|No set limit|A one-day limit|A twelve-hour limit|Twenty-six parts
+Homer's special merit is that he|Speaks little in his own person|Never uses dialogue|Avoids the marvellous|Writes in many metres
+Epic admits the irrational more easily because|The actors are not seen|It has a chorus|It is shorter|It is historical
+Homer taught poets to tell lies by|False inference|Machinery|Strange words|Oaths
+Defenders of epic say tragedy is meant for|A common audience|A refined audience|Philosophers|Kings
+Bad flute players spin when imitating|A quoit being thrown|A ship sailing|A battle|A satyr
+Aristotle replies that the over-acting charge hits the|Actor, not the poet|Poet, not the actor|Chorus|Audience
+Aristotle finally ranks higher|Tragedy|Epic|Comedy|Dithyramb
+Tragedy is superior partly because its effect is|Concentrated in shorter compass|Spread over long time|Dependent on acting|Free of music
+Which is NOT one of the poet's three objects?|Things that can never be imagined|Things as they are or were|Things as said or thought|Things as they ought to be
+Purgation compares catharsis to|Medicine clearing the body|Moral training|A lesson|A legal trial
+Purification links catharsis to the idea of|The mean|The Forms|The unities|False inference
+Clarification treats catharsis as|Understanding through learning|Physical discharge|Punishment|Ritual song
+On the word catharsis, Aristotle|Does not explain it|Defines it at length|Rejects it|Limits it to comedy
+The picture of a corpse illustrates the pleasure of|Learning by imitation|Spectacle|Moral justice|Music
+Which is the material cause of tragedy?|Language, rhythm, melody|Plot|Poet|Catharsis
+The formal cause of tragedy is|Plot|Language|Poet|Pity and fear
+Castelvetro limited stage time to about|Twelve hours|Twenty-four days|Three hours|One year
+Castelvetro based the unities on|What the audience will believe|Aristotle's exact words|Church doctrine|The chorus
+Lessing argued that Aristotle|Never set down the unities as rules|Demanded three unities|Despised effect|Preferred French drama
+Lessing held pity and fear should become|Virtuous dispositions|Mere relief|Spectacle|Laughter
+Brecht wanted audiences to|Think and act|Feel and go home|Identify with heroes|Fear the gods
+The Chicago critics studied a work by|Its own form and effect|One theory for all|Words alone|Author's life
+Rewarding the good and punishing the bad mainly|Flatters audience wishes|Gives the best tragedy|Produces most fear|Was Aristotle's ideal
+Aristotle judges a poem by its|Construction and effect|Moral lesson|Historical truth|Length
+Hubris, meaning excessive pride, is|Not Aristotle's term for the hero's flaw|His word for error|His fourth cause|His word for reversal
+A messenger's good news that destroys Oedipus illustrates|Peripeteia|Anagnorisis|Catharsis|Hubris
+For Plato, imitation is|A copy of a copy|The source of learning|A productive science|The universal
+The Lyceum's covered walk was called the|Peripatos|Parodos|Polis|Academy
+Aristotle's Poetics mainly answers the charges of|Plato|Socrates|Xenophanes|Cicero
+Besides Greek manuscripts, the Poetics was preserved in which translation?|An Arabic one|A French one|A German one|An English one`.split('\n').map(l=>l.split('|'));
+const K='aristotle-mcq-v1',P=['0123','1032','2301','3210','0231','1320','2013','3102'];
+let S={del:{},imp:{},rev:{},ed:{},ans:{},easy:{},tab:'All',q:'',y:0},ok=true,editing=null;const kept=new Set();
+try{Object.assign(S,JSON.parse(localStorage.getItem(K))||{})}catch(e){ok=false}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){ok=false}};
+// answer positions: balanced in every block of four, fixed across reloads
+const order=i=>{const b=Math.floor(i/4),base=P[(b*5+3)%8],want=(b*3+i)%4,at=base.indexOf('0'),a=[...base];[a[at],a[want]]=[a[want],a[at]];return a.map(Number)};
+const $=id=>document.getElementById(id),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const btn=(x,f,c)=>{const b=el('button',x,c);b.onclick=f;return b};
+const T={All:i=>!S.del[i],Important:i=>!S.del[i]&&S.imp[i],'Need revision':i=>!S.del[i]&&S.rev[i],Wrong:i=>!S.del[i]&&S.ans[i]>0,'Correctly answered':i=>!S.del[i]&&S.ans[i]===0,'Not answered':i=>!S.del[i]&&S.ans[i]==null,Easy:i=>!S.del[i]&&S.easy[i],Deleted:i=>S.del[i]};
+function draw(){
+const ids=D.map((_,i)=>i),done=ids.filter(i=>T.All(i)&&S.ans[i]!=null);
+$('st').textContent=`${done.filter(i=>S.ans[i]==0).length} correct of ${done.length} answered, ${ids.filter(T.All).length} questions`+(ok?'':'. Saving is blocked in this browser.');
+$('tabs').replaceChildren(...Object.keys(T).map(t=>btn(`${t} (${ids.filter(T[t]).length})`,()=>{kept.clear();S.tab=t;save();draw();scrollTo(0,0)},S.tab==t?'on':'')),btn('Reset answers',e=>{if(e.target.dataset.c){S.ans={};save();draw()}else{e.target.dataset.c=1;e.target.textContent='Tap again to reset'}}));
+const show=ids.filter(i=>T[S.tab](i)||(kept.has(i)&&!S.del[i])).filter(i=>(S.ed[i]||D[i]).join(' ').toLowerCase().includes(S.q.toLowerCase()));
+$('list').replaceChildren(...show.map(card));
+if(!show.length)$('list').append(el('p','No questions here yet.'));
+}
+function card(i){
+const q=S.ed[i]||D[i],c=el('article');
+if(editing===i){
+const f=q.map((v,n)=>{const t=el('textarea');t.value=v;t.rows=n?1:3;c.append(el('small',['Question','Correct answer','Wrong option','Wrong option','Wrong option'][n]),t);return t});
+c.append(btn('Save changes',()=>{S.ed[i]=f.map((t,n)=>t.value.trim()||q[n]);delete S.ans[i];editing=null;save();draw()}),btn('Cancel',()=>{editing=null;draw()}));return c}
+c.append(el('p',`${i+1}. ${q[0]}`));
+const a=S.ans[i];
+order(i).forEach((k,n)=>{const b=btn('ABCD'[n]+'. '+q[k+1],()=>{if(S.ans[i]==null){kept.add(i);S.ans[i]=k;save();draw()}},'o'+(a!=null&&k==0?' r':a===k?' w':''));c.append(b)});
+if(a!=null)c.append(el('p',a==0?'Correct.':'Not quite. Answer: '+q[1]));
+const t=el('nav',null,'t'),flag=(m,x)=>btn(x,()=>{S[m][i]=!S[m][i];save();draw()},S[m][i]?'on':'');
+t.append(flag('imp','Important'),flag('rev','Need revision'),flag('easy','Easy'),btn('Edit',()=>{editing=i;draw()}),flag('del',S.del[i]?'Restore':'Delete'));
+if(a!=null)t.append(btn('Try again',()=>{delete S.ans[i];save();draw()}));
+c.append(t);return c}
+const pack=()=>JSON.stringify({app:K,state:S});
+const say=t=>$('msg').textContent=t;
+let dl=null;try{window.claude?.use('downloads').then(d=>dl=d)}catch(e){}
+const show=()=>{$('box').value=pack();$('box').select();say('Copy all the text in the box and keep it as a .json file or note.')};
+$('show').onclick=show;
+$('ex').onclick=async()=>{if(!dl){show();return}try{await dl.save({filename:'aristotle-mcq-changes.json',data:pack()});say('Exported.')}catch(e){show()}};
+let waiting=null;
+function read(text){
+try{const d=JSON.parse(text);if(d.app!==K||!d.state)throw 0;waiting=d.state}catch(e){say('This is not a JSON export from this app.');return}
+$('msg').replaceChildren(el('span','Importing replaces the changes on this device. '),btn('Replace with imported changes',apply),btn('Cancel',()=>{waiting=null;say('')}))}
+function apply(){
+const obj=x=>x&&typeof x=='object'?x:{};
+const n={del:{},imp:{},rev:{},easy:{},ed:{},ans:{},tab:'All',q:'',y:0};
+for(const m of ['del','imp','rev','easy'])Object.assign(n[m],obj(waiting[m]));
+for(const[i,v]of Object.entries(obj(waiting.ed)))if(D[i]&&Array.isArray(v)&&v.length==5&&v.every(x=>typeof x=='string'))n.ed[i]=v;
+for(const[i,v]of Object.entries(obj(waiting.ans)))if([0,1,2,3].includes(v))n.ans[i]=v;
+if(T[waiting.tab])n.tab=waiting.tab;
+S=n;kept.clear();editing=null;waiting=null;$('q').value='';save();draw();say('Imported.')}
+$('load').onclick=()=>read($('box').value);
+$('file').onchange=async e=>{const f=e.target.files[0];if(f)read(await f.text());e.target.value=''};
+$('q').value=S.q;$('q').oninput=e=>{S.q=e.target.value;save();draw()};
+draw();
+const y=S.y;requestAnimationFrame(()=>{scrollTo(0,y);addEventListener('scroll',()=>{S.y=scrollY;save()},{passive:true})});
+</script></body></html>

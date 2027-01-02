@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCQ Shelf</title>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#26302e;color:#d3d1c3;font:16px/1.5 Georgia,serif;height:100dvh;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid #46554f}
+h1{font-size:1.2rem;margin:0;color:#c4a670;flex:1}
+button,input,.file{font:inherit;color:inherit;background:#2f3b38;border:1px solid #46554f;border-radius:8px;padding:5px 10px;cursor:pointer}
+#st{width:100%;font-size:.85rem;color:#a2aa9d}
+main{flex:1;overflow:auto;padding:12px}
+.row{display:flex;flex-wrap:wrap;gap:6px;background:#2f3b38;border-left:4px solid #c4a670;border-radius:4px 12px 12px 4px;padding:10px;margin:10px 0}
+.row .open{flex:1 1 100%;text-align:left}
+h2{font-size:1rem;color:#c4a670;margin:18px 0 4px}
+iframe{flex:1;border:0;width:100%;min-height:0}
+[hidden]{display:none!important}
+</style></head><body>
+<header><h1 id="title">MCQ Shelf</h1>
+<button id="back" hidden>Back to shelf</button>
+<button id="sign">Sign in with Google</button>
+<label class="file" id="add" hidden>Upload HTML files <input type="file" id="up" accept=".html,.htm" multiple hidden></label>
+<div id="st" role="status">Sign in to load your shelf.</div></header>
+<main id="main"><input id="find" placeholder="Search your files" hidden><div id="list"></div></main>
+<script>
+const CID='649212085073-hc5ihl2poi8h4l6q6r854352jk4l2oip.apps.googleusercontent.com';
+const API='https://www.googleapis.com/drive/v3/files',UP='https://www.googleapis.com/upload/drive/v3/files';
+const $=id=>document.getElementById(id),say=t=>$('st').textContent=t;
+const store=(k,v,s=localStorage)=>{try{if(v===undefined)return JSON.parse(s.getItem(k));s.setItem(k,JSON.stringify(v))}catch(e){return null}};
+let tok=store('tok',undefined,sessionStorage),client,root,files=[],cur=null,timer,chain=Promise.resolve();
+const live=()=>tok&&tok.exp>Date.now();
+
+function signIn(){
+ if(!window.google)return say('Google sign-in has not loaded yet. Check your connection and try again.');
+ client=client||google.accounts.oauth2.initTokenClient({client_id:CID,scope:'https://www.googleapis.com/auth/drive.file',
+  callback:r=>{if(r.error)return say('Sign-in failed: '+r.error);tok={t:r.access_token,exp:Date.now()+(r.expires_in-60)*1000};store('tok',tok,sessionStorage);start()},
+  error_callback:e=>say('Sign-in did not finish: '+e.type)});
+ client.requestAccessToken();
+}
+async function call(url,opt={}){
+ if(!live()){$('sign').hidden=false;throw new Error('Session ended. Tap Sign in again; your changes are kept on this device.')}
+ const r=await fetch(url,{...opt,headers:{...opt.headers,Authorization:'Bearer '+tok.t}});
+ if(r.status==401){tok=null;$('sign').hidden=false}
+ if(!r.ok)throw new Error('Drive error '+r.status);
+ return r;
+}
+const meta=(id,body)=>call(API+(id?'/'+id:'')+'?fields=id,modifiedTime',{method:id?'PATCH':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.json());
+const put=(id,text,type)=>call(UP+'/'+id+'?uploadType=media&fields=id,modifiedTime',{method:'PATCH',headers:{'Content-Type':type},body:text}).then(r=>r.json());
+async function list(){
+ let out=[],page='';
+ do{const p=new URLSearchParams({q:'trashed=false',pageSize:1000,fields:'nextPageToken,files(id,name,modifiedTime,appProperties)'});if(page)p.set('pageToken',page);
+  const j=await(await call(API+'?'+p)).json();out.push(...j.files);page=j.nextPageToken}while(page);
+ return out;
+}
+const prop=f=>f.appProperties||{};
+async function refresh(){
+ files=await list();
+ root=files.find(f=>prop(f).kind=='root');
+ if(!root){root=await meta(null,{name:'MCQ Shelf',mimeType:'application/vnd.google-apps.folder',appProperties:{kind:'root'}});root.appProperties={kind:'root'}}
+}
+async function start(){
+ try{say('Loading from Drive…');await refresh();$('sign').hidden=true;$('add').hidden=false;$('find').hidden=false;
+  if(cur){await sync(cur.id);return}
+  draw();say('Shelf is up to date.');
+  const last=files.find(f=>f.id==prop(root).last);if(last)await open(last);
+ }catch(e){say(e.message)}
+}
+function draw(){
+ const q=$('find').value.toLowerCase(),items=files.filter(f=>prop(f).kind=='mcq'&&(f.name+' '+(prop(f).group||'')).toLowerCase().includes(q));
+ items.sort((a,b)=>(prop(a).group||'').localeCompare(prop(b).group||'')||a.name.localeCompare(b.name));
+ $('list').replaceChildren();let g=null;
+ for(const f of items){
+  const group=prop(f).group||'Unsorted';
+  if(group!==g){g=group;const h=document.createElement('h2');h.textContent=g;$('list').append(h)}
+  const row=document.createElement('div');row.className='row';
+  const b=(t,fn,c)=>{const e=document.createElement('button');e.textContent=t;e.className=c||'';e.onclick=()=>Promise.resolve(fn()).catch(x=>say(x.message));row.append(e)};
+  b(f.name,()=>open(f),'open');
+  b('Rename',async()=>{const n=prompt('New name',f.name);if(n&&n.trim()){await meta(f.id,{name:n.trim()});f.name=n.trim();draw()}});
+  b('Subject',async()=>{const n=prompt('Subject or folder name',prop(f).group||'');if(n!==null){const v=n.trim().slice(0,30);await meta(f.id,{appProperties:{group:v}});f.appProperties.group=v;draw()}});
+  b('Delete',async()=>{if(!confirm('Move "'+f.name+'" and its progress to Drive trash?'))return;
+   for(const x of files.filter(x=>x.id==f.id||prop(x).for==f.id))await meta(x.id,{trashed:true});
+   await refresh();draw()});
+  $('list').append(row);
+ }
+ if(!items.length)$('list').textContent='No files yet. Upload your MCQ HTML files to begin.';
+}
+$('up').onchange=async e=>{
+ try{for(const file of e.target.files){
+  say('Uploading '+file.name+'…');
+  const f=await meta(null,{name:file.name.replace(/\.html?$/i,''),parents:[root.id],appProperties:{kind:'mcq'}});
+  await put(f.id,await file.text(),'text/html');
+ }await refresh();draw();say('Uploaded.')}catch(x){say(x.message)}
+ e.target.value='';
+};
+// Runs inside each MCQ file: its localStorage is handed to the shelf to save
+function shim(data){
+ const m=new Map(Object.entries(data));
+ const send=()=>parent.postMessage({shelf:Object.fromEntries(m)},'*');
+ const ls={getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>{v=String(v);if(m.get(k)!==v){m.set(k,v);send()}},removeItem:k=>{m.delete(k);send()},clear:()=>{m.clear();send()},key:i=>[...m.keys()][i]??null,get length(){return m.size}};
+ Object.defineProperty(window,'localStorage',{value:ls,configurable:true});
+}
+async function open(f){
+ say('Opening '+f.name+'…');
+ const html=await(await call(API+'/'+f.id+'?alt=media')).text();
+ cur={id:f.id,name:f.name};
+ const c=await pull(f.id);
+ const tag='<script>('+shim+')('+JSON.stringify(c.data).replace(/</g,'\\u003c')+')<\/script>';
+ const fr=document.createElement('iframe');fr.title=f.name;
+ fr.sandbox='allow-scripts allow-modals allow-downloads allow-forms';
+ fr.srcdoc=/<head[^>]*>/i.test(html)?html.replace(/<head[^>]*>/i,h=>h+tag):tag+html;
+ document.querySelector('iframe')?.remove();document.body.append(fr);
+ $('main').hidden=true;$('back').hidden=false;$('title').textContent=f.name;say('Changes save automatically.');
+ meta(root.id,{appProperties:{last:f.id}}).catch(()=>{});root.appProperties.last=f.id;
+ if(c.dirty)await sync(f.id);
+}
+// Newest copy from Drive, unless this device holds unsaved changes
+async function pull(id){
+ await refresh();
+ const remote=files.find(x=>prop(x).for==id),c=store('shelf:'+id);
+ if(c&&c.dirty){
+  if(!remote||remote.modifiedTime==c.base||confirm('Drive has newer changes. OK keeps the unsaved changes on this device. Cancel loads the Drive copy.'))return c;
+ }
+ const data=remote?await(await call(API+'/'+remote.id+'?alt=media')).json():{};
+ const n={data,dirty:false,base:remote?remote.modifiedTime:''};store('shelf:'+id,n);return n;
+}
+function sync(id){return chain=chain.then(()=>push(id)).catch(e=>say(e.message))}
+async function push(id){
+ const c=store('shelf:'+id);if(!c||!c.dirty)return;
+ const p=new URLSearchParams({q:"trashed=false and appProperties has { key='for' and value='"+id+"' }",fields:'files(id,modifiedTime)'});
+ let s=(await(await call(API+'?'+p)).json()).files[0];
+ if(s&&s.modifiedTime!=c.base&&!confirm('Another device saved changes. OK replaces them with this device\'s changes. Cancel keeps Drive\'s copy.')){
+  store('shelf:'+id,{...c,dirty:false});
+  const f=files.find(x=>x.id==id);if(cur?.id==id&&f)setTimeout(()=>open(f));return}
+ if(!s)s=await meta(null,{name:id+'.state.json',parents:[root.id],appProperties:{kind:'state',for:id}});
+ const sent=JSON.stringify(c.data),r=await put(s.id,sent,'application/json');
+ const now=store('shelf:'+id);
+ store('shelf:'+id,{data:now.data,base:r.modifiedTime,dirty:JSON.stringify(now.data)!=sent});
+ say('Saved to Drive at '+new Date().toLocaleTimeString());
+}
+addEventListener('message',e=>{
+ const fr=document.querySelector('iframe');
+ if(!cur||!fr||e.source!==fr.contentWindow||!e.data?.shelf)return;
+ const id=cur.id,old=store('shelf:'+id)||{base:''};
+ store('shelf:'+id,{data:e.data.shelf,base:old.base,dirty:true});
+ say('Saving…');clearTimeout(timer);timer=setTimeout(()=>sync(id),2500);
+});
+$('back').onclick=async()=>{
+ clearTimeout(timer);const id=cur.id;await sync(id);
+ cur=null;document.querySelector('iframe').remove();$('main').hidden=false;$('back').hidden=true;$('title').textContent='MCQ Shelf';draw();
+ meta(root.id,{appProperties:{last:''}}).catch(()=>{});root.appProperties.last='';
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&cur&&live())sync(cur.id)});
+$('sign').onclick=signIn;$('find').oninput=draw;
+if(live())start();
+</script></body></html>
